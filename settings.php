@@ -809,17 +809,25 @@ if ($hassiteconfig) {
         PARAM_TEXT
     ));
 
-    // v7.4.0: Voyage-only query/document projection. Default 'shared' sends the
-    // same input_type for both sides so a query and the corpus stay in one
-    // embedding space; 'asymmetric' restores the vendor's separate query
-    // projection, which has failed to reproduce a gain on this corpus twice.
-    // Switching modes needs no reindex: shared mode reuses the value the corpus
-    // was already indexed with, so only the query-side projection changes.
+    // v7.4.0: Voyage-only query/document projection. 'asymmetric' sends
+    // input_type=query on the retrieval call and input_type=document on the
+    // index call; 'shared' sends document for both.
+    //
+    // The default is asymmetric because that is what measures better here, and
+    // because it is what this adapter did unconditionally from v5.11.0 to
+    // v7.3.x. v7.4.0 introduced this setting and defaulted it to shared, which
+    // silently moved retrieval onto the losing arm; this restores the older
+    // behaviour as the default. See voyage_embedding_provider for the
+    // measurements and for why the earlier "failed to reproduce" note was about
+    // asymmetric MODEL PAIRING (embed_query_model) rather than about input_type.
+    //
+    // Switching modes needs no reindex either way: the index side sends
+    // document in both modes, so only the query-side projection changes.
     $settings->add(new admin_setting_configselect(
         'local_ai_course_assistant/embed_input_type_mode',
         get_string('settings:embed_input_type_mode', 'local_ai_course_assistant'),
         get_string('settings:embed_input_type_mode_desc', 'local_ai_course_assistant'),
-        \local_ai_course_assistant\embedding_provider\voyage_embedding_provider::INPUT_MODE_SHARED,
+        \local_ai_course_assistant\embedding_provider\voyage_embedding_provider::INPUT_MODE_ASYMMETRIC,
         [
             \local_ai_course_assistant\embedding_provider\voyage_embedding_provider::INPUT_MODE_SHARED =>
                 get_string('settings:embed_input_type_shared', 'local_ai_course_assistant'),

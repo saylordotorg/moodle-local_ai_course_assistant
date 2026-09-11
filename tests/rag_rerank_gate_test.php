@@ -369,17 +369,49 @@ final class rag_rerank_gate_test extends \advanced_testcase {
 
     // ----------------------------------------------- shared embedding space.
 
-    public function test_shared_mode_is_the_default(): void {
+    public function test_asymmetric_mode_is_the_default(): void {
         $this->resetAfterTest();
         unset_config('embed_input_type_mode', 'local_ai_course_assistant');
-        $this->assertSame('document', voyage_embedding_provider::resolve_input_type('query'));
+        $this->assertSame('query', voyage_embedding_provider::resolve_input_type('query'));
         $this->assertSame('document', voyage_embedding_provider::resolve_input_type('document'));
     }
 
-    public function test_unrecognized_mode_resolves_to_shared(): void {
+    /**
+     * The config fallback and the admin default must name the same mode.
+     *
+     * They are declared in two different files, and v7.4.0 shipped them
+     * agreeing on the wrong value. If they ever disagree, a site with no stored
+     * row retrieves differently from a site that saved the shipped default
+     * without changing it -- a difference no admin screen would show.
+     */
+    public function test_config_fallback_matches_the_declared_admin_default(): void {
         $this->resetAfterTest();
-        set_config('embed_input_type_mode', 'ASYMETRIC-typo', 'local_ai_course_assistant');
+        $default = voyage_embedding_provider::INPUT_MODE_ASYMMETRIC;
+
+        unset_config('embed_input_type_mode', 'local_ai_course_assistant');
+        $unset = voyage_embedding_provider::resolve_input_type('query');
+
+        set_config('embed_input_type_mode', $default, 'local_ai_course_assistant');
+        $stored = voyage_embedding_provider::resolve_input_type('query');
+
+        $this->assertSame($stored, $unset);
+    }
+
+    public function test_unrecognized_mode_resolves_to_the_default(): void {
+        $this->resetAfterTest();
+        // Only the exact string 'shared' selects shared mode; anything else
+        // lands on the default, so a typo cannot quietly park a site on the
+        // worse-retrieving arm.
+        set_config('embed_input_type_mode', 'SHARD-typo', 'local_ai_course_assistant');
+        $this->assertSame('query', voyage_embedding_provider::resolve_input_type('query'));
+        $this->assertSame('document', voyage_embedding_provider::resolve_input_type('document'));
+    }
+
+    public function test_shared_mode_is_still_available(): void {
+        $this->resetAfterTest();
+        set_config('embed_input_type_mode', 'shared', 'local_ai_course_assistant');
         $this->assertSame('document', voyage_embedding_provider::resolve_input_type('query'));
+        $this->assertSame('document', voyage_embedding_provider::resolve_input_type('document'));
     }
 
     public function test_asymmetric_mode_is_still_available(): void {
@@ -393,7 +425,7 @@ final class rag_rerank_gate_test extends \advanced_testcase {
         $this->resetAfterTest();
         set_config('embed_provider', 'voyage', 'local_ai_course_assistant');
         set_config('embed_model', 'voyage-4-large', 'local_ai_course_assistant');
-        unset_config('embed_input_type_mode', 'local_ai_course_assistant');
+        set_config('embed_input_type_mode', 'shared', 'local_ai_course_assistant');
 
         $provider = new voyage_embedding_provider();
         $doc = $provider->build_embed_payload(['a chunk of course material'], 'document');
@@ -423,7 +455,7 @@ final class rag_rerank_gate_test extends \advanced_testcase {
         set_config('embed_provider', 'voyage', 'local_ai_course_assistant');
         set_config('embed_model', 'voyage-4-large', 'local_ai_course_assistant');
         set_config('embed_query_model', 'voyage-4-lite', 'local_ai_course_assistant');
-        unset_config('embed_input_type_mode', 'local_ai_course_assistant');
+        set_config('embed_input_type_mode', 'shared', 'local_ai_course_assistant');
 
         $provider = new voyage_embedding_provider();
         $this->assertSame('voyage-4-large', $provider->build_embed_payload(['x'], 'document')['model']);
@@ -435,7 +467,7 @@ final class rag_rerank_gate_test extends \advanced_testcase {
         set_config('embed_provider', 'voyage', 'local_ai_course_assistant');
         set_config('embed_model', 'voyage-4-large', 'local_ai_course_assistant');
         set_config('embed_dtype', 'int8', 'local_ai_course_assistant');
-        unset_config('embed_input_type_mode', 'local_ai_course_assistant');
+        set_config('embed_input_type_mode', 'shared', 'local_ai_course_assistant');
 
         $provider = new voyage_embedding_provider();
         $doc = $provider->build_embed_payload(['x'], 'document');

@@ -171,14 +171,18 @@ class voyage_embedding_provider extends base_embedding_provider {
     /**
      * Wire input_type for a logical side of the call.
      *
-     * Shared mode (the default — see the class docblock for why) sends one
-     * input_type for both sides so queries and documents share an embedding
-     * space. Asymmetric mode sends the vendor's per-side value.
+     * Asymmetric mode (the DEFAULT) sends the vendor's per-side value: "query"
+     * on the retrieval call, "document" on the index call. Shared mode sends
+     * "document" for both, so queries and documents stay in one projection.
      *
      * Pure when $mode is supplied, which is how the tests pin it; passing null
      * reads embed_input_type_mode. An unset, empty or unrecognized mode is
-     * shared: this value reaches an outbound payload and decides whether the
-     * corpus is queryable, so it must never propagate unvalidated.
+     * ASYMMETRIC, which must stay in step with the default declared for
+     * embed_input_type_mode in settings.php: a site with no stored value and a
+     * site that has just saved the shipped default have to retrieve the same
+     * way. Only the exact string "shared" selects shared mode -- this value
+     * reaches an outbound payload and decides how the corpus is queried, so it
+     * is matched explicitly rather than by falling through.
      *
      * @param string $requested Logical side: 'document' or 'query'.
      * @param string|null $mode Explicit mode, or null to read config.
@@ -192,13 +196,13 @@ class voyage_embedding_provider extends base_embedding_provider {
         if ($mode === null) {
             $raw = get_config('local_ai_course_assistant', 'embed_input_type_mode');
             $mode = ($raw === false || trim((string) $raw) === '')
-                ? self::INPUT_MODE_SHARED
+                ? self::INPUT_MODE_ASYMMETRIC
                 : strtolower(trim((string) $raw));
         } else {
             $mode = strtolower(trim($mode));
         }
 
-        return ($mode === self::INPUT_MODE_ASYMMETRIC) ? $requested : self::SHARED_INPUT_TYPE;
+        return ($mode === self::INPUT_MODE_SHARED) ? self::SHARED_INPUT_TYPE : $requested;
     }
 
     /**
