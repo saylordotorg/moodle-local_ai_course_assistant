@@ -430,16 +430,31 @@ class support_mode {
     /**
      * Starters a support turn can actually service.
      *
-     * Extracted from the injector so it can be tested through the code that runs,
-     * rather than by a test re-implementing the same filter and asserting against
-     * its own copy -- which is what the first version of this test did, and it
-     * would have passed however the production filter behaved.
+     * Every BUILT-IN starter is course-oriented, without exception, so this
+     * drops all of them. That is not a guess; it is what they say:
      *
-     * Anything that is not a plain prompt goes through an endpoint still gated on
-     * the per-course capability: quiz through generate_quiz, voice and
-     * pronunciation through get_realtime_token and score_speech. 'focus-next' and
-     * 'study-plan' are plain prompts but are about course progress, which does not
-     * exist here.
+     *   study-plan        "...my study session in this course..."
+     *   ai-project-coach  "...a project or assignment for this course..."
+     *   focus-next        "...my current progress on this course's objectives..."
+     *   help-page         interpolates {page}, and is conditional on an activity
+     *   quiz              type=quiz, needs generate_quiz
+     *   ell-practice      type=voice, needs get_realtime_token
+     *   ell-pronunciation type=pronunciation, needs score_speech
+     *
+     * The first version of this filter excluded by TYPE and by two known keys,
+     * which let ai-project-coach through: it is a plain prompt, so it reaches no
+     * course-only endpoint and raises no error. It simply asks the assistant for
+     * help with a project "for this course" on a surface whose system prompt has
+     * just been told there is no course and not to redirect there. It was the
+     * only starter a support learner saw.
+     *
+     * Filtering cannot produce a good support starter set, only an empty one or
+     * a wrong one, so this returns the empty one and leaves the right answer to
+     * a purpose-built set (issue: support-mode starters).
+     *
+     * Administrator-defined starters are kept when they are plain prompts. An
+     * admin who writes "How do I get my certificate?" in Starter settings knows
+     * their own site, and nothing here should overrule that.
      *
      * @param array $starters
      * @return array
@@ -451,10 +466,13 @@ class support_mode {
                 if (!is_array($starter)) {
                     return false;
                 }
+                // Non-prompt types all reach an endpoint gated on the per-course
+                // capability, which a support learner does not hold.
                 if (($starter['type'] ?? 'prompt') !== 'prompt') {
                     return false;
                 }
-                return !in_array($starter['key'] ?? '', ['focus-next', 'study-plan'], true);
+                // Every built-in is written for a course. See the list above.
+                return empty($starter['builtin']);
             }
         ));
     }

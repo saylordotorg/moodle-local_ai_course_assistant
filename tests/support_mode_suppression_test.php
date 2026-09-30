@@ -259,47 +259,91 @@ final class support_mode_suppression_test extends \advanced_testcase {
     }
 
     /**
-     * filter_starters keeps only what a support turn can service.
+     * filter_starters drops every built-in, and keeps admin-authored prompts.
      *
      * Called through the production helper, not a copy of it. The first version
      * of this test re-implemented the filter and asserted against its own copy,
      * so it would have passed whatever the injector actually did.
      */
-    public function test_filter_starters_drops_everything_course_only(): void {
+    public function test_filter_starters_drops_every_builtin(): void {
         $starters = [
-            ['key' => 'help-page',         'type' => 'prompt'],
-            ['key' => 'quiz',              'type' => 'quiz'],
-            ['key' => 'ell-pronunciation', 'type' => 'pronunciation'],
-            ['key' => 'ell-practice',      'type' => 'voice'],
-            ['key' => 'focus-next',        'type' => 'prompt'],
-            ['key' => 'study-plan',        'type' => 'prompt'],
-            ['key' => 'ai-project-coach',  'type' => 'prompt'],
+            ['key' => 'help-page',         'type' => 'prompt',        'builtin' => true],
+            ['key' => 'quiz',              'type' => 'quiz',          'builtin' => true],
+            ['key' => 'ell-pronunciation', 'type' => 'pronunciation', 'builtin' => true],
+            ['key' => 'ell-practice',      'type' => 'voice',         'builtin' => true],
+            ['key' => 'focus-next',        'type' => 'prompt',        'builtin' => true],
+            ['key' => 'study-plan',        'type' => 'prompt',        'builtin' => true],
+            ['key' => 'ai-project-coach',  'type' => 'prompt',        'builtin' => true],
+            ['key' => 'site-support',      'type' => 'prompt'],  // admin-authored
         ];
 
         $kept = array_column(support_mode::filter_starters($starters), 'key');
 
-        $this->assertSame(['help-page', 'ai-project-coach'], $kept);
+        $this->assertSame(['site-support'], $kept);
     }
 
     /**
-     * The real built-in starters survive the filter without anything course-only.
+     * ai-project-coach specifically, because it is the one that got through.
      *
-     * Reads starter_manager's actual definitions, so a new course-only built-in
-     * is caught here rather than by a learner clicking it.
+     * It is a plain prompt, so it reaches no course-only endpoint and raises no
+     * error. Its prompt asks for help with a project "for this course" on a
+     * surface whose system prompt has just been told there is no course. It was
+     * the only starter a support learner saw, which is worse than none.
      */
-    public function test_no_real_builtin_starter_escapes_the_filter(): void {
+    public function test_the_project_coach_starter_does_not_reach_support_mode(): void {
+        $kept = support_mode::filter_starters([
+            ['key' => 'ai-project-coach', 'type' => 'prompt', 'builtin' => true],
+        ]);
+
+        $this->assertSame([], $kept);
+    }
+
+    /**
+     * No built-in starter is written for a courseless surface.
+     *
+     * Read from starter_manager's real definitions rather than a fixture, so a
+     * new built-in cannot quietly become the one exception. If a genuinely
+     * course-free built-in is ever added, this test fails and the filter should
+     * be revisited deliberately rather than by accident.
+     */
+    public function test_no_builtin_starter_is_course_free(): void {
+        $src = file_get_contents(__DIR__ . '/../classes/starter_manager.php');
+        $this->assertNotFalse($src);
+
+        preg_match_all(
+            "/'key'\s*=>\s*'([a-z-]+)'.*?'prompt'\s*=>\s*(\"[^\"]*\"|'[^']*'),/s",
+            $src, $m, PREG_SET_ORDER
+        );
+        $this->assertNotEmpty($m, 'could not read the built-in starter table');
+
+        foreach ($m as $hit) {
+            $key = $hit[1];
+            $prompt = trim($hit[2], "\"'");
+            if ($prompt === '') {
+                continue;   // type-driven; handled by the type check.
+            }
+            $this->assertMatchesRegularExpression(
+                '/course|\{page\}/i',
+                $prompt,
+                "Built-in starter '{$key}' no longer references a course or a page. "
+                    . "If it is genuinely usable outside a course, support mode's "
+                    . "filter should be revisited on purpose, not left to drop it."
+            );
+        }
+    }
+
+    /**
+     * End to end against the real definitions: support mode gets no built-ins.
+     */
+    public function test_real_builtins_all_drop_out(): void {
         $course = $this->getDataGenerator()->create_course();
 
         $starters = starter_manager::get_effective_starters((int) $course->id, true, true, false);
         $kept = support_mode::filter_starters($starters);
 
-        foreach ($kept as $starter) {
-            $this->assertSame('prompt', $starter['type'] ?? 'prompt');
-            $this->assertNotContains(
-                $starter['key'] ?? '',
-                ['quiz', 'focus-next', 'study-plan', 'ell-practice', 'ell-pronunciation'],
-                'starter "' . ($starter['key'] ?? '?') . '" is course-only and must not survive'
-            );
+        foreach ($kept as $s) {
+            $this->assertEmpty($s['builtin'] ?? false,
+                "built-in starter '" . ($s['key'] ?? '?') . "' reached support mode");
         }
     }
 }
