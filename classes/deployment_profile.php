@@ -48,6 +48,19 @@ final class deployment_profile {
             'rag_chunksize'          => '300',
             'backend_retry_attempts' => '2',
         ],
+        // The cheap, low-risk way to start (8.5.0): the chat model Saylor measured as cheapest and most
+        // compliant, a different vendor as the backup, a monthly cap on every course, an email when a day's
+        // spend jumps, and Socratic mode on. Needs a key for both vendors, see REQUIRES.
+        'recommended_start' => [
+            'provider'                     => 'gemini',
+            'model'                        => 'gemini-2.5-flash',
+            'failover_per_call_enabled'    => '1',
+            'spend_failover_chain'         => 'chat:openai',
+            'spend_cap_period'             => 'monthly',
+            'spend_cap_per_course_default' => '10',
+            'cost_anomaly_enabled'         => '1',
+            'socratic_mode_enabled'        => '1',
+        ],
         'hosted_large' => [
             'backend_context_tokens' => '0',
             'max_tokens'             => '1024',
@@ -58,15 +71,44 @@ final class deployment_profile {
         ],
     ];
 
+    /** Providers whose key a preset needs before it can be applied (a preset never writes a key). */
+    private const REQUIRES = [
+        'recommended_start' => ['gemini', 'openai'],
+    ];
+
+    /**
+     * The providers a preset needs a key for and does not have one for yet.
+     *
+     * A preset points chat at a provider and names a backup. Applying it on a site with no key for them would
+     * leave chat answering nothing, so {@see self::apply()} refuses until these are in Providers and keys.
+     *
+     * @param string $profile
+     * @return string[] provider ids, empty when the preset can be applied
+     */
+    public static function missing_keys(string $profile): array {
+        $missing = [];
+        foreach (self::REQUIRES[$profile] ?? [] as $provider) {
+            if (provider_keys::for_provider($provider) === null) {
+                $missing[] = $provider;
+            }
+        }
+        return $missing;
+    }
+
     /**
      * Apply a preset by writing its values into the plugin settings.
      *
      * @param string $profile one of {@see self::profiles()}
      * @throws \coding_exception on an unknown profile name
+     * @throws \moodle_exception when the preset needs a provider key the site does not have
      */
     public static function apply(string $profile): void {
         if (!isset(self::PRESETS[$profile])) {
             throw new \coding_exception('Unknown deployment profile: ' . $profile);
+        }
+        $missing = self::missing_keys($profile);
+        if ($missing) {
+            throw new \moodle_exception('profile:needs_keys', 'local_ai_course_assistant', '', implode(', ', $missing));
         }
         foreach (self::PRESETS[$profile] as $key => $value) {
             set_config($key, $value, 'local_ai_course_assistant');
