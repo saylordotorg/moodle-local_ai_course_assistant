@@ -2362,7 +2362,11 @@ if ($hassiteconfig) {
             'local_ai_course_assistant/' . $key,
             \local_ai_course_assistant\branding::apply(get_string($stringkey, 'local_ai_course_assistant')),
             \local_ai_course_assistant\branding::apply(get_string($stringkey . '_desc', 'local_ai_course_assistant')),
-            0
+            // Socratic mode ships ON (8.5.0): it is the setting that turns a tutor into a coach rather than an
+            // answer machine, and the learner can still ask for the answer outright. Only a NEW install gets
+            // this value: a site that already has the setting stored (every site since 4.5.0) keeps what it has,
+            // and a course's own override still wins. Every other pedagogy default stays off.
+            $key === 'socratic_mode_enabled' ? 1 : 0
         ));
         // v7.6.1 (CONTRIB-10574 #271): where the browser loads the Python
         // runtime from. No default, and empty means the sandbox stays off --
