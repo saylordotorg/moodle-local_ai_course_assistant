@@ -14,16 +14,24 @@ A 1:37 tour of version 8.4: an answer from the course with a link to its source,
 
 A 4:57 chaptered tour of version 8.4 for admins, teachers and developers: what learners and teachers see, the settings hub, providers, keys and failover, spend caps and branding, the 8.4 answer safety features (guidance rules, claim check, answer audit, review outcomes), what is off by default and the known limits, then privacy and installation. Recorded on a Saylor test site in a test course with test accounts and no student data. Narration is AI-generated.
 
-## Version 8.4.1
+## Version 8.4.2
 
-**Release Date:** November 2026
-**Plugin build:** 2026112610
+**Release Date:** December 2026
+**Plugin build:** 2026120400
 **Requires:** Moodle 4.5+ (2024100700). `version.php` declares support for Moodle 4.5 to 5.3; CI covers 4.5, 5.0, 5.1 and 5.3 (5.2 is declared but not tested).
 **Moodle Workplace:** not tested, and not recommended on a multi-tenant site. See [Moodle Workplace](#moodle-workplace) below.
 **License:** GPL v3+
 **Maturity:** Stable. In production on Saylor's Learn and Degrees sites.
 
 See the [Changelog](https://github.com/saylordotorg/moodle-local_ai_course_assistant/wiki/Changelog) for what's new and the [GitHub Releases](https://github.com/saylordotorg/moodle-local_ai_course_assistant/releases) page for the canonical version list.
+
+### What's new in 8.4.2
+
+Fixes support escalation to Zendesk, which had almost stopped opening tickets and failed without a trace.
+
+- **Failures are recorded.** When Zendesk refuses a ticket (bad or revoked token, API turned off, a server error, no answer) or the learner or course is missing, the audit log gets a `zendesk_ticket_failed` row with the reason and the HTTP status. It never holds the token, the learner's email or the conversation.
+- **The learner is told.** If a ticket cannot be created, the assistant says so and gives the site's own contact email (or the site's support link when none is set), instead of saying nothing.
+- **Fault reports now qualify.** The default escalation patterns also match plain failure reports in English (not working, frozen, can't open or access, error pages, not marked complete, password reset, certificate not received). The learner's own message must still match, so text planted in course content cannot open a ticket. A site that set its own Escalation intent patterns keeps them.
 
 ### What's new in 8.4.1
 

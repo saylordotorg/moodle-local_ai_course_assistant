@@ -57,6 +57,19 @@ class zendesk_client {
         '\b(aide|assistance|humain|personne)\b',
         '\b(hilfe|unterst|mensch|person)\b',
         '\b(ajuda|suporte|pessoa)\b',
+        // 8.4.2: failure reports. A learner who writes "the page is frozen" or
+        // "I can't open the exam" is asking for help with a fault but uses none
+        // of the words above, so after the 7.0.5 learner gate almost no ticket
+        // could open (Learn: 19 tickets in the 10 weeks before the gate reached
+        // production, none in the 12 weeks after). These still read the
+        // LEARNER's own message, which retrieved course content cannot write.
+        '\b(not working|isn\'?t working|stopped working|doesn\'?t work|does not work|won\'?t (work|load|open|play|save)|(is|are|looks|seems) broken|broken (link|links|page|button|video)|(is|are|got|went|keeps?) (frozen|freezing)|freezes|frozen (page|screen)|freezing up)\b',
+        '\b(can\'?t|cannot|can not|couldn\'?t|unable to|won\'?t let me)\s+(log ?in|sign ?in|access|open|load|view|submit|upload|download|find)\b',
+        '\b(error|http|status) ?(code )?(404|500|502|503|504)\b|\b(404|500|502|503|504) (error|page)\b|gateway time-?out',
+        '\b(got|getting|get|see|seeing|shows?|showing) an error\b|\berror (message|page)\b',
+        '\b(not|isn\'?t|aren\'?t|won\'?t) (being )?(marked|marking|counted|recorded|showing as)\b',
+        '\bpassword\b.{0,25}\b(reset|forgot|lost|not working|doesn\'?t work)\b|\b(forgot|forgotten|reset|lost) (my |the )?password\b',
+        '\bcertificate\b.{0,40}\b(not (received|arrived|issued|showing|available)|missing|never (came|arrived))\b|\b(didn\'?t|did not|haven\'?t|have not|never) (receive|received|get|got)\b.{0,25}\bcertificate\b',
     ];
 
     /**
@@ -216,8 +229,15 @@ class zendesk_client {
         $email = get_config('local_ai_course_assistant', 'zendesk_email');
         $token = \local_ai_course_assistant\secrets::get('zendesk_token');
 
-        $user = $DB->get_record('user', ['id' => $userid], 'id, firstname, lastname, email', MUST_EXIST);
-        $course = $DB->get_record('course', ['id' => $courseid], 'id, fullname', MUST_EXIST);
+        // IGNORE_MISSING, not MUST_EXIST: a chat outside a course (courseid 0) or a deleted
+        // user used to throw here, after the learner had already been answered, and nothing
+        // recorded that a ticket was lost.
+        $user = $DB->get_record('user', ['id' => $userid], 'id, firstname, lastname, email', IGNORE_MISSING);
+        $course = $DB->get_record('course', ['id' => $courseid], 'id, fullname', IGNORE_MISSING);
+        if (!$user || !$course) {
+            self::record_failure($userid, $courseid, 'record_missing');
+            return null;
+        }
 
         $subject = "AI Tutor Support: {$course->fullname} - " . shorten_text($question, 80);
         $pageurl = self::resolve_page_url($courseid, $pageid);
@@ -229,6 +249,7 @@ class zendesk_client {
         // hijacked values (e.g. injection of /, embedded port, IDN homograph).
         if (!security::is_safe_provider_url($url)) {
             debugging("Zendesk URL failed SSRF validation: {$url}", DEBUG_DEVELOPER);
+            self::record_failure($userid, $courseid, 'url_rejected');
             return null;
         }
 
@@ -245,32 +266,109 @@ class zendesk_client {
             ],
         ];
 
-        $curl = new \curl();
-        $curl->setopt([
-            'CURLOPT_HTTPHEADER' => [
-                'Content-Type: application/json',
-            ],
-            'CURLOPT_USERPWD' => "{$email}/token:{$token}",
-            'CURLOPT_RETURNTRANSFER' => true,
-            'CURLOPT_TIMEOUT' => 30,
-        ]);
+        try {
+            $curl = new \curl();
+            $curl->setopt([
+                'CURLOPT_HTTPHEADER' => [
+                    'Content-Type: application/json',
+                ],
+                'CURLOPT_USERPWD' => "{$email}/token:{$token}",
+                'CURLOPT_RETURNTRANSFER' => true,
+                'CURLOPT_TIMEOUT' => 30,
+            ]);
 
-        // Pin to the validated IP, closing the DNS-rebinding window.
-        $response = $curl->post(
-            $url,
-            json_encode($ticketdata),
-            security::resolve_pin_options($url)
-        );
-        $httpcode = $curl->get_info()['http_code'] ?? 0;
+            // Pin to the validated IP, closing the DNS-rebinding window.
+            $response = $curl->post(
+                $url,
+                json_encode($ticketdata),
+                security::resolve_pin_options($url)
+            );
+            $httpcode = (int) ($curl->get_info()['http_code'] ?? 0);
+        } catch (\Throwable $e) {
+            // The class name only: a message from curl or the DNS pin can carry the URL or headers.
+            self::record_failure($userid, $courseid, 'exception', 0, '', get_class($e));
+            return null;
+        }
 
         if ($httpcode >= 200 && $httpcode < 300) {
-            $data = json_decode($response, true);
+            $data = json_decode((string) $response, true);
             $ticketid = $data['ticket']['id'] ?? 'unknown';
             return "#{$ticketid}";
         }
 
-        debugging("Zendesk ticket creation failed: HTTP {$httpcode} - {$response}", DEBUG_DEVELOPER);
+        // Never the response body: Zendesk echoes the requester's email and the ticket text in
+        // validation errors. Only the short error code Zendesk names goes on the record.
+        self::record_failure($userid, $courseid, self::failure_reason($httpcode), $httpcode,
+            self::zendesk_error_code((string) $response));
         return null;
+    }
+
+    /** Audit action written when a ticket could not be created. Shown on the audit log page. */
+    public const FAILED_ACTION = 'zendesk_ticket_failed';
+
+    /**
+     * Name the cause of a failed ticket call in words an administrator can act on.
+     *
+     * @param int $httpcode HTTP status Zendesk answered with (0 when no answer arrived)
+     * @return string a short machine-readable reason
+     */
+    public static function failure_reason(int $httpcode): string {
+        $named = [0 => 'no_response', 401 => 'unauthorized', 403 => 'forbidden', 404 => 'not_found',
+            422 => 'rejected_ticket', 429 => 'rate_limited'];
+        if (isset($named[$httpcode])) {
+            return $named[$httpcode];
+        }
+        return $httpcode >= 500 ? 'zendesk_server_error' : 'http_' . $httpcode;
+    }
+
+    /**
+     * The short error code from a Zendesk error body ("error": "RecordInvalid"), or ''.
+     *
+     * Anything that is not a short plain word is dropped, because the same body can quote the
+     * learner's email address back.
+     *
+     * @param string $body raw response body
+     * @return string
+     */
+    public static function zendesk_error_code(string $body): string {
+        $data = json_decode($body, true);
+        $code = is_array($data) && isset($data['error']) && is_string($data['error']) ? $data['error'] : '';
+        return preg_match('/^[A-Za-z0-9 _.\'-]{1,60}$/', $code) ? $code : '';
+    }
+
+    /**
+     * Record a lost ticket on the audit log, where an administrator can see it.
+     *
+     * Before 8.4.2 a failure here went to debugging(DEBUG_DEVELOPER), which production never
+     * prints, so a revoked token or a disabled API looked exactly like "nobody asked".
+     * The record holds no token, no email and no transcript.
+     *
+     * @param int $userid learner the ticket was for
+     * @param int $courseid course the chat was in
+     * @param string $reason short machine-readable cause
+     * @param int $httpcode HTTP status, or 0
+     * @param string $zendeskerror short Zendesk error code, or ''
+     * @param string $exception exception class name, or ''
+     */
+    private static function record_failure(
+        int $userid,
+        int $courseid,
+        string $reason,
+        int $httpcode = 0,
+        string $zendeskerror = '',
+        string $exception = ''
+    ): void {
+        $details = ['reason' => $reason];
+        if ($httpcode) {
+            $details['http'] = $httpcode;
+        }
+        if ($zendeskerror !== '') {
+            $details['zendesk_error'] = $zendeskerror;
+        }
+        if ($exception !== '') {
+            $details['exception'] = $exception;
+        }
+        audit_logger::log(self::FAILED_ACTION, $userid, $courseid, $details);
     }
 
     /**

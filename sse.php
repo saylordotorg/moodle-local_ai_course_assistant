@@ -1413,6 +1413,29 @@ try {
                 $interactiontype,
                 $pageid ?: null
             );
+        } else {
+            // 8.4.2: the ticket could not be created (the reason is on the audit log, see
+            // zendesk_client::FAILED_ACTION). Before this the learner was told nothing, and a
+            // person who asked for help was left believing someone was on the way.
+            $supportemail = \local_ai_course_assistant\branding::contact_email();
+            $failmsg = $supportemail !== ''
+                ? get_string('chat:escalation_failed', 'local_ai_course_assistant', $supportemail)
+                : get_string('chat:escalation_failed_noemail', 'local_ai_course_assistant');
+            local_ai_course_assistant_sse_send(['token' => "\n\n" . $failmsg]);
+            conversation_manager::add_message(
+                $conv->id,
+                $userid,
+                $courseid,
+                'assistant',
+                $failmsg,
+                0,
+                '',
+                null,
+                null,
+                null,
+                $interactiontype,
+                $pageid ?: null
+            );
         }
     }
 
