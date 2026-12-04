@@ -466,6 +466,9 @@ final class lang_completeness_test extends \basic_testcase {
         'radar:js_schedule_new',
         'radar:js_placeholder_courseids',
         'radar:js_placeholder_provider',
+        // 8.4.2: what a learner is told when a support ticket could not be created. English first.
+        'chat:escalation_failed',
+        'chat:escalation_failed_noemail',
     ];
 
     /**
