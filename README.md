@@ -364,6 +364,20 @@ Model names and prices change often. For current model recommendations, prices a
 - Monitor usage in the analytics dashboard
 - Consider self-hosted options (Ollama) for unlimited use
 
+### Choosing a model and estimating cost
+
+Prices checked 7 December 2026 against each vendor's official pages (US dollars per million tokens). One SOLA answer averages about 5,500 input and 210 output tokens on Saylor's production sites, and an active SOLA user asks about 3.6 questions a month. The monthly estimates below add 20% for retrieval, embeddings and quizzes, ignore cached-input discounts, and exclude voice and avatars.
+
+| Model | Input | Output | Per 1,000 answers | Small (500 users) | Medium (5,000) | Large (50,000) |
+|---|---|---|---|---|---|---|
+| claude-haiku-5-5 or gpt-6-luna | $0.10 | $0.50 | $0.66 | $1 | $14 | $141 |
+| gemini-3.1-flash-lite | $0.25 | $1.50 | $1.69 | $4 | $37 | $365 |
+| gemini-3.5-flash-lite | $0.30 | $2.50 | $2.17 | $5 | $47 | $470 |
+| gpt-6.1-terra | $1.00 | $5.00 | $6.55 | $14 | $141 | $1,415 |
+| claude-sonnet-5-5 or gpt-6.2-sol | $2.00 | $10.00 | $13.10 | $28 | $283 | $2,830 |
+
+"Users" are learners who ask at least one question in the month, not enrolled learners. We have not benchmarked every model listed inside SOLA, so test a candidate on a development site first. The wiki page [LLM Recommendations and Cost Guide](https://github.com/saylordotorg/moodle-local_ai_course_assistant/wiki/LLM-Recommendations-and-Costs) has all models, the picks by scale, a 20-question check, and the model retirement dates to watch.
+
 ## Performance
 
 ### Optimizations Implemented
