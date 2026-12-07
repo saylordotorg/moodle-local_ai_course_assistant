@@ -209,7 +209,7 @@ Every page opens with a row of links to the other pages. A bookmark to an older 
 1. **Enable Plugin:** Turn on the AI Course Assistant (**Essentials**)
 2. **Providers and keys** (**Models and keys**): Add a row for your provider and paste its API key. Keys are encrypted at rest and never shown again, only their last four characters (see API Key Handling)
 3. **AI Provider** (**Models and keys**): Choose the default provider (Claude, OpenAI, etc.). Chat uses the key of that provider's row only when the row's base URL is the same as **API Base URL** (both compared with spaces trimmed; both empty is the normal case). If you give the row a base URL of its own that differs, and no keyed row matches, the next admin page after a save warns that chat still uses the previous default key
-4. **Model** (**Models and keys**): Select the model (e.g., gemini-2.5-flash, gpt-4o-mini, claude-sonnet-5-5)
+4. **Model** (**Models and keys**): Select the model (see the LLM Recommendations and Cost Guide wiki page for current choices)
 
 ### Recommended Settings
 - **System Prompt:** Customize the AI's personality and behavior (**Models and keys**)
@@ -352,30 +352,16 @@ ai_course_assistant/
 
 ### Supported Providers
 
-1. **Claude (Anthropic)**
-   - Models: claude-sonnet-5-5, claude-opus-5-5, claude-haiku-4-5 (and earlier)
-   - API: `https://api.anthropic.com`
+Claude (Anthropic), OpenAI, Gemini (Google), Mistral, DeepSeek, xAI, MiniMax, OpenRouter, Together, Ollama (self-hosted), Moodle `core_ai`, and any OpenAI-compatible endpoint (Custom). Add one row per provider in **Models and keys > Providers and keys**.
 
-2. **OpenAI**
-   - Models: gpt-4o-mini, gpt-4o, gpt-5-mini (and earlier)
-   - API: `https://api.openai.com`
-
-3. **Ollama (Self-Hosted)**
-   - Models: llama3, mistral, codellama, etc.
-   - API: `http://localhost:11434` (default)
-
-4. **MiniMax**
-   - Models: MiniMax-Text-01
-   - API: `https://api.minimax.chat`
-
-5. **Custom OpenAI-Compatible**
-   - Any API following OpenAI's chat completions format
+Model names and prices change often. For current model recommendations, prices and retirement dates, and monthly cost estimates at small, medium and large scale, see the wiki page [LLM Recommendations and Cost Guide](https://github.com/saylordotorg/moodle-local_ai_course_assistant/wiki/LLM-Recommendations-and-Costs). For installation, see [Installation and Setup](https://github.com/saylordotorg/moodle-local_ai_course_assistant/wiki/Installation).
 
 ### Cost Considerations
 
+- Set spend caps (**Cost and reliability**) before opening SOLA to learners
 - Configure max history to control token usage
 - Use rate limiting to prevent runaway costs
-- Monitor usage in analytics dashboard
+- Monitor usage in the analytics dashboard
 - Consider self-hosted options (Ollama) for unlimited use
 
 ## Performance
