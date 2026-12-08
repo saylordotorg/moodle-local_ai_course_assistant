@@ -14,16 +14,25 @@ A 1:37 tour of version 8.4: an answer from the course with a link to its source,
 
 A 4:57 chaptered tour of version 8.4 for admins, teachers and developers: what learners and teachers see, the settings hub, providers, keys and failover, spend caps and branding, the 8.4 answer safety features (guidance rules, claim check, answer audit, review outcomes), what is off by default and the known limits, then privacy and installation. Recorded on a Saylor test site in a test course with test accounts and no student data. Narration is AI-generated.
 
-## Version 8.4.2
+## Version 8.4.3
 
 **Release Date:** December 2026
-**Plugin build:** 2026120400
+**Plugin build:** 2026120801
 **Requires:** Moodle 4.5+ (2024100700). `version.php` declares support for Moodle 4.5 to 5.3; CI covers 4.5, 5.0, 5.1 and 5.3 (5.2 is declared but not tested).
 **Moodle Workplace:** not tested, and not recommended on a multi-tenant site. See [Moodle Workplace](#moodle-workplace) below.
 **License:** GPL v3+
 **Maturity:** Stable. In production on Saylor's Learn and Degrees sites.
 
 See the [Changelog](https://github.com/saylordotorg/moodle-local_ai_course_assistant/wiki/Changelog) for what's new and the [GitHub Releases](https://github.com/saylordotorg/moodle-local_ai_course_assistant/releases) page for the canonical version list.
+
+### What's new in 8.4.3
+
+Fixes answers that mixed up the rules of two exams in the same course.
+
+- **Every passage names its source.** Each course passage the assistant is given now starts with a Source line: the activity and section it comes from, or "course page". Before, a passage carried only a number, so a model could not tell the certificate exam's rules from the credit exam's.
+- **Course page text names its section.** Text from the course overview and section descriptions now starts with the name of the section it comes from. Before, the credit exam's details sat in a passage with no exam name at all.
+- **A new rule for items with different rules.** The assistant is told to keep each limit with the item its passage names, and when the learner has not said which item they mean, to give each one's rule and then ask.
+- **Upgrade:** course page passages get their new section names the next time each course is reindexed, which re-embeds those passages once (a small one-time cost). Purge caches after the upgrade.
 
 ### What's new in 8.4.2
 
@@ -209,7 +218,7 @@ Every page opens with a row of links to the other pages. A bookmark to an older 
 1. **Enable Plugin:** Turn on the AI Course Assistant (**Essentials**)
 2. **Providers and keys** (**Models and keys**): Add a row for your provider and paste its API key. Keys are encrypted at rest and never shown again, only their last four characters (see API Key Handling)
 3. **AI Provider** (**Models and keys**): Choose the default provider (Claude, OpenAI, etc.). Chat uses the key of that provider's row only when the row's base URL is the same as **API Base URL** (both compared with spaces trimmed; both empty is the normal case). If you give the row a base URL of its own that differs, and no keyed row matches, the next admin page after a save warns that chat still uses the previous default key
-4. **Model** (**Models and keys**): Select the model (see the LLM Recommendations and Cost Guide wiki page for current choices)
+4. **Model** (**Models and keys**): Select the model (see the [LLM Recommendations and Cost Guide](https://github.com/saylordotorg/moodle-local_ai_course_assistant/wiki/LLM-Recommendations-and-Costs) wiki page for current choices, also available as a [read-only Google Doc](https://docs.google.com/document/d/1spfYVb6lTsZxb2ynDA3Ci1ynNo2ABKLK1XUGdz9xQRg/edit))
 
 ### Recommended Settings
 - **System Prompt:** Customize the AI's personality and behavior (**Models and keys**)
@@ -354,7 +363,7 @@ ai_course_assistant/
 
 Claude (Anthropic), OpenAI, Gemini (Google), Mistral, DeepSeek, xAI, MiniMax, OpenRouter, Together, Ollama (self-hosted), Moodle `core_ai`, and any OpenAI-compatible endpoint (Custom). Add one row per provider in **Models and keys > Providers and keys**.
 
-Model names and prices change often. For current model recommendations, prices and retirement dates, and monthly cost estimates at small, medium and large scale, see the wiki page [LLM Recommendations and Cost Guide](https://github.com/saylordotorg/moodle-local_ai_course_assistant/wiki/LLM-Recommendations-and-Costs). For installation, see [Installation and Setup](https://github.com/saylordotorg/moodle-local_ai_course_assistant/wiki/Installation).
+Model names and prices change often. For current model recommendations, prices and retirement dates, and monthly cost estimates at small, medium and large scale, see the wiki page [LLM Recommendations and Cost Guide](https://github.com/saylordotorg/moodle-local_ai_course_assistant/wiki/LLM-Recommendations-and-Costs), also available as a [read-only Google Doc](https://docs.google.com/document/d/1spfYVb6lTsZxb2ynDA3Ci1ynNo2ABKLK1XUGdz9xQRg/edit). For installation, see [Installation and Setup](https://github.com/saylordotorg/moodle-local_ai_course_assistant/wiki/Installation).
 
 ### Cost Considerations
 
@@ -376,7 +385,7 @@ Prices checked 7 December 2026 against each vendor's official pages (US dollars 
 | gpt-6.1-terra | $1.00 | $5.00 | $6.55 | $14 | $141 | $1,415 |
 | claude-sonnet-5-5 or gpt-6.2-sol | $2.00 | $10.00 | $13.10 | $28 | $283 | $2,830 |
 
-"Users" are learners who ask at least one question in the month, not enrolled learners. We have not benchmarked every model listed inside SOLA, so test a candidate on a development site first. The wiki page [LLM Recommendations and Cost Guide](https://github.com/saylordotorg/moodle-local_ai_course_assistant/wiki/LLM-Recommendations-and-Costs) has all models, the picks by scale, a 20-question check, and the model retirement dates to watch.
+"Users" are learners who ask at least one question in the month, not enrolled learners. Saylor benchmarked a set of models on 7 December 2026, and the guide has the results. Test any candidate on a development site first. The wiki page [LLM Recommendations and Cost Guide](https://github.com/saylordotorg/moodle-local_ai_course_assistant/wiki/LLM-Recommendations-and-Costs) has all models, the picks by scale, a 20-question check, and the model retirement dates to watch. It is also available as a [read-only Google Doc](https://docs.google.com/document/d/1spfYVb6lTsZxb2ynDA3Ci1ynNo2ABKLK1XUGdz9xQRg/edit).
 
 ## Performance
 
