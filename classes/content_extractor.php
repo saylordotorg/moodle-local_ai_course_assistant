@@ -106,8 +106,9 @@ TXT;
      *
      * @param int $courseid
      * @return array|null ['cmid'=>null, 'modtype'=>'course', 'title'=>string,
-     *                     'section'=>'', 'text'=>string] or null when the course
-     *                     carries no substantial front matter.
+     *                     'section'=>'', 'text'=>string, 'parts'=>array of
+     *                     ['heading'=>string, 'text'=>string]] or null when the
+     *                     course carries no substantial front matter.
      */
     public static function extract_course_level(int $courseid): ?array {
         global $DB;
@@ -121,7 +122,7 @@ TXT;
 
         $coursesummary = trim(html_to_text((string) ($course->summary ?? ''), 0, false));
         if ($coursesummary !== '') {
-            $parts[] = "Course overview\n" . $coursesummary;
+            $parts[] = ['heading' => 'Course overview', 'text' => "Course overview\n" . $coursesummary];
         }
 
         // Section summaries, in course order, each labelled with its own name so
@@ -141,15 +142,15 @@ TXT;
             if ($summary === '') {
                 continue;
             }
-            $name = get_section_name($courseid, $section);
-            $parts[] = trim($name) . "\n" . $summary;
+            $name = trim(get_section_name($courseid, $section));
+            $parts[] = ['heading' => $name, 'text' => $name . "\n" . $summary];
         }
 
         if (empty($parts)) {
             return null;
         }
 
-        $text = implode("\n\n", $parts);
+        $text = implode("\n\n", array_column($parts, 'text'));
         if (!self::is_indexable_text($text)) {
             return null;
         }
@@ -160,6 +161,9 @@ TXT;
             'title'   => (string) $course->fullname,
             'section' => '',
             'text'    => $text,
+            // Each section's name travels with its text so every chunk can be
+            // labelled with the section it starts in (content_chunker::chunk_parts).
+            'parts'   => $parts,
         ];
     }
 

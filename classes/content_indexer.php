@@ -157,12 +157,7 @@ class content_indexer {
                 break;
             }
             try {
-                $chunks = content_chunker::chunk(
-                    $mod['text'],
-                    $mod['title'],
-                    $mod['section'],
-                    $chunksize
-                );
+                $chunks = content_chunker::chunk_module($mod, $chunksize);
 
                 // Contextualized models embed a whole document at once so each
                 // chunk vector encodes its surroundings, so the vectors for this

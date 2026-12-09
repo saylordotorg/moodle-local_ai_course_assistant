@@ -172,6 +172,60 @@ class context_builder {
     }
 
     /**
+     * Rule sent with retrieved passages: keep each fact with the item its
+     * passage names. Passages about different exams (or any items with their
+     * own rules) were otherwise merged into one answer with the wrong item's
+     * numbers. Measured on BUS 101's retake question (certificate exam:
+     * unlimited attempts, 7 days apart; credit exam: 3 attempts, 14 days).
+     */
+    public const PASSAGE_SOURCES_RULE =
+        "Each passage starts with a Source line naming the activity or course page it comes from. "
+        . "Passages can describe different items that have different rules, for example a certificate "
+        . "exam and a credit exam. Keep every number, limit and rule with the item its own passage or "
+        . "heading names, and never carry one item's rule over to another. When the question could "
+        . "mean more than one of these items and the learner has not said which, answer for each one "
+        . "separately, naming it and giving its own rule, then ask which one they are taking. Do not "
+        . "reply with only that question.";
+
+    /**
+     * Human-readable source of a retrieved passage, for its Source line.
+     *
+     * An activity passage is named by its activity (and section); a course-level
+     * passage (cmid null: the course summary and section summaries) says so.
+     * Returns '' when nothing can be resolved. Plain text on one line, capped;
+     * the caller fences it with the passage.
+     *
+     * @param array $chunk    A retrieved chunk (cmid, modtype, courseid).
+     * @param int   $courseid The course the prompt is for.
+     * @return string
+     */
+    public static function passage_source(array $chunk, int $courseid): string {
+        $cmid = (int) ($chunk['cmid'] ?? 0);
+        $chunkcourse = (int) ($chunk['courseid'] ?? 0) ?: $courseid;
+        $source = '';
+        if ($cmid > 0) {
+            try {
+                $modinfo = get_fast_modinfo($chunkcourse);
+                $cm = $modinfo->cms[$cmid] ?? null;
+                if ($cm) {
+                    $source = 'activity "' . $cm->name . '"';
+                    $sectionname = (string) get_section_name($chunkcourse, $cm->sectionnum);
+                    if ($sectionname !== '' && $sectionname !== $cm->name) {
+                        $source .= ' in section "' . $sectionname . '"';
+                    }
+                }
+            } catch (\Throwable $e) {
+                $source = '';
+            }
+        } else if ((string) ($chunk['modtype'] ?? '') === 'course') {
+            $source = 'course page (course overview and section descriptions; '
+                . 'a [name] tag at the start of the text names the section it comes from)';
+        }
+        $source = trim(preg_replace('/\s+/', ' ', strip_tags($source)));
+        return \core_text::substr($source, 0, 200);
+    }
+
+    /**
      * Build the system prompt for a course and user.
      *
      * When $retrieved_chunks is non-empty (RAG mode), course content in the prompt
@@ -311,9 +365,15 @@ class context_builder {
 
         // Determine course content: RAG chunks or full content stuffing.
         if ($ragmode) {
-            // Number each chunk so the AI can cite it inline with [[c:N]].
-            // Include source title when we can resolve it, so the AI has
-            // human-readable context for what it's citing.
+            // Number each chunk so the AI can cite it inline with [[c:N]], and
+            // name the activity or course page it came from on a Source line.
+            // The comment here promised a source title since citations shipped,
+            // but only the cmid was printed, and a bare number tells the model
+            // nothing: on BUS 101 the certificate exam, the credit exam and a
+            // course-page passage about the credit exam came back together, and
+            // gemini-2.5-flash and gemini-3.5-flash-lite gave the credit exam's
+            // "3 attempts, 14 days" as the certificate exam's rule on 2 of 3
+            // runs each.
             $numbered = [];
             foreach (array_values($retrieved_chunks) as $i => $chunk) {
                 $label = "[c:{$i}]";
@@ -321,11 +381,14 @@ class context_builder {
                 if ($cmid > 0) {
                     $label .= " (cmid: {$cmid})";
                 }
-                // Fenced here as well as sanitised at index time: rows written
-                // before the sanitiser existed, or by any future writer that
-                // forgets it, still arrive unfenced otherwise.
+                // The Source line is course-author text (an activity name), so it
+                // goes inside the fence with the passage. Fenced here as well as
+                // sanitised at index time: rows written before the sanitiser
+                // existed, or by any future writer that forgets it, still arrive
+                // unfenced otherwise.
+                $source = self::passage_source($chunk, $courseid);
                 $numbered[] = $label . "\n" . \local_ai_course_assistant\security::fence_untrusted(
-                    (string) ($chunk['content'] ?? ''),
+                    ($source !== '' ? "Source: {$source}\n" : '') . (string) ($chunk['content'] ?? ''),
                     'retrieved passage'
                 );
             }
@@ -335,6 +398,7 @@ class context_builder {
                 . "supports (for example: \"Photosynthesis occurs in chloroplasts [[c:0]].\"). "
                 . "Only cite a passage if you actually used it. Do not invent citation numbers. "
                 . "Do not cite [[c:N]] for general knowledge that is not in these passages.\n\n"
+                . self::PASSAGE_SOURCES_RULE . "\n\n"
                 . implode("\n\n---\n\n", $numbered);
         } else if ($skipwidedump) {
             // v5.3.6: current page yielded usable content; skip the wide
