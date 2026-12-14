@@ -402,6 +402,8 @@ class support_mode {
         'voicetabenabled'         => false,
         'talkingavatarenabled'    => false,
         'quizenabled'             => false,
+        // 8.7.0 (#384): images in chat are a per-course feature.
+        'imageinput'              => false,
     ];
 
     /**

@@ -33,7 +33,8 @@ define([
     'core/str',
     'local_ai_course_assistant/gemini_live',
     'local_ai_course_assistant/voice_safety',
-], function(UI, SSE, Repo, Speech, Realtime, Voice, I18nStrings, PathMap, Str, GeminiLive, VoiceSafety) {
+    'local_ai_course_assistant/image_input',
+], function(UI, SSE, Repo, Speech, Realtime, Voice, I18nStrings, PathMap, Str, GeminiLive, VoiceSafety, ImageInput) {
 
     /**
      * The live voice session, whichever engine runs it: OpenAI/xAI Realtime or Gemini Live (8.2.0).
@@ -180,6 +181,10 @@ define([
     let sessionStartTime = Date.now();
     /** @type {boolean} Whether a message is currently being sent/streamed */
     let sending = false;
+    // 8.7.0 (#384): the image composer, or null when images are off here.
+    let imageCtl = null;
+    // 8.7.0 (#384): the image of a question that got the language question back, for its one resend.
+    let resendImage = null;
     /** @type {AbortController|null} Current stream controller */
     let streamController = null;
     /** @type {string} Student's first name for personalized greeting */
@@ -1719,6 +1724,7 @@ define([
         initContextDebug(root);
         bindEvents();
         bindPersonalizationControl(root);
+        imageCtl = ImageInput.init(root, {input: UI.getElements().input || null});
         syncComposerLlmControls(root);
         initSpeech();
         syncVoicePanel();
@@ -6270,10 +6276,19 @@ define([
         // Track last session topic for personalized welcome-back.
         updateLastSession();
 
+        // 8.7.0 (#384): the attached image goes with this message only, then leaves the composer. The resend after the
+        // language question carries the same image again (the model has not answered about it yet); any other send
+        // drops that held image.
+        const sentImage = resend ? resendImage : (imageCtl ? imageCtl.take() : null);
+        resendImage = null;
+        if (sentImage && !resend) {
+            imageCtl.clear(false);
+        }
+
         // Add user message. A resend after the language question is the same
         // question again, so it does not get a second bubble.
         if (!resend) {
-            addUserMsg(text, null);
+            addUserMsg(sentImage ? text + '\n\n[image attached]' : text, null);
         }
         UI.showTyping(true);
 
@@ -6300,6 +6315,9 @@ define([
         }
         if (resend) {
             postData.resend = 1;
+        }
+        if (sentImage) {
+            postData.image = sentImage.base64;
         }
         const heldLangs = getLangHold();
         if (heldLangs.length) {
@@ -6480,6 +6498,8 @@ define([
                         }
                     }
                     if (parsed.langAsked) {
+                        // 8.7.0 (#384): held for the resend the language buttons make.
+                        resendImage = sentImage;
                         // The model asked whether to switch language instead of
                         // answering; the buttons are the answer. With no usable
                         // language to offer, the question is simply answered.
@@ -6522,7 +6542,7 @@ define([
                 streamController = null;
                 UI.setInputEnabled(true);
             },
-            onError: function(errorMsg) {
+            onError: function(errorMsg, errorData) {
                 UI.showTyping(false);
                 if (fullText) {
                     const parsed = parseAssistantDecorators(fullText);
@@ -6547,7 +6567,10 @@ define([
                     'Stream payload line exceeded safety cap': 'chat:error_stream_cap',
                     'Stream connection failed': 'chat:error_stream_connection',
                 };
-                if (typeof errorMsg === 'string' && transportKeys[errorMsg.trim()]) {
+                if (errorData && errorData.imagerefused && typeof errorMsg === 'string') {
+                    // 8.7.0 (#384): the server refused the image and said why, and how to carry on in text.
+                    addAssistantMsg(errorMsg);
+                } else if (typeof errorMsg === 'string' && transportKeys[errorMsg.trim()]) {
                     uiText(transportKeys[errorMsg.trim()]).then(addAssistantMsg).catch(function() { /**/ });
                 } else if (errorMsg.includes('401') || errorMsg.includes('auth')) {
                     Str.get_string('chat:error_auth', 'local_ai_course_assistant').then(function(msg) {
@@ -6590,6 +6613,17 @@ define([
                 sending = false;
                 streamController = null;
                 UI.setInputEnabled(true);
+                if (sentImage) {
+                    // 8.7.0 (#384): the question is never lost with the image. Put it back in the box so it can be
+                    // sent as text, and say how (the server's refusal already says so; any other failure gets it here).
+                    if (!(errorData && errorData.imagerefused) && imageCtl && imageCtl.failedText()) {
+                        addAssistantMsg(imageCtl.failedText());
+                    }
+                    if (!UI.getInputValue()) {
+                        UI.setInputValue(text);
+                    }
+                    UI.updateSendButton();
+                }
             },
         });
     };

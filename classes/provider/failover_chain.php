@@ -211,7 +211,9 @@ class failover_chain implements provider_interface {
                 // v7.8.8: a provider that refused this request as malformed is not
                 // necessarily broken. Ask again with the history repaired, then with
                 // only the newest exchange, before calling it a failure.
-                $variants = self::history_variants_for_retry($e, $messages, $entry);
+                // 8.7.0 (#384): a refused image is not a history problem, so no shorter-history retries (each would
+                // resend and re-bill the image).
+                $variants = empty($options['attachment']) ? self::history_variants_for_retry($e, $messages, $entry) : [];
                 if ($remembered) {
                     // The provider refused the remembered variant itself: forget it, and try the
                     // others. A rate limit, outage or timeout says nothing about the history, so
@@ -255,7 +257,7 @@ class failover_chain implements provider_interface {
                         );
                     }
                 }
-                $circuit = $this->note_failure($entry, $e);
+                $circuit = $this->note_failure($entry, $e, !empty($options['attachment']));
                 $this->audit_fallthrough($entry, $e, $elapsed, $circuit);
                 $primaryfailed = $primaryfailed || $i === 0;
                 $firsterr = $firsterr ?? $e;
@@ -337,7 +339,9 @@ class failover_chain implements provider_interface {
                 $elapsed = microtime(true) - $start;
                 // v7.8.8: as in chat_completion(): the repaired history, then the newest
                 // exchange only, still before anything has reached the learner.
-                $variants = self::history_variants_for_retry($e, $messages, $entry);
+                // 8.7.0 (#384): a refused image is not a history problem, so no shorter-history retries (each would
+                // resend and re-bill the image).
+                $variants = empty($options['attachment']) ? self::history_variants_for_retry($e, $messages, $entry) : [];
                 if ($remembered) {
                     // The provider refused the remembered variant itself: forget it, and try the
                     // others. A rate limit, outage or timeout says nothing about the history, so
@@ -393,7 +397,7 @@ class failover_chain implements provider_interface {
                         );
                     }
                 }
-                $circuit = $this->note_failure($entry, $e);
+                $circuit = $this->note_failure($entry, $e, !empty($options['attachment']));
                 $this->audit_fallthrough($entry, $e, $elapsed, $circuit);
                 $primaryfailed = $primaryfailed || $i === 0;
                 $firsterr = $firsterr ?? $e;
@@ -464,6 +468,16 @@ class failover_chain implements provider_interface {
     public function model_id(): string {
         $member = $this->lastused ?? $this->primary;
         return method_exists($member, 'model_id') ? (string) $member->model_id() : '';
+    }
+
+    /**
+     * Every provider this chain may call, primary first (8.7.0, #384: an attached image is sent only when every
+     * member can read it, so a text-only backup never answers as if it had seen the image).
+     *
+     * @return provider_interface[]
+     */
+    public function members(): array {
+        return array_map(fn(array $entry) => $entry['provider'], $this->build_chain());
     }
 
     /**
@@ -559,14 +573,20 @@ class failover_chain implements provider_interface {
      *
      * @param array $entry The failed chain member.
      * @param \Throwable $error
+     * @param bool $withimage 8.7.0 (#384): the request carried an attached image. A request refusal then says
+     *        something about that image (too large, unreadable), not the provider, so it does not count toward
+     *        REFUSALS_TO_OPEN: a few oversized images must not move the site key onto the fallback.
      * @return string 'opened', 'counting' (a passing fault still being counted) or 'unaffected' (a refused request
      *         still being counted).
      */
-    private function note_failure(array $entry, \Throwable $error): string {
+    private function note_failure(array $entry, \Throwable $error, bool $withimage = false): string {
         $effect = self::circuit_effect($error);
         $scope = self::circuit_scope($entry['label'], $entry['provider']);
         $runs = self::runs_key($entry['label'], $entry['provider']);
         if ($effect === 'skip') {
+            return 'unaffected';
+        }
+        if ($effect === 'none' && $withimage) {
             return 'unaffected';
         }
         if ($effect === 'none') {

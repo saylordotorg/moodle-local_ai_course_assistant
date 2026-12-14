@@ -993,6 +993,18 @@ class hook_callbacks {
                 get_string('personalization:toggle_failed', 'local_ai_course_assistant');
         }
 
+        // 8.7.0 (#384): images in chat. Nothing renders unless the site and this course allow it, and never on a quiz
+        // page or while the quiz lock applies. sse.php checks all of it again and refuses on its own.
+        $imageinputdata = \local_ai_course_assistant\image_input::widget_data(
+            (int) $courseid,
+            $isquizpage,
+            $attemptlocked || $quizlocked,
+            (int) ($USER->id ?? 0)
+        );
+        if ($imageinputdata !== null) {
+            $templatedata = array_merge($templatedata, $imageinputdata);
+        }
+
         // CDN mode: serve JS/CSS from external CDN instead of Moodle's AMD loader.
         $cdnurl = get_config('local_ai_course_assistant', 'cdn_url');
         if (!empty($cdnurl)) {

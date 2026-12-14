@@ -857,6 +857,9 @@ class security {
             '~\bAIza[A-Za-z0-9._\-]{10,}~' => '[redacted-key]',
             // Long opaque query-string credentials, e.g. ?key=... / &token=...
             '~([?&](?:key|token|access_token|api_key)=)[^&\s]+~i' => '$1[redacted]',
+            // 8.7.0 (#384): a long base64 run (an attached image, or any other encoded payload a vendor quotes
+            // back). Nothing that belongs in an error line is 200 base64 characters with no break.
+            '~[A-Za-z0-9+/]{200,}={0,2}~' => '[data]',
         ];
         foreach ($patterns as $re => $replacement) {
             $result = preg_replace($re, $replacement, $text);
