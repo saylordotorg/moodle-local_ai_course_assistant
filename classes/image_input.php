@@ -62,6 +62,12 @@ class image_input {
     /** @var int[] Allowed range for the pixel cap. */
     public const MAX_PX_RANGE = [256, 8000];
 
+    /**
+     * @var int Cap on width x height whatever the per-side cap (4096 x 4096), so one request never makes GD hold more
+     *     than about 64 MB of bitmap.
+     */
+    public const MAX_AREA = 16777216;
+
     /** @var string[] Accepted types, by sniffed MIME. */
     public const MIMES = ['image/png', 'image/jpeg', 'image/webp'];
 
@@ -351,11 +357,11 @@ class image_input {
         if (!self::course_enabled($courseid) || self::is_quiz_page($courseid, $pageid)) {
             throw new image_input_exception('unavailable');
         }
-        $image = self::decode_and_check($encoded, self::max_bytes(), self::max_px());
+        // The cheap refusals first: nothing is decoded for a course whose model cannot read it.
         if (!self::configured_model_reads_images($courseid)) {
             throw new image_input_exception('model');
         }
-        return $image;
+        return self::decode_and_check($encoded, self::max_bytes(), self::max_px());
     }
 
     /**
@@ -401,7 +407,7 @@ class image_input {
         }
         $width = (int) $info[0];
         $height = (int) $info[1];
-        if ($width > $maxpx || $height > $maxpx) {
+        if ($width > $maxpx || $height > $maxpx || $width * $height > self::MAX_AREA) {
             throw new image_input_exception('dimensions');
         }
         [$clean, $outmime] = self::reencode($bytes, $mime);

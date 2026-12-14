@@ -265,6 +265,12 @@ final class image_input_test extends \advanced_testcase {
         $this->assertSame('', self::refusal($png, 4194304, 300));
         $tall = self::make_image('jpeg', 10, 500);
         $this->assertSame('dimensions', self::refusal($tall, 4194304, 256));
+        // A huge bitmap is refused from its header alone, before GD decodes it, even under a large per-side cap.
+        $ihdr = pack('NN', 5000, 4000) . "\x08\x02\x00\x00\x00";
+        $bomb = "\x89PNG\r\n\x1a\n" . pack('N', 13) . 'IHDR' . $ihdr . pack('N', crc32('IHDR' . $ihdr))
+            . pack('N', 4) . 'IDAT' . 'xxxx' . pack('N', 0);
+        $this->assertSame('dimensions', self::refusal($bomb, 4194304, 8000), 'over MAX_AREA');
+        $this->assertSame('dimensions', self::refusal($bomb, 4194304, 4096), 'over the per-side cap');
         // An oversized payload is refused before it is decoded.
         try {
             image_input::decode_and_check(str_repeat('A', 2000), 1000, 4096);

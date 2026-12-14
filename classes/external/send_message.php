@@ -207,6 +207,22 @@ class send_message extends external_api {
             $params['image'] = '';
         }
 
+        // 8.7.0 (#384): with an image, the client that will answer is built (and checked) before the question is stored,
+        // so a refusal stores nothing. Without an image the order is exactly as before.
+        $provider = null;
+        if ($imageturn !== null) {
+            $provider = base_provider::create_from_config((int) $params['courseid']);
+            if (!\local_ai_course_assistant\image_input::provider_reads_images($provider)) {
+                \local_ai_course_assistant\audit_logger::log(
+                    'image_refused',
+                    $userid,
+                    (int) $params['courseid'],
+                    ['reason' => 'model']
+                );
+                return ['response' => \local_ai_course_assistant\image_input::refusal_text('model'), 'success' => false];
+            }
+        }
+
         $conv = conversation_manager::get_or_create_conversation($userid, $params['courseid']);
 
         // Save user message.
@@ -326,7 +342,7 @@ class send_message extends external_api {
         $effectivecfg = \local_ai_course_assistant\course_config_manager::get_effective_config(
             (int) $params['courseid']
         );
-        $provider = base_provider::create_from_config((int) $params['courseid']);
+        $provider = $provider ?? base_provider::create_from_config((int) $params['courseid']);
         if ($provider instanceof \local_ai_course_assistant\provider\failover_chain) {
             // A chat turn: remember a repaired or shortened history that worked (v7.8.8).
             $provider->enable_history_memory();

@@ -183,6 +183,8 @@ define([
     let sending = false;
     // 8.7.0 (#384): the image composer, or null when images are off here.
     let imageCtl = null;
+    // 8.7.0 (#384): the image of a question that got the language question back, for its one resend.
+    let resendImage = null;
     /** @type {AbortController|null} Current stream controller */
     let streamController = null;
     /** @type {string} Student's first name for personalized greeting */
@@ -6274,10 +6276,12 @@ define([
         // Track last session topic for personalized welcome-back.
         updateLastSession();
 
-        // 8.7.0 (#384): the attached image goes with this message only, then leaves the composer. A resend after the
-        // language question carries no image (the first send already did, or was refused).
-        const sentImage = (!resend && imageCtl) ? imageCtl.take() : null;
-        if (sentImage) {
+        // 8.7.0 (#384): the attached image goes with this message only, then leaves the composer. The resend after the
+        // language question carries the same image again (the model has not answered about it yet); any other send
+        // drops that held image.
+        const sentImage = resend ? resendImage : (imageCtl ? imageCtl.take() : null);
+        resendImage = null;
+        if (sentImage && !resend) {
             imageCtl.clear(false);
         }
 
@@ -6494,6 +6498,8 @@ define([
                         }
                     }
                     if (parsed.langAsked) {
+                        // 8.7.0 (#384): held for the resend the language buttons make.
+                        resendImage = sentImage;
                         // The model asked whether to switch language instead of
                         // answering; the buttons are the answer. With no usable
                         // language to offer, the question is simply answered.

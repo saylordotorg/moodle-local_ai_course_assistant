@@ -267,9 +267,13 @@ const tick = () => new Promise((r) => setImmediate(r));
     // ---- 2. chat.js and sse_client.js wiring ------------------------------------------------------------
     check('chat.js loads the module', /'local_ai_course_assistant\/image_input',\s*\], function\([^)]*ImageInput\)/
         .test(chatSrc));
-    check('the image goes with this message only', /const sentImage = \(!resend && imageCtl\) \? imageCtl\.take\(\) : null;/
-        .test(chatSrc) && /postData\.image = sentImage\.base64;/.test(chatSrc));
-    check('the composer is cleared once the image is sent', /if \(sentImage\) \{\s*imageCtl\.clear\(false\);/.test(chatSrc));
+    check('the image goes with this message only',
+        /const sentImage = resend \? resendImage : \(imageCtl \? imageCtl\.take\(\) : null\);\s*resendImage = null;/
+            .test(chatSrc) && /postData\.image = sentImage\.base64;/.test(chatSrc));
+    check('the composer is cleared once the image is sent',
+        /if \(sentImage && !resend\) \{\s*imageCtl\.clear\(false\);/.test(chatSrc));
+    check('the resend after the language question carries the same image',
+        /if \(parsed\.langAsked\) \{[\s\S]{0,120}?resendImage = sentImage;/.test(chatSrc));
     check('the bubble shows the same placeholder the server stores', chatSrc.includes("text + '\\n\\n[image attached]'"));
     check('a refused image shows the server\'s plain reason', /errorData && errorData\.imagerefused/.test(chatSrc));
     check('on failure the question goes back in the box',
