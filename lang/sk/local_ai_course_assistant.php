@@ -3713,3 +3713,16 @@ $string['analytics:unknown_error'] = 'Neznáma chyba';
 $string['answeraudit:learnerremoved'] = 'Odstránené';
 $string['branding:default_display_name'] = 'AI asistent učenia';
 $string['privacy:metadata:answer_audit:linkhash'] = 'Jednosmerný kľúč vytvorený z účastníka kurzu, správy, konverzácie a náhodnej soli. Keď sa text odstráni, údaje o účastníkovi, správe a konverzácii sa vymažú a soľ sa odstráni, takže kľúč už nevedie späť k účastníkovi.';
+
+$string['privacy:metadata:local_ai_course_assistant_convs:personalization_paused'] = 'Či používateľ pozastavil uloženú personalizáciu pre tento chat.';
+$string['empathy:pause_enabled'] = 'Umožniť študentom pozastaviť uloženú personalizáciu v chate';
+$string['empathy:pause_enabled_desc'] = 'V predvolenom nastavení zapnuté. Študenti vidia ovládací prvok „Pozastaviť personalizáciu pre tento chat“ a pod odpoveďou, ktorá použila ich uložené ciele, študijný profil alebo poznámky v pamäti, krátku poznámku s odkazom na ich správu. Keď je chat pozastavený, [[tutorshort]] tieto tri veci nepoužíva a z tohto chatu nič nepridáva do profilu ani do poznámok v pamäti. Všetko ostatné funguje ako zvyčajne, vrátane sledovania zvládnutia, počítania využitia a limitov výdavkov, limitov frekvencie, spracovania bezpečnosti, auditných záznamov a ukladania chatu. Zobrazuje sa, iba keď sú zapnuté ciele, poznámky v pamäti alebo študijný profil.';
+$string['personalization:pause'] = 'Pozastaviť personalizáciu pre tento chat';
+$string['personalization:paused_status'] = 'Pozastavené pre tento chat. Vaše uložené ciele, študijný profil a poznámky v pamäti sa nepoužívajú ani neaktualizujú.';
+$string['personalization:toggle_failed'] = 'Personalizáciu sa nepodarilo zmeniť. Skúste to znova.';
+$string['personalization:unavailable'] = 'Pozastavenie personalizácie nie je na tomto webe dostupné.';
+$string['personalization:used'] = 'Táto odpoveď použila vaše uložené údaje: {$a}.';
+$string['personalization:source_goals'] = 'študijné ciele';
+$string['personalization:source_profile'] = 'študijný profil';
+$string['personalization:source_memory'] = 'poznámky v pamäti';
+$string['personalization:manage'] = 'Spravovať uložené informácie';

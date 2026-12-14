@@ -1718,6 +1718,7 @@ define([
         UI.initUI(root);
         initContextDebug(root);
         bindEvents();
+        bindPersonalizationControl(root);
         syncComposerLlmControls(root);
         initSpeech();
         syncVoicePanel();
@@ -6424,6 +6425,8 @@ define([
                     if (doneData && doneData.truncated) {
                         UI.markMessageTruncated(getLastAssistantMessageEl(), doneData.truncatednote || '');
                     }
+                    // 8.5.0 (#383): which saved information this reply used, if any.
+                    applyPersonalizationDone(doneData ? doneData.personalization : null);
                     // Append clickable source pill using SSE metadata (page/course URLs + modules map).
                     // parsed.* comes from the model's [SOURCE:] marker; the
                     // fallback reads the passages it cited with [[c:N]].
@@ -6570,6 +6573,62 @@ define([
     };
 
     /**
+     * 8.5.0 (#383): the per-chat "Pause personalization for this chat" toggle. Present only when the server rendered
+     * it (site setting on and goals, memory notes or the learning profile on). The server enforces the pause on every
+     * turn; this sends the learner's choice and then shows whatever state the server reports back.
+     *
+     * @param {HTMLElement} root The widget root.
+     */
+    const bindPersonalizationControl = function(root) {
+        const wrap = root ? root.querySelector('.local-ai-course-assistant__pers') : null;
+        const btn = wrap ? wrap.querySelector('.local-ai-course-assistant__pers-toggle') : null;
+        if (!btn) {
+            return;
+        }
+        let busy = false;
+        btn.addEventListener('click', function() {
+            if (busy) {
+                return;
+            }
+            busy = true;
+            const want = btn.getAttribute('aria-pressed') !== 'true';
+            btn.setAttribute('aria-busy', 'true');
+            const settle = function() {
+                busy = false;
+                btn.removeAttribute('aria-busy');
+            };
+            Repo.setPersonalizationPause(courseId, want).then(function(result) {
+                UI.setPersonalizationPaused(wrap, !!(result && result.paused));
+                settle();
+                return result;
+            }).catch(function() {
+                UI.setPersonalizationPaused(wrap, !want);
+                if (wrap.dataset.togglefailed) {
+                    UI.showNotification(wrap.dataset.togglefailed, 'error');
+                }
+                settle();
+            });
+        });
+    };
+
+    /**
+     * 8.5.0 (#383): mirror the server's personalization state after a reply, and add the "this reply used your saved
+     * ..." note under it when the reply used any.
+     *
+     * @param {Object|null} info The done event's personalization object, absent when the control is off.
+     */
+    const applyPersonalizationDone = function(info) {
+        if (!info) {
+            return;
+        }
+        const root = UI.getElements().root || document.getElementById('local-ai-course-assistant');
+        UI.setPersonalizationPaused(root ? root.querySelector('.local-ai-course-assistant__pers') : null, !!info.paused);
+        if (!info.paused && info.note) {
+            UI.markMessagePersonalized(getLastAssistantMessageEl(), info);
+        }
+    };
+
+    /**
      * Handle clear history.
      */
     const handleClear = function() {
@@ -6585,7 +6644,12 @@ define([
             setConversationHistory([]);
             // Server-side clear; failure is non-fatal (visible drawer still
             // wipes), but log to console so we notice in dev.
-            Repo.clearHistory(courseId).catch(function(err) {
+            Repo.clearHistory(courseId).then(function() {
+                // 8.5.0 (#383): clearing deletes the chat row, so the next chat starts with personalization on.
+                const root = UI.getElements().root || document.getElementById('local-ai-course-assistant');
+                UI.setPersonalizationPaused(root ? root.querySelector('.local-ai-course-assistant__pers') : null, false);
+                return null;
+            }).catch(function(err) {
                 if (typeof console !== 'undefined' && console.warn) {
                     console.warn('SOLA clearHistory failed:', err);
                 }

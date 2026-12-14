@@ -172,7 +172,7 @@ final class settings_layout_map {
                 ['existing', 'empathy_heading', [
                     'outreach_master_enabled', 'goals_feature_enabled',
                     'milestones_feature_enabled', 'memory_feature_enabled',
-                    'struggle_classifier_enabled', 'outreach_dryrun'
+                    'struggle_classifier_enabled', 'personalization_pause_enabled', 'outreach_dryrun'
                 ]],
             ],
         ],

@@ -3713,3 +3713,16 @@ $string['analytics:unknown_error'] = 'Tuntematon virhe';
 $string['answeraudit:learnerremoved'] = 'Poistettu';
 $string['branding:default_display_name'] = 'Tekoälyoppimisavustaja';
 $string['privacy:metadata:answer_audit:linkhash'] = 'Yksisuuntainen avain, joka muodostetaan opiskelijasta, viestistä ja keskustelusta sekä satunnaisesta suolasta. Kun teksti poistetaan, opiskelija, viesti ja keskustelu tyhjennetään ja suola poistetaan, joten avain ei enää johda takaisin opiskelijaan.';
+
+$string['privacy:metadata:local_ai_course_assistant_convs:personalization_paused'] = 'Onko käyttäjä keskeyttänyt tallennetun personoinnin tässä keskustelussa.';
+$string['empathy:pause_enabled'] = 'Anna oppijoiden keskeyttää tallennettu personointi keskustelussa';
+$string['empathy:pause_enabled_desc'] = 'Oletuksena käytössä. Oppijat näkevät toiminnon ”Keskeytä personointi tässä keskustelussa” sekä vastauksen alla lyhyen huomautuksen, jos vastaus käytti heidän tallennettuja tavoitteitaan, oppimisprofiiliaan tai muistiinpanojaan, ja linkin niiden hallintaan. Kun keskustelu on keskeytetty, [[tutorshort]] ei käytä näitä kolmea eikä lisää profiiliin tai muistiinpanoihin mitään tästä keskustelusta. Kaikki muu toimii normaalisti, mukaan lukien osaamisen seuranta, käytön laskenta ja kulukatot, nopeusrajat, turvallisuuskäsittely, auditointirivit ja keskustelun tallennus. Näkyy vain, kun tavoitteet, muistiinpanot tai oppimisprofiili on käytössä.';
+$string['personalization:pause'] = 'Keskeytä personointi tässä keskustelussa';
+$string['personalization:paused_status'] = 'Keskeytetty tässä keskustelussa. Tallennettuja tavoitteitasi, oppimisprofiiliasi ja muistiinpanojasi ei käytetä eikä päivitetä.';
+$string['personalization:toggle_failed'] = 'Personoinnin muuttaminen ei onnistunut. Yritä uudelleen.';
+$string['personalization:unavailable'] = 'Personoinnin keskeyttäminen ei ole käytettävissä tällä sivustolla.';
+$string['personalization:used'] = 'Tämä vastaus käytti tallennettuja tietojasi: {$a}.';
+$string['personalization:source_goals'] = 'oppimistavoitteet';
+$string['personalization:source_profile'] = 'oppimisprofiili';
+$string['personalization:source_memory'] = 'muistiinpanot';
+$string['personalization:manage'] = 'Hallitse tallennettuja tietoja';

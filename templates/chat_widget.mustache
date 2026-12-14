@@ -85,6 +85,10 @@
         "serverpageheading": "Introduction",
         "llmoptionsjson": "{}",
         "showmodelpicker": false,
+        "personalizationcontrol": true,
+        "personalizationpaused": false,
+        "personalizationmanageurl": "https://example.invalid/local/ai_course_assistant/settings_user.php?courseid=2",
+        "personalizationtogglefailed": "Could not change personalization. Please try again.",
         "startersjson": "[{\"key\":\"help-page\",\"name\":\"Help with this page\"}]",
         "hasstarterdata": true,
         "starters": [
@@ -824,6 +828,25 @@
 
         {{! Input area }}
         <div class="local-ai-course-assistant__input-area">
+            {{#personalizationcontrol}}
+            {{! 8.5.0 (#383): pause saved personalization (goals, profile, memory notes) for this chat. The server
+                enforces the pause; this only shows and changes it. }}
+            <div class="local-ai-course-assistant__pers{{#personalizationpaused}} local-ai-course-assistant__pers--paused{{/personalizationpaused}}"
+                 data-togglefailed="{{personalizationtogglefailed}}">
+                <button type="button"
+                        class="local-ai-course-assistant__pers-toggle"
+                        aria-pressed="{{#personalizationpaused}}true{{/personalizationpaused}}{{^personalizationpaused}}false{{/personalizationpaused}}"
+                        aria-describedby="local-ai-course-assistant-pers-status">
+                    <span class="local-ai-course-assistant__pers-switch" aria-hidden="true"></span>
+                    <span class="local-ai-course-assistant__pers-label">{{#str}}personalization:pause, local_ai_course_assistant{{/str}}</span>
+                </button>
+                <span id="local-ai-course-assistant-pers-status"
+                      class="local-ai-course-assistant__pers-status"
+                      role="status"
+                      aria-live="polite">{{#personalizationpaused}}{{#str}}personalization:paused_status, local_ai_course_assistant{{/str}} <a href="{{personalizationmanageurl}}" target="_blank" rel="noopener">{{#str}}personalization:manage, local_ai_course_assistant{{/str}}</a>{{/personalizationpaused}}</span>
+                <template class="local-ai-course-assistant__pers-paused-text">{{#str}}personalization:paused_status, local_ai_course_assistant{{/str}} <a href="{{personalizationmanageurl}}" target="_blank" rel="noopener">{{#str}}personalization:manage, local_ai_course_assistant{{/str}}</a></template>
+            </div>
+            {{/personalizationcontrol}}
             <div class="local-ai-course-assistant__composer-card">
                 <textarea class="local-ai-course-assistant__input"
                           placeholder="{{#str}}chat:placeholder, local_ai_course_assistant{{/str}}"

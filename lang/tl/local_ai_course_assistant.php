@@ -3757,3 +3757,16 @@ $string['analytics:unknown_error'] = 'Hindi kilalang error';
 $string['answeraudit:learnerremoved'] = 'Inalis';
 $string['branding:default_display_name'] = 'AI Learning Assistant';
 $string['privacy:metadata:answer_audit:linkhash'] = 'Isang one-way na key na ginawa mula sa mag-aaral, mensahe at usapan, at isang random na salt. Kapag inalis ang teksto, binubura ang mag-aaral, mensahe at usapan at tinatanggal ang salt, kaya hindi na maibabalik ng key ang landas patungo sa mag-aaral.';
+
+$string['privacy:metadata:local_ai_course_assistant_convs:personalization_paused'] = 'Kung na-pause ng user ang naka-save na personalization para sa chat na ito.';
+$string['empathy:pause_enabled'] = 'Payagan ang mga mag-aaral na i-pause ang naka-save na personalization sa isang chat';
+$string['empathy:pause_enabled_desc'] = 'Naka-on bilang default. Makikita ng mga mag-aaral ang kontrol na “I-pause ang personalization para sa chat na ito”, at isang maikling tala sa ilalim ng sagot na gumamit ng kanilang mga naka-save na layunin, learning profile o memory notes, kasama ang link para pamahalaan ang mga ito. Habang naka-pause ang chat, hindi ginagamit ng [[tutorshort]] ang tatlong iyon at hindi ito nagdaragdag sa profile o memory notes mula sa chat na iyon. Gumagana gaya ng dati ang lahat ng iba pa, kasama ang pagsubaybay sa mastery, pagbibilang ng paggamit at mga limitasyon sa gastos, rate limit, paghawak sa kaligtasan, audit row at pag-iimbak ng chat. Ipinapakita lang kapag naka-on ang mga layunin, memory notes o learning profile.';
+$string['personalization:pause'] = 'I-pause ang personalization para sa chat na ito';
+$string['personalization:paused_status'] = 'Naka-pause para sa chat na ito. Hindi ginagamit o ina-update ang iyong mga naka-save na layunin, learning profile at memory notes.';
+$string['personalization:toggle_failed'] = 'Hindi mabago ang personalization. Pakisubukang muli.';
+$string['personalization:unavailable'] = 'Hindi available ang pag-pause ng personalization sa site na ito.';
+$string['personalization:used'] = 'Ginamit ng sagot na ito ang iyong mga naka-save na {$a}.';
+$string['personalization:source_goals'] = 'layunin sa pag-aaral';
+$string['personalization:source_profile'] = 'profile sa pag-aaral';
+$string['personalization:source_memory'] = 'mga tala sa memorya';
+$string['personalization:manage'] = 'Pamahalaan ang naka-save na impormasyon';

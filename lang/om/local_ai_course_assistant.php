@@ -3745,3 +3745,16 @@ $string['analytics:unknown_error'] = 'Dogoggora hin beekamne';
 $string['answeraudit:learnerremoved'] = 'Ba\'ee';
 $string['branding:default_display_name'] = 'Gargaaraa Barumsaa AI';
 $string['privacy:metadata:answer_audit:linkhash'] = 'Furtuu karaa tokkoo barataa, ergaa, haasaa fi soolti carraa irraa hojjetame. Yeroo barreeffamni ba\'u, barataan, ergaan fi haasaan ni haqamu, soolti ni haqama, kanaaf furtuun kun barataatti hin deebisu.';
+
+$string['privacy:metadata:local_ai_course_assistant_convs:personalization_paused'] = 'Fayyadamaan dhuunfaa kuufame marii kanaaf addaan kuteeraa jiraa.';
+$string['empathy:pause_enabled'] = 'Barattoonni marii keessatti dhuunfaa kuufame addaan kutuu akka danda\'aniif eeyyami';
+$string['empathy:pause_enabled_desc'] = 'Durtiidhaan banameera. Barattoonni “Marii kanaaf dhuunfaa addaan kuti” jedhu to\'annoo fi deebii kuufamaa kaayyoo isaanii, ibsa baruu ykn yaadannoo isaanii fayyadame jalatti yaada gabaabaa tokko, hidhata bulchuu waliin ni argu. Yeroo marii addaan citu, [[tutorshort]] kanneen sadan hin fayyadamu, marii sana irraa ibsa baruu ykn yaadannootti homaa hin dabalu. Kan hafe hundi akka idilee hojjeta, hordoffii ogummaa, lakkaa\'insa fayyadama fi daangaa baasii, daangaa saffisaa, to\'annoo nageenyaa, sarara arii fi kuusaa marii dabalatee. Kaayyoon, yaadannoon ykn ibsi baruu yeroo banaa ta\'u qofa mul\'ata.';
+$string['personalization:pause'] = 'Marii kanaaf dhuunfaa addaan kuti';
+$string['personalization:paused_status'] = 'Marii kanaaf addaan citeera. Kaayyoon kee kuufame, ibsi baruu kee fi yaadannoon kee hin fayyadaman ykn hin haaromfaman.';
+$string['personalization:toggle_failed'] = 'Dhuunfaa jijjiiruun hin danda\'amne. Mee irra deebi\'i yaali.';
+$string['personalization:unavailable'] = 'Dhuunfaa addaan kutuun fuula kana irratti hin argamu.';
+$string['personalization:used'] = 'Deebiin kun waan kuufatte kana fayyadameera: {$a}.';
+$string['personalization:source_goals'] = 'kaayyoo baruu';
+$string['personalization:source_profile'] = 'ibsa baruu';
+$string['personalization:source_memory'] = 'yaadannoo';
+$string['personalization:manage'] = 'Odeeffannoo kuufame bulchi';

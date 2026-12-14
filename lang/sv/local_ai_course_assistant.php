@@ -3712,3 +3712,16 @@ $string['analytics:unknown_error'] = 'Okänt fel';
 $string['answeraudit:learnerremoved'] = 'Borttagen';
 $string['branding:default_display_name'] = 'AI-lärassistent';
 $string['privacy:metadata:answer_audit:linkhash'] = 'En enkelriktad nyckel som skapas av den studerande, meddelandet, konversationen och ett slumpmässigt salt. När texten tas bort rensas den studerande, meddelandet och konversationen och saltet raderas, så nyckeln leder inte längre tillbaka till den studerande.';
+
+$string['privacy:metadata:local_ai_course_assistant_convs:personalization_paused'] = 'Om användaren har pausat sparad personalisering för den här chatten.';
+$string['empathy:pause_enabled'] = 'Låt deltagare pausa sparad personalisering i en chatt';
+$string['empathy:pause_enabled_desc'] = 'Aktiverat som standard. Deltagare ser en kontroll, ”Pausa personalisering för den här chatten”, och en kort notering under ett svar som använde deras sparade mål, lärprofil eller minnesanteckningar, med en länk för att hantera dem. Medan en chatt är pausad använder [[tutorshort]] inte de tre och lägger inte till något i profilen eller minnesanteckningarna från den chatten. Allt annat fungerar som vanligt, inklusive behärskningsspårning, användningsräkning och utgiftsgränser, hastighetsgränser, säkerhetshantering, granskningsrader och chattlagring. Visas bara när mål, minnesanteckningar eller lärprofilen är aktiverade.';
+$string['personalization:pause'] = 'Pausa personalisering för den här chatten';
+$string['personalization:paused_status'] = 'Pausad för den här chatten. Dina sparade mål, din lärprofil och dina minnesanteckningar används eller uppdateras inte.';
+$string['personalization:toggle_failed'] = 'Det gick inte att ändra personaliseringen. Försök igen.';
+$string['personalization:unavailable'] = 'Det går inte att pausa personalisering på den här webbplatsen.';
+$string['personalization:used'] = 'Det här svaret använde dina sparade {$a}.';
+$string['personalization:source_goals'] = 'lärandemål';
+$string['personalization:source_profile'] = 'lärprofil';
+$string['personalization:source_memory'] = 'minnesanteckningar';
+$string['personalization:manage'] = 'Hantera sparad information';

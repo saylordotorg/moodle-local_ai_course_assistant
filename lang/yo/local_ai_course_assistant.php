@@ -3734,3 +3734,16 @@ $string['analytics:unknown_error'] = 'Àṣìṣe àìmọ̀';
 $string['answeraudit:learnerremoved'] = 'A ti yọ kúrò';
 $string['branding:default_display_name'] = 'Olùrànlọ́wọ́ Ẹ̀kọ́ AI';
 $string['privacy:metadata:answer_audit:linkhash'] = 'Kọ́kọ́rọ́ onípònà kan tí a ṣẹ̀dá láti ọ̀dọ̀ akẹ́kọ̀ọ́, ìfiránṣẹ́ àti ìjíròrò àti iyọ̀ àìròtẹ́lẹ̀ (salt). Nígbà tí a bá yọ ọ̀rọ̀ náà kúrò, a ó pa akẹ́kọ̀ọ́, ìfiránṣẹ́ àti ìjíròrò rẹ́, a ó sì pa salt náà, nítorí náà kọ́kọ́rọ́ náà kò tún darí padà sí akẹ́kọ̀ọ́ mọ́.';
+
+$string['privacy:metadata:local_ai_course_assistant_convs:personalization_paused'] = 'Boya olumulo da ìmúbáramu-ara-ẹni tí a fipamọ́ dúró fún ìjíròrò yìí.';
+$string['empathy:pause_enabled'] = 'Jẹ́ kí àwọn akẹ́kọ̀ọ́ da ìmúbáramu-ara-ẹni tí a fipamọ́ dúró nínú ìjíròrò';
+$string['empathy:pause_enabled_desc'] = 'Ó wà ní títàn ní àìyípadà. Àwọn akẹ́kọ̀ọ́ rí ohun ìṣàkóso “Da ìmúbáramu-ara-ẹni dúró fún ìjíròrò yìí”, àti àkọsílẹ̀ kúkúrú lábẹ́ ìdáhùn tó lo àwọn èròngbà wọn tí a fipamọ́, àkọsílẹ̀ ẹ̀kọ́ wọn tàbí àwọn àkọsílẹ̀ ìrántí wọn, pẹ̀lú ọ̀nà asopọ̀ láti ṣàkóso wọn. Nígbà tí a bá da ìjíròrò dúró, [[tutorshort]] kì í lo àwọn mẹ́ta náà, kì í sì í fi nǹkan kún àkọsílẹ̀ ẹ̀kọ́ tàbí àwọn àkọsílẹ̀ ìrántí láti ìjíròrò náà. Gbogbo nǹkan mìíràn ń ṣiṣẹ́ bí ó ti máa ń ṣe, pẹ̀lú ìtọpa ìmọ̀, kíka lílò àti ààlà ìnáwó, ààlà ìyára, ìmójútó ààbò, àwọn ìlà àyẹ̀wò àti ibi ìpamọ́ ìjíròrò. A máa ń fi hàn nígbà tí àwọn èròngbà, àwọn àkọsílẹ̀ ìrántí tàbí àkọsílẹ̀ ẹ̀kọ́ bá wà ní títàn nìkan.';
+$string['personalization:pause'] = 'Da ìmúbáramu-ara-ẹni dúró fún ìjíròrò yìí';
+$string['personalization:paused_status'] = 'A ti da dúró fún ìjíròrò yìí. A kò lo tàbí ṣe ìmúdójúìwọ̀n àwọn èròngbà rẹ tí a fipamọ́, àkọsílẹ̀ ẹ̀kọ́ rẹ àti àwọn àkọsílẹ̀ ìrántí rẹ.';
+$string['personalization:toggle_failed'] = 'A kò lè yí ìmúbáramu-ara-ẹni padà. Jọ̀wọ́ tún gbìyànjú.';
+$string['personalization:unavailable'] = 'Dídá ìmúbáramu-ara-ẹni dúró kò sí lórí ojú òpó yìí.';
+$string['personalization:used'] = 'Ìdáhùn yìí lo ohun tí o fipamọ́: {$a}.';
+$string['personalization:source_goals'] = 'àwọn èròngbà ẹ̀kọ́';
+$string['personalization:source_profile'] = 'àkọsílẹ̀ ẹ̀kọ́';
+$string['personalization:source_memory'] = 'àwọn àkọsílẹ̀ ìrántí';
+$string['personalization:manage'] = 'Ṣàkóso àlàyé tí a fipamọ́';

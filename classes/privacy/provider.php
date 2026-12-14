@@ -67,6 +67,7 @@ class provider implements
                 'userid' => 'privacy:metadata:local_ai_course_assistant_convs:userid',
                 'courseid' => 'privacy:metadata:local_ai_course_assistant_convs:courseid',
                 'title' => 'privacy:metadata:local_ai_course_assistant_convs:title',
+                'personalization_paused' => 'privacy:metadata:local_ai_course_assistant_convs:personalization_paused',
                 'timecreated' => 'privacy:metadata:local_ai_course_assistant_convs:timecreated',
                 'timemodified' => 'privacy:metadata:local_ai_course_assistant_convs:timemodified',
             ],

@@ -3757,3 +3757,16 @@ $string['analytics:unknown_error'] = 'Khalad aan la aqoon';
 $string['answeraudit:learnerremoved'] = 'Waa la saaray';
 $string['branding:default_display_name'] = 'Kaaliyaha Waxbarashada AI';
 $string['privacy:metadata:answer_audit:linkhash'] = 'Furaha hal-dhinac ah oo laga sameeyay arday, fariin, wada hadal iyo cusbo aan kala sooc lahayn. Marka qoraalka laga saaro, ardayga, fariinta iyo wada hadalka waa la tirtiraa, cusbada waa la tirtiraa, sidaas darteed furuhu mar dambe ardayga uma horseedo.';
+
+$string['privacy:metadata:local_ai_course_assistant_convs:personalization_paused'] = 'Haddii isticmaaluhu hakiyay shaqsiyeynta la keydiyay ee sheekadan.';
+$string['empathy:pause_enabled'] = 'U ogolow ardayda inay hakiyaan shaqsiyeynta la keydiyay sheeko dhexdeeda';
+$string['empathy:pause_enabled_desc'] = 'Si caadi ah waa shidan yahay. Ardaydu waxay arkaan xakame “Hakad shaqsiyeynta sheekadan”, iyo qoraal gaaban hoosta jawaab isticmaashay hadafyadooda la keydiyay, xogta waxbarashadooda ama qoraallada xusuusta, oo ay la socoto xiriir lagu maareeyo. Inta sheekada la hakiyo, [[tutorshort]] ma isticmaalo saddexdaas mana ku darayo xogta waxbarashada ama qoraallada xusuusta sheekadaas. Wax kasta oo kale way shaqeeyaan sida caadiga ah, oo ay ku jiraan raadraaca xirfadda, tirinta isticmaalka iyo xadka kharashka, xadka xawaaraha, maaraynta amniga, safafka hubinta iyo kaydinta sheekada. Waxaa la tusaa kaliya marka hadafyada, qoraallada xusuusta ama xogta waxbarashadu shidan yihiin.';
+$string['personalization:pause'] = 'Hakad shaqsiyeynta sheekadan';
+$string['personalization:paused_status'] = 'Waa la hakiyay sheekadan. Hadafyadaada la keydiyay, xogtaada waxbarasho iyo qoraallada xusuustaada lama isticmaalo lamana cusboonaysiiyo.';
+$string['personalization:toggle_failed'] = 'Lama beddeli karin shaqsiyeynta. Fadlan isku day mar kale.';
+$string['personalization:unavailable'] = 'Hakinta shaqsiyeyntu ma jirto goobtan.';
+$string['personalization:used'] = 'Jawaabtan waxay isticmaashay waxaad keydisay: {$a}.';
+$string['personalization:source_goals'] = 'hadafyada waxbarashada';
+$string['personalization:source_profile'] = 'xogta waxbarashada';
+$string['personalization:source_memory'] = 'qoraallada xusuusta';
+$string['personalization:manage'] = 'Maaree xogta la keydiyay';

@@ -3756,3 +3756,16 @@ $string['analytics:unknown_error'] = 'Ralat tidak diketahui';
 $string['answeraudit:learnerremoved'] = 'Dialih keluar';
 $string['branding:default_display_name'] = 'Pembantu Pembelajaran AI';
 $string['privacy:metadata:answer_audit:linkhash'] = 'Kunci sehala yang dibuat daripada pelajar, mesej dan perbualan serta garam rawak. Apabila teks dialih keluar, pelajar, mesej dan perbualan dikosongkan dan garam dipadam, jadi kunci itu tidak lagi menjejaki kepada pelajar.';
+
+$string['privacy:metadata:local_ai_course_assistant_convs:personalization_paused'] = 'Sama ada pengguna menjeda pemperibadian tersimpan untuk sembang ini.';
+$string['empathy:pause_enabled'] = 'Benarkan pelajar menjeda pemperibadian tersimpan dalam sembang';
+$string['empathy:pause_enabled_desc'] = 'Dihidupkan secara lalai. Pelajar melihat kawalan “Jeda pemperibadian untuk sembang ini”, dan nota ringkas di bawah balasan yang menggunakan matlamat tersimpan, profil pembelajaran atau nota memori mereka, dengan pautan untuk menguruskannya. Semasa sembang dijeda, [[tutorshort]] tidak menggunakan ketiga-tiganya dan tidak menambah apa-apa pada profil atau nota memori daripada sembang itu. Semua yang lain berfungsi seperti biasa, termasuk penjejakan penguasaan, pengiraan penggunaan dan had perbelanjaan, had kadar, pengendalian keselamatan, baris audit dan penyimpanan sembang. Hanya dipaparkan semasa matlamat, nota memori atau profil pembelajaran dihidupkan.';
+$string['personalization:pause'] = 'Jeda pemperibadian untuk sembang ini';
+$string['personalization:paused_status'] = 'Dijeda untuk sembang ini. Matlamat tersimpan, profil pembelajaran dan nota memori anda tidak digunakan atau dikemas kini.';
+$string['personalization:toggle_failed'] = 'Tidak dapat menukar pemperibadian. Sila cuba lagi.';
+$string['personalization:unavailable'] = 'Menjeda pemperibadian tidak tersedia di tapak ini.';
+$string['personalization:used'] = 'Balasan ini menggunakan {$a} tersimpan anda.';
+$string['personalization:source_goals'] = 'matlamat pembelajaran';
+$string['personalization:source_profile'] = 'profil pembelajaran';
+$string['personalization:source_memory'] = 'nota memori';
+$string['personalization:manage'] = 'Urus maklumat tersimpan';

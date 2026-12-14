@@ -365,6 +365,10 @@ try {
 
     // Get or create conversation.
     $conv = conversation_manager::get_or_create_conversation($userid, $courseid);
+    // 8.5.0 (#383): whether the learner paused saved personalization for this chat. Read once per turn from the
+    // chat's own row; it only changes what the prompt carries and whether the profile and memory notes learn from
+    // this turn. Storage, counting, caps, audit and safety below run exactly as for any other turn.
+    $personalizationpaused = \local_ai_course_assistant\personalization_pause::is_paused((int) $userid, (int) $courseid);
 
     // Check if off-topic lockout is active.
     $offtopicenabled = get_config('local_ai_course_assistant', 'offtopic_enabled');
@@ -598,8 +602,10 @@ try {
         $pagetitle,
         $quizmode,
         $langsource,
-        $langhold
+        $langhold,
+        $personalizationpaused
     );
+    $personalizationused = context_builder::$lastpersonalizationused;
 
     // Accessibility: reading-level adjustment (v3.9.21). Appended after the
     // course-specific prompt so it's the most recent instruction in scope.
@@ -1447,6 +1453,16 @@ try {
     if ($wastruncated) {
         $doneevent['truncated'] = true;
         $doneevent['truncatednote'] = get_string('chat:truncated', 'local_ai_course_assistant');
+    }
+    // 8.5.0 (#383): which saved information this reply used, by kind only (never its text). Absent when the
+    // control is not available, so the event is exactly what it was.
+    $personalizationdone = \local_ai_course_assistant\personalization_pause::done_payload(
+        (int) $courseid,
+        $personalizationpaused,
+        $personalizationused
+    );
+    if ($personalizationdone !== null) {
+        $doneevent['personalization'] = $personalizationdone;
     }
     local_ai_course_assistant_sse_send($doneevent);
 

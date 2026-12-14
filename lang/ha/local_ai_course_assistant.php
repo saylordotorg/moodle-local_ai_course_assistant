@@ -3740,3 +3740,16 @@ $string['analytics:unknown_error'] = 'Kuskure da ba a sani ba';
 $string['answeraudit:learnerremoved'] = 'An cire';
 $string['branding:default_display_name'] = 'Mataimakin Koyo na AI';
 $string['privacy:metadata:answer_audit:linkhash'] = 'Mabuɗi mai hanya ɗaya da aka yi daga ɗalibi, saƙo da tattaunawa da kuma gishiri na bazuwar. Idan aka cire rubutun, ana share ɗalibi, saƙo da tattaunawa kuma a goge gishirin, don haka mabuɗin ba ya komawa ga ɗalibin.';
+
+$string['privacy:metadata:local_ai_course_assistant_convs:personalization_paused'] = 'Ko mai amfani ya dakatar da keɓancewar da aka adana don wannan tattaunawa.';
+$string['empathy:pause_enabled'] = 'Bar ɗalibai su dakatar da keɓancewar da aka adana a cikin tattaunawa';
+$string['empathy:pause_enabled_desc'] = 'A kunne ta tsohuwa. Ɗalibai suna ganin maɓallin “Dakatar da keɓancewa don wannan tattaunawa”, da ɗan taƙaitaccen bayani a ƙarƙashin amsar da ta yi amfani da manufofinsu da aka adana, bayanin koyonsu ko bayanan ƙwaƙwalwa, tare da hanyar sarrafa su. Yayin da aka dakatar da tattaunawa, [[tutorshort]] ba ya amfani da waɗannan guda uku kuma ba ya ƙara komai a bayanin koyo ko bayanan ƙwaƙwalwa daga wannan tattaunawa. Sauran komai yana aiki kamar yadda aka saba, har da bin diddigin ƙwarewa, ƙidayar amfani da iyakokin kashe kuɗi, iyakokin gudu, kula da tsaro, layukan bincike da ajiyar tattaunawa. Ana nuna shi ne kawai idan manufofi, bayanan ƙwaƙwalwa ko bayanin koyo suna kunne.';
+$string['personalization:pause'] = 'Dakatar da keɓancewa don wannan tattaunawa';
+$string['personalization:paused_status'] = 'An dakatar don wannan tattaunawa. Ba a amfani da ko sabunta manufofinka da aka adana, bayanin koyonka da bayanan ƙwaƙwalwarka.';
+$string['personalization:toggle_failed'] = 'Ba a iya canza keɓancewa ba. Da fatan za ka sake gwadawa.';
+$string['personalization:unavailable'] = 'Dakatar da keɓancewa ba ya samuwa a wannan shafin.';
+$string['personalization:used'] = 'Wannan amsar ta yi amfani da abin da ka adana: {$a}.';
+$string['personalization:source_goals'] = 'manufofin koyo';
+$string['personalization:source_profile'] = 'bayanin koyo';
+$string['personalization:source_memory'] = 'bayanan ƙwaƙwalwa';
+$string['personalization:manage'] = 'Sarrafa bayanan da aka adana';

@@ -978,6 +978,21 @@ class hook_callbacks {
             'englishlock'        => (bool)get_config('local_ai_course_assistant', 'english_lock_course_' . $courseid),
         ];
 
+        // 8.5.0 (#383): the per-chat pause of saved personalization. Shown only when the site setting is on and at
+        // least one of goals, memory notes or the learning profile is on. The paused state comes from the chat's own
+        // row (never created here), so a reload shows what the server enforces.
+        if (\local_ai_course_assistant\personalization_pause::available()) {
+            $templatedata['personalizationcontrol'] = true;
+            $templatedata['personalizationpaused'] = \local_ai_course_assistant\personalization_pause::is_paused(
+                (int) $USER->id,
+                (int) $courseid
+            );
+            $templatedata['personalizationmanageurl'] =
+                \local_ai_course_assistant\personalization_pause::manage_url((int) $courseid);
+            $templatedata['personalizationtogglefailed'] =
+                get_string('personalization:toggle_failed', 'local_ai_course_assistant');
+        }
+
         // CDN mode: serve JS/CSS from external CDN instead of Moodle's AMD loader.
         $cdnurl = get_config('local_ai_course_assistant', 'cdn_url');
         if (!empty($cdnurl)) {

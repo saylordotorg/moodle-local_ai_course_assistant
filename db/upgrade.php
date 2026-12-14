@@ -2459,5 +2459,26 @@ function xmldb_local_ai_course_assistant_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026112610, 'local', 'ai_course_assistant');
     }
 
+    if ($oldversion < 2026121400) {
+        // 8.5.0 (issue #383): a learner can pause saved personalization for one chat. The flag lives on the chat's
+        // own row so a reload keeps it and clearing the chat (which deletes the row) resets it. Default 0 keeps every
+        // existing chat exactly as it was.
+        $table = new xmldb_table('local_ai_course_assistant_convs');
+        $field = new xmldb_field(
+            'personalization_paused',
+            XMLDB_TYPE_INTEGER,
+            '1',
+            null,
+            XMLDB_NOTNULL,
+            null,
+            '0',
+            'offtopic_locked_until'
+        );
+        if (!$dbman->field_exists($table, $field)) {
+            $dbman->add_field($table, $field);
+        }
+        upgrade_plugin_savepoint(true, 2026121400, 'local', 'ai_course_assistant');
+    }
+
     return true;
 }

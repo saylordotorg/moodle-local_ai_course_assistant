@@ -3555,6 +3555,15 @@ if ($hassiteconfig) {
         '0'
     ));
 
+    // 8.5.0 (#383): learners can pause saved personalization for one chat and see which saved information a reply
+    // used. Default on; shown only while goals, memory notes or the learning profile is on.
+    $settings->add(new admin_setting_configcheckbox(
+        'local_ai_course_assistant/personalization_pause_enabled',
+        get_string('empathy:pause_enabled', 'local_ai_course_assistant'),
+        \local_ai_course_assistant\branding::apply(get_string('empathy:pause_enabled_desc', 'local_ai_course_assistant')),
+        '1'
+    ));
+
     // Dry-run mode. When on, milestone email task logs intent without
     // sending — safe way to verify cooldown + consent logic on a fresh
     // install before going live.

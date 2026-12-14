@@ -3711,3 +3711,16 @@ $string['analytics:unknown_error'] = '不明なエラー';
 $string['answeraudit:learnerremoved'] = '削除済み';
 $string['branding:default_display_name'] = 'AI学習アシスタント';
 $string['privacy:metadata:answer_audit:linkhash'] = '学習者、メッセージ、会話とランダムなソルトから作られる一方向キーです。テキストが削除されると、学習者、メッセージ、会話が消去されソルトも削除されるため、このキーから学習者をたどることはできなくなります。';
+
+$string['privacy:metadata:local_ai_course_assistant_convs:personalization_paused'] = 'ユーザーがこのチャットで保存済みパーソナライズを一時停止したかどうか。';
+$string['empathy:pause_enabled'] = '学習者がチャットで保存済みパーソナライズを一時停止できるようにする';
+$string['empathy:pause_enabled_desc'] = 'デフォルトでオンです。学習者には「このチャットのパーソナライズを一時停止」というコントロールが表示され、保存した目標、学習プロフィール、メモリノートを使った返信の下には、管理用リンク付きの短い注記が表示されます。チャットが一時停止中の間、[[tutorshort]] はこの3つを使わず、そのチャットからプロフィールやメモリノートへの追加も行いません。それ以外は、習熟度の追跡、利用量のカウントと支出上限、レート制限、安全性の処理、監査行、チャットの保存を含め、通常どおり動作します。目標、メモリノート、学習プロフィールのいずれかがオンの間のみ表示されます。';
+$string['personalization:pause'] = 'このチャットのパーソナライズを一時停止';
+$string['personalization:paused_status'] = 'このチャットでは一時停止中です。保存した目標、学習プロフィール、メモリノートは使用も更新もされません。';
+$string['personalization:toggle_failed'] = 'パーソナライズを変更できませんでした。もう一度お試しください。';
+$string['personalization:unavailable'] = 'このサイトではパーソナライズの一時停止は利用できません。';
+$string['personalization:used'] = 'この返信では、保存済みの{$a}を使用しました。';
+$string['personalization:source_goals'] = '学習目標';
+$string['personalization:source_profile'] = '学習プロフィール';
+$string['personalization:source_memory'] = 'メモリノート';
+$string['personalization:manage'] = '保存済みの情報を管理';

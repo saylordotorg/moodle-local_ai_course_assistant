@@ -2834,6 +2834,72 @@ define([
     };
 
     /**
+     * 8.5.0 (#383): note under an assistant reply naming which saved information it used (goals, learning profile,
+     * memory notes), with a link to manage it. The text comes from the server already localized and names the kind
+     * of information only, never its content. Set as text; the link is only added for an http(s) or root-relative
+     * address. Added once per reply.
+     *
+     * @param {HTMLElement|null} msgEl The assistant message element.
+     * @param {Object|null} info The done event's personalization object: {note, manageurl, managelabel}.
+     * @returns {HTMLElement|null} The note, or null when there was nothing to show.
+     */
+    const markMessagePersonalized = function(msgEl, info) {
+        if (!msgEl || !info || !info.note || msgEl.querySelector('.local-ai-course-assistant__msg-personalized')) {
+            return null;
+        }
+        const note = document.createElement('p');
+        note.className = 'local-ai-course-assistant__msg-personalized';
+        note.setAttribute('role', 'note');
+        note.textContent = String(info.note);
+        const url = String(info.manageurl || '');
+        if (info.managelabel && /^(https?:\/\/|\/(?!\/))/i.test(url)) {
+            const link = document.createElement('a');
+            link.href = url;
+            link.target = '_blank';
+            link.rel = 'noopener';
+            link.textContent = String(info.managelabel);
+            note.appendChild(document.createTextNode(' '));
+            note.appendChild(link);
+        }
+        const footer = msgEl.querySelector(':scope > .local-ai-course-assistant__msg-footer');
+        if (footer) {
+            msgEl.insertBefore(note, footer);
+        } else {
+            msgEl.appendChild(note);
+        }
+        return note;
+    };
+
+    /**
+     * 8.5.0 (#383): show the per-chat personalization pause as on or off. The server decides; this only mirrors
+     * what it said (the page render, the toggle reply, a done event, or a cleared chat).
+     *
+     * @param {HTMLElement|null} wrap The .local-ai-course-assistant__pers element.
+     * @param {boolean} paused
+     */
+    const setPersonalizationPaused = function(wrap, paused) {
+        if (!wrap) {
+            return;
+        }
+        paused = !!paused;
+        const btn = wrap.querySelector('.local-ai-course-assistant__pers-toggle');
+        const status = wrap.querySelector('.local-ai-course-assistant__pers-status');
+        const tpl = wrap.querySelector('.local-ai-course-assistant__pers-paused-text');
+        if (btn) {
+            btn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+        }
+        wrap.classList.toggle('local-ai-course-assistant__pers--paused', paused);
+        if (status) {
+            while (status.firstChild) {
+                status.removeChild(status.firstChild);
+            }
+            if (paused && tpl && tpl.content) {
+                status.appendChild(tpl.content.cloneNode(true));
+            }
+        }
+    };
+
+    /**
      * Finish the current streaming message.
      *
      * @param {string}        fullText  The final complete text
@@ -6800,6 +6866,8 @@ define([
         updateStreamContent: updateStreamContent,
         finishStreaming: finishStreaming,
         markMessageTruncated: markMessageTruncated,
+        markMessagePersonalized: markMessagePersonalized,
+        setPersonalizationPaused: setPersonalizationPaused,
         replaceStreamContent: replaceStreamContent,
         setStreamCitations: setStreamCitations,
         renderMasteryChip: renderMasteryChip,

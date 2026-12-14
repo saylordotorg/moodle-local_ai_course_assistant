@@ -46,6 +46,7 @@ $string['privacy:metadata:local_ai_course_assistant_convs'] = 'Stores AI tutor c
 $string['privacy:metadata:local_ai_course_assistant_convs:userid'] = 'The ID of the user who owns the conversation.';
 $string['privacy:metadata:local_ai_course_assistant_convs:courseid'] = 'The ID of the course the conversation belongs to.';
 $string['privacy:metadata:local_ai_course_assistant_convs:title'] = 'The title of the conversation.';
+$string['privacy:metadata:local_ai_course_assistant_convs:personalization_paused'] = 'Whether the user paused saved personalization for this chat.';
 $string['privacy:metadata:local_ai_course_assistant_convs:timecreated'] = 'The time the conversation was created.';
 $string['privacy:metadata:local_ai_course_assistant_convs:timemodified'] = 'The time the conversation was last modified.';
 $string['privacy:metadata:local_ai_course_assistant_msgs'] = 'Stores individual messages in AI tutor chat conversations.';
@@ -529,8 +530,21 @@ $string['empathy:memory_enabled'] = 'Enable carryover personalisation memory';
 $string['empathy:memory_enabled_desc'] = 'Lets [[tutorshort]] carry small private notes about what has been hard for a learner across sessions, so the next reply can offer a different angle. Bounded (max 5 notes per learner per course, 90-day TTL). Learner-editable. Never visible to instructors.';
 $string['empathy:struggle_enabled'] = 'Enable struggle classifier';
 $string['empathy:struggle_enabled_desc'] = 'Off by default. Lets [[tutorshort]] detect sustained frustration over multiple turns and quietly record a sticking-point note in the carryover memory above. Output is in-chat only; no email is ever sent about a struggle session. Auto-purges signal data after 7 days.';
+$string['empathy:pause_enabled'] = 'Let learners pause saved personalization in a chat';
+$string['empathy:pause_enabled_desc'] = 'On by default. Learners see a "Pause personalization for this chat" control, and a short note under a reply that used their saved goals, learning profile or memory notes, with a link to manage them. While a chat is paused, [[tutorshort]] does not use those three or add to the profile or memory notes from that chat. Everything else works as usual, including mastery tracking, usage counting and spend caps, rate limits, safety handling, audit rows and chat storage. Shown only while goals, memory notes or the learning profile is on.';
 $string['empathy:outreach_dryrun'] = 'Dry-run outreach (log without sending)';
 $string['empathy:outreach_dryrun_desc'] = 'When on, the milestone scheduled task records audit rows as if it sent emails but does not actually email anyone. Use this on a fresh install to verify the cooldown and consent logic before going live.';
+
+// 8.5.0 (#383): pause saved personalization for one chat.
+$string['personalization:pause'] = 'Pause personalization for this chat';
+$string['personalization:paused_status'] = 'Paused for this chat. Your saved goals, learning profile and memory notes are not used or updated.';
+$string['personalization:toggle_failed'] = 'Could not change personalization. Please try again.';
+$string['personalization:unavailable'] = 'Pausing personalization is not available on this site.';
+$string['personalization:used'] = 'This reply used your saved {$a}.';
+$string['personalization:source_goals'] = 'learning goals';
+$string['personalization:source_profile'] = 'learning profile';
+$string['personalization:source_memory'] = 'memory notes';
+$string['personalization:manage'] = 'Manage saved information';
 
 // Goals UI strings.
 $string['goals:save'] = 'Save my goals';

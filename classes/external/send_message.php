@@ -256,7 +256,21 @@ class send_message extends external_api {
 
         // Build context and get history (history_mode-aware: semantic keeps
         // only recent turns relevant to the question; recency keeps last N).
-        $systemprompt = context_builder::build_system_prompt($params['courseid'], $userid, '', $retrievedchunks);
+        // 8.5.0 (#383): a chat with saved personalization paused gets none of the learner's saved goals, profile or
+        // memory notes, on this transport too.
+        $paused = \local_ai_course_assistant\personalization_pause::is_paused((int) $userid, (int) $params['courseid']);
+        $systemprompt = context_builder::build_system_prompt(
+            $params['courseid'],
+            $userid,
+            '',
+            $retrievedchunks,
+            0,
+            '',
+            '',
+            '',
+            '',
+            $paused
+        );
         $history = \local_ai_course_assistant\history_selector::select_for_api($conv->id, $params['message']);
 
         // Get AI response.

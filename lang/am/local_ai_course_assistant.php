@@ -3740,3 +3740,16 @@ $string['analytics:unknown_error'] = 'ያልታወቀ ስህተት';
 $string['answeraudit:learnerremoved'] = 'ተወግዷል';
 $string['branding:default_display_name'] = 'AI የመማሪያ ረዳት';
 $string['privacy:metadata:answer_audit:linkhash'] = 'ከተማሪው፣ ከመልዕክቱ፣ ከውይይቱ እና ከዘፈቀደ ጨው የተሠራ ባለአንድ አቅጣጫ ቁልፍ። ጽሑፉ ሲወገድ ተማሪው፣ መልዕክቱ እና ውይይቱ ይጸዳሉ፣ ጨውም ይሰረዛል፤ ስለዚህ ቁልፉ ወደ ተማሪው አይመልስም።';
+
+$string['privacy:metadata:local_ai_course_assistant_convs:personalization_paused'] = 'ተጠቃሚው ለዚህ ውይይት የተቀመጠ ግላዊነትን ለጊዜው አቁሞ እንደሆነ።';
+$string['empathy:pause_enabled'] = 'ተማሪዎች በውይይት ውስጥ የተቀመጠ ግላዊነትን ለጊዜው እንዲያቆሙ ፍቀድ';
+$string['empathy:pause_enabled_desc'] = 'በነባሪ ነቅቷል። ተማሪዎች «ለዚህ ውይይት ግላዊነትን አቁም» የሚል መቆጣጠሪያ ያያሉ፤ እንዲሁም የተቀመጡ ግቦቻቸውን፣ የትምህርት መገለጫቸውን ወይም የትውስታ ማስታወሻዎቻቸውን ከተጠቀመ መልስ በታች አጭር ማስታወሻ ከማስተዳደሪያ አገናኝ ጋር ያያሉ። ውይይት ሲቆም [[tutorshort]] እነዚህን ሦስቱን አይጠቀምም፤ ከዚያ ውይይትም ወደ መገለጫው ወይም ወደ ትውስታ ማስታወሻዎች አይጨምርም። ሌላው ሁሉ እንደተለመደው ይሰራል፤ የክህሎት ክትትል፣ የአጠቃቀም ቆጠራ እና የወጪ ገደቦች፣ የፍጥነት ገደቦች፣ የደህንነት አያያዝ፣ የኦዲት መዝገቦች እና የውይይት ማከማቻን ጨምሮ። የሚታየው ግቦች፣ የትውስታ ማስታወሻዎች ወይም የትምህርት መገለጫ ሲበራ ብቻ ነው።';
+$string['personalization:pause'] = 'ለዚህ ውይይት ግላዊነትን አቁም';
+$string['personalization:paused_status'] = 'ለዚህ ውይይት ቆሟል። የተቀመጡ ግቦችህ፣ የትምህርት መገለጫህ እና የትውስታ ማስታወሻዎችህ አይጠቀሙም ወይም አይዘምኑም።';
+$string['personalization:toggle_failed'] = 'ግላዊነትን መቀየር አልተቻለም። እባክህ እንደገና ሞክር።';
+$string['personalization:unavailable'] = 'ግላዊነትን ማቆም በዚህ ጣቢያ ላይ አይገኝም።';
+$string['personalization:used'] = 'ይህ መልስ ያስቀመጥከውን ተጠቅሟል፦ {$a}።';
+$string['personalization:source_goals'] = 'የትምህርት ግቦች';
+$string['personalization:source_profile'] = 'የትምህርት መገለጫ';
+$string['personalization:source_memory'] = 'የትውስታ ማስታወሻዎች';
+$string['personalization:manage'] = 'የተቀመጠ መረጃን አስተዳድር';

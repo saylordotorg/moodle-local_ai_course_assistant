@@ -3714,3 +3714,16 @@ $string['analytics:unknown_error'] = 'Bilinmeyen hata';
 $string['answeraudit:learnerremoved'] = 'Kaldırıldı';
 $string['branding:default_display_name'] = 'Yapay Zeka Öğrenme Asistanı';
 $string['privacy:metadata:answer_audit:linkhash'] = 'Öğrenciden, mesajdan ve konuşmadan ile rastgele bir tuzdan (salt) üretilen tek yönlü bir anahtar. Metin kaldırıldığında öğrenci, mesaj ve konuşma bilgisi temizlenir ve tuz silinir; böylece anahtar artık öğrenciye geri götürmez.';
+
+$string['privacy:metadata:local_ai_course_assistant_convs:personalization_paused'] = 'Kullanıcının bu sohbet için kayıtlı kişiselleştirmeyi duraklatıp duraklatmadığı.';
+$string['empathy:pause_enabled'] = 'Öğrenenlerin bir sohbette kayıtlı kişiselleştirmeyi duraklatmasına izin ver';
+$string['empathy:pause_enabled_desc'] = 'Varsayılan olarak açıktır. Öğrenenler “Bu sohbet için kişiselleştirmeyi duraklat” denetimini ve kayıtlı hedeflerini, öğrenme profillerini veya hafıza notlarını kullanan bir yanıtın altında, bunları yönetmek için bir bağlantı içeren kısa bir not görür. Bir sohbet duraklatıldığında [[tutorshort]] bu üçünü kullanmaz ve o sohbetten profile veya hafıza notlarına bir şey eklemez. Diğer her şey, ustalık takibi, kullanım sayımı ve harcama sınırları, hız sınırları, güvenlik işleme, denetim satırları ve sohbet depolama dahil, her zamanki gibi çalışır. Yalnızca hedefler, hafıza notları veya öğrenme profili açıkken gösterilir.';
+$string['personalization:pause'] = 'Bu sohbet için kişiselleştirmeyi duraklat';
+$string['personalization:paused_status'] = 'Bu sohbet için duraklatıldı. Kayıtlı hedefleriniz, öğrenme profiliniz ve hafıza notlarınız kullanılmaz veya güncellenmez.';
+$string['personalization:toggle_failed'] = 'Kişiselleştirme değiştirilemedi. Lütfen yeniden deneyin.';
+$string['personalization:unavailable'] = 'Kişiselleştirmeyi duraklatma bu sitede kullanılamıyor.';
+$string['personalization:used'] = 'Bu yanıt kayıtlı {$a} bilgilerinizi kullandı.';
+$string['personalization:source_goals'] = 'öğrenme hedefleri';
+$string['personalization:source_profile'] = 'öğrenme profili';
+$string['personalization:source_memory'] = 'hafıza notları';
+$string['personalization:manage'] = 'Kayıtlı bilgileri yönet';

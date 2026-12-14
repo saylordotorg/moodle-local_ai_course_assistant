@@ -3711,3 +3711,16 @@ $string['analytics:unknown_error'] = 'خطأ غير معروف';
 $string['answeraudit:learnerremoved'] = 'تمت الإزالة';
 $string['branding:default_display_name'] = 'مساعد التعلم بالذكاء الاصطناعي';
 $string['privacy:metadata:answer_audit:linkhash'] = 'مفتاح أحادي الاتجاه مكوَّن من المتعلّم والرسالة والمحادثة وملح عشوائي. عند إزالة النص تُمسح بيانات المتعلّم والرسالة والمحادثة ويُحذف الملح، فلا يعود المفتاح يقود إلى المتعلّم.';
+
+$string['privacy:metadata:local_ai_course_assistant_convs:personalization_paused'] = 'ما إذا كان المستخدم قد أوقف مؤقتًا التخصيص المحفوظ لهذه المحادثة.';
+$string['empathy:pause_enabled'] = 'السماح للمتعلمين بإيقاف التخصيص المحفوظ مؤقتًا في المحادثة';
+$string['empathy:pause_enabled_desc'] = 'مفعّل افتراضيًا. يرى المتعلمون عنصر تحكم «إيقاف التخصيص مؤقتًا لهذه المحادثة»، وملاحظة قصيرة أسفل الرد الذي استخدم أهدافهم المحفوظة أو ملف التعلم أو ملاحظات الذاكرة، مع رابط لإدارتها. وأثناء إيقاف المحادثة مؤقتًا، لا يستخدم [[tutorshort]] هذه الأمور الثلاثة ولا يضيف إلى ملف التعلم أو ملاحظات الذاكرة من تلك المحادثة. ويعمل كل شيء آخر كالمعتاد، بما في ذلك تتبع الإتقان واحتساب الاستخدام وحدود الإنفاق وحدود المعدل ومعالجة السلامة وسجلات التدقيق وتخزين المحادثة. يظهر فقط عند تفعيل الأهداف أو ملاحظات الذاكرة أو ملف التعلم.';
+$string['personalization:pause'] = 'إيقاف التخصيص مؤقتًا لهذه المحادثة';
+$string['personalization:paused_status'] = 'متوقف مؤقتًا لهذه المحادثة. لا تُستخدم أهدافك المحفوظة وملف التعلم وملاحظات الذاكرة ولا تُحدَّث.';
+$string['personalization:toggle_failed'] = 'تعذّر تغيير التخصيص. يرجى المحاولة مرة أخرى.';
+$string['personalization:unavailable'] = 'إيقاف التخصيص مؤقتًا غير متاح على هذا الموقع.';
+$string['personalization:used'] = 'استخدم هذا الرد ما حفظته: {$a}.';
+$string['personalization:source_goals'] = 'أهداف التعلم';
+$string['personalization:source_profile'] = 'ملف التعلم';
+$string['personalization:source_memory'] = 'ملاحظات الذاكرة';
+$string['personalization:manage'] = 'إدارة المعلومات المحفوظة';

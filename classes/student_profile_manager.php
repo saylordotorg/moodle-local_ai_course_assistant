@@ -64,10 +64,16 @@ PROMPT;
      *
      * @param int $userid
      * @param int $courseid
-     * @return bool True if the profile should be regenerated.
+     * @return bool True if the profile should be regenerated. Always false while the learner's chat in this course
+     *              has saved personalization paused (8.5.0).
      */
     public static function needs_update(int $userid, int $courseid): bool {
         global $DB;
+
+        // 8.5.0 (#383): a chat with saved personalization paused never updates the profile.
+        if (personalization_pause::is_paused($userid, $courseid)) {
+            return false;
+        }
 
         $rawinterval = get_config('local_ai_course_assistant', 'profile_update_interval');
         $interval = ($rawinterval === false || $rawinterval === '') ? 10 : (int) $rawinterval;

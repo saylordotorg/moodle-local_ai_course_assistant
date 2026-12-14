@@ -3736,3 +3736,16 @@ $string['analytics:unknown_error'] = 'Onbekende fout';
 $string['answeraudit:learnerremoved'] = 'Verwijderd';
 $string['branding:default_display_name'] = 'AI-leerassistent';
 $string['privacy:metadata:answer_audit:linkhash'] = 'Een eenrichtingssleutel gemaakt van de student, het bericht, het gesprek en een willekeurige salt. Wanneer de tekst wordt verwijderd, worden de student, het bericht en het gesprek gewist en wordt de salt verwijderd, zodat de sleutel niet meer naar de student terugleidt.';
+
+$string['privacy:metadata:local_ai_course_assistant_convs:personalization_paused'] = 'Of de gebruiker de opgeslagen personalisatie voor deze chat heeft gepauzeerd.';
+$string['empathy:pause_enabled'] = 'Laat cursisten opgeslagen personalisatie in een chat pauzeren';
+$string['empathy:pause_enabled_desc'] = 'Standaard ingeschakeld. Cursisten zien een knop “Personalisatie voor deze chat pauzeren” en onder een antwoord dat hun opgeslagen doelen, leerprofiel of geheugennotities gebruikte een korte opmerking met een link om ze te beheren. Zolang een chat gepauzeerd is, gebruikt [[tutorshort]] die drie niet en voegt het vanuit die chat niets toe aan het profiel of de geheugennotities. Al het andere werkt zoals gewoonlijk, inclusief beheersingsregistratie, gebruikstelling en bestedingslimieten, snelheidslimieten, veiligheidsafhandeling, auditregels en chatopslag. Alleen zichtbaar zolang doelen, geheugennotities of het leerprofiel zijn ingeschakeld.';
+$string['personalization:pause'] = 'Personalisatie voor deze chat pauzeren';
+$string['personalization:paused_status'] = 'Gepauzeerd voor deze chat. Je opgeslagen doelen, leerprofiel en geheugennotities worden niet gebruikt of bijgewerkt.';
+$string['personalization:toggle_failed'] = 'Personalisatie kon niet worden gewijzigd. Probeer het opnieuw.';
+$string['personalization:unavailable'] = 'Personalisatie pauzeren is niet beschikbaar op deze site.';
+$string['personalization:used'] = 'Dit antwoord gebruikte je opgeslagen gegevens: {$a}.';
+$string['personalization:source_goals'] = 'leerdoelen';
+$string['personalization:source_profile'] = 'leerprofiel';
+$string['personalization:source_memory'] = 'geheugennotities';
+$string['personalization:manage'] = 'Opgeslagen informatie beheren';

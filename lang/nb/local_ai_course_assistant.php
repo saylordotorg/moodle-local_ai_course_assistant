@@ -3711,3 +3711,16 @@ $string['analytics:unknown_error'] = 'Ukjent feil';
 $string['answeraudit:learnerremoved'] = 'Fjernet';
 $string['branding:default_display_name'] = 'AI-læringsassistent';
 $string['privacy:metadata:answer_audit:linkhash'] = 'En enveisnøkkel laget av studenten, meldingen, samtalen og et tilfeldig salt. Når teksten fjernes, slettes studenten, meldingen og samtalen, og saltet slettes, slik at nøkkelen ikke lenger leder tilbake til studenten.';
+
+$string['privacy:metadata:local_ai_course_assistant_convs:personalization_paused'] = 'Om brukeren har satt lagret personalisering på pause for denne chatten.';
+$string['empathy:pause_enabled'] = 'La deltakere sette lagret personalisering på pause i en chat';
+$string['empathy:pause_enabled_desc'] = 'Slått på som standard. Deltakere ser en kontroll, «Sett personalisering på pause for denne chatten», og et kort notat under et svar som brukte de lagrede målene, læringsprofilen eller minnenotatene deres, med en lenke for å administrere dem. Mens en chat er satt på pause, bruker [[tutorshort]] ikke disse tre og legger ikke til noe i profilen eller minnenotatene fra den chatten. Alt annet fungerer som vanlig, inkludert mestringssporing, telling av bruk og utgiftsgrenser, hastighetsgrenser, sikkerhetshåndtering, revisjonsrader og lagring av chat. Vises bare mens mål, minnenotater eller læringsprofilen er slått på.';
+$string['personalization:pause'] = 'Sett personalisering på pause for denne chatten';
+$string['personalization:paused_status'] = 'På pause for denne chatten. De lagrede målene, læringsprofilen og minnenotatene dine brukes eller oppdateres ikke.';
+$string['personalization:toggle_failed'] = 'Kunne ikke endre personaliseringen. Prøv igjen.';
+$string['personalization:unavailable'] = 'Pause av personalisering er ikke tilgjengelig på dette nettstedet.';
+$string['personalization:used'] = 'Dette svaret brukte dine lagrede {$a}.';
+$string['personalization:source_goals'] = 'læringsmål';
+$string['personalization:source_profile'] = 'læringsprofil';
+$string['personalization:source_memory'] = 'minnenotater';
+$string['personalization:manage'] = 'Administrer lagret informasjon';
