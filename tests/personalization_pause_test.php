@@ -507,6 +507,17 @@ final class personalization_pause_test extends \advanced_testcase {
         $this->assertTrue($paused['paused']);
         $this->assertSame([], $paused['used']);
         $this->assertSame('', $paused['note']);
+
+        // Paused mid-reply: the switch shows the state now, the note still describes the turn that used the data.
+        $mid = personalization_pause::done_payload(5, true, ['profile'], false);
+        $this->assertTrue($mid['paused']);
+        $this->assertSame(['profile'], $mid['used']);
+        $this->assertStringContainsString('learning profile', $mid['note']);
+        // Resumed mid-reply: the turn was paused, so it used nothing, and the switch shows the chat is live.
+        $resumed = personalization_pause::done_payload(5, false, ['profile'], true);
+        $this->assertFalse($resumed['paused']);
+        $this->assertSame([], $resumed['used']);
+        $this->assertSame('', $resumed['note']);
     }
 
     /**

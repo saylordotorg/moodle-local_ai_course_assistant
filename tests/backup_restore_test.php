@@ -481,6 +481,36 @@ final class backup_restore_test extends \advanced_testcase {
     }
 
     /**
+     * 8.5.0 (#383): a message written while the chat was paused must stay out of the learning profile after a
+     * restore, so the flag travels with the message and with the conversation.
+     */
+    public function test_the_personalization_pause_flag_survives_a_duplicate(): void {
+        global $DB;
+        $this->resetAfterTest(true);
+        $this->setAdminUser();
+
+        $course = $this->getDataGenerator()->create_course();
+        $user = $this->getDataGenerator()->create_user();
+        $this->getDataGenerator()->enrol_user($user->id, $course->id);
+
+        $conv = conversation_manager::get_or_create_conversation($user->id, $course->id);
+        conversation_manager::add_message($conv->id, $user->id, $course->id, 'user', 'Before the pause.');
+        $DB->set_field('local_ai_course_assistant_convs', 'personalization_paused', 1, ['id' => $conv->id]);
+        conversation_manager::add_message($conv->id, $user->id, $course->id, 'user', 'During the pause.');
+
+        $newid = $this->duplicate_course((int) $course->id, true);
+
+        $newconv = $DB->get_record('local_ai_course_assistant_convs', ['courseid' => $newid], '*', MUST_EXIST);
+        $this->assertSame(1, (int) $newconv->personalization_paused);
+        $flags = [];
+        foreach ($DB->get_records('local_ai_course_assistant_msgs', ['conversationid' => $newconv->id]) as $m) {
+            $flags[$m->message] = (int) $m->personalization_paused;
+        }
+        $this->assertSame(0, $flags['Before the pause.']);
+        $this->assertSame(1, $flags['During the pause.']);
+    }
+
+    /**
      * Without users, learner activity must NOT be restored -- that is what the
      * backup setting means, and copying it would be a privacy failure.
      */

@@ -278,7 +278,7 @@ class backup_local_ai_course_assistant_plugin extends backup_local_plugin {
             $convs = new backup_nested_element('aica_convs');
             $conv = new backup_nested_element('aica_conv', ['id'], [
                 'userid', 'title', 'offtopic_count', 'offtopic_locked_until',
-                'timecreated', 'timemodified',
+                'personalization_paused', 'timecreated', 'timemodified',
             ]);
             $wrapper->add_child($convs);
             $convs->add_child($conv);
@@ -289,7 +289,7 @@ class backup_local_ai_course_assistant_plugin extends backup_local_plugin {
                 'userid', 'role', 'message', 'tokens_used', 'prompt_tokens',
                 'completion_tokens', 'model_name', 'provider', 'interaction_type',
                 'cmid', 'rag_latency_ms', 'cached_tokens', 'stream_outcome',
-                'chunk_count', 'top_score', 'source', 'timecreated',
+                'chunk_count', 'top_score', 'source', 'personalization_paused', 'timecreated',
             ]);
             $conv->add_child($msgs);
             $msgs->add_child($msg);

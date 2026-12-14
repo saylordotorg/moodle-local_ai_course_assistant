@@ -198,15 +198,17 @@ class personalization_pause {
      * information the reply used. Null when the control is not available, so the event is unchanged.
      *
      * @param int $courseid
-     * @param bool $paused
+     * @param bool $paused whether the chat is paused now (read fresh, so the switch matches the server)
      * @param string[] $used source keys
+     * @param bool|null $turnpaused whether the chat was paused when this turn started; defaults to $paused. A turn
+     *     that started unpaused did use the saved data, so its note stays accurate even if the learner paused mid-reply.
      * @return array|null
      */
-    public static function done_payload(int $courseid, bool $paused, array $used): ?array {
+    public static function done_payload(int $courseid, bool $paused, array $used, ?bool $turnpaused = null): ?array {
         if (!self::available()) {
             return null;
         }
-        $used = $paused ? [] : array_values($used);
+        $used = ($turnpaused ?? $paused) ? [] : array_values($used);
         return [
             'paused' => $paused,
             'used' => $used,

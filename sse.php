@@ -1458,8 +1458,11 @@ try {
     // control is not available, so the event is exactly what it was.
     $personalizationdone = \local_ai_course_assistant\personalization_pause::done_payload(
         (int) $courseid,
-        $personalizationpaused,
-        $personalizationused
+        // Read fresh: the learner may have toggled the switch while this reply streamed, and the switch must show
+        // what the server now enforces. The used note still describes this turn.
+        \local_ai_course_assistant\personalization_pause::is_paused((int) $userid, (int) $courseid),
+        $personalizationused,
+        $personalizationpaused
     );
     if ($personalizationdone !== null) {
         $doneevent['personalization'] = $personalizationdone;

@@ -145,8 +145,8 @@ if (m) {
 // ---- 2. chat.js and repository.js wiring -----------------------------------------
 check('onDone applies the personalization object',
     /applyPersonalizationDone\(doneData \? doneData\.personalization : null\);/.test(chatSrc));
-check('a paused reply gets no note',
-    /if \(!info\.paused && info\.note\) \{\s*UI\.markMessagePersonalized\(/.test(chatSrc));
+check('a reply gets a note only when it used saved data (the server sends no note for a paused turn)',
+    /if \(info\.note\) \{\s*UI\.markMessagePersonalized\(/.test(chatSrc));
 check('the toggle goes through the web service', /Repo\.setPersonalizationPause\(courseId, want\)/.test(chatSrc));
 check('the toggle shows what the server reports back',
     /UI\.setPersonalizationPaused\(wrap, !!\(result && result\.paused\)\)/.test(chatSrc));

@@ -6623,7 +6623,7 @@ define([
         }
         const root = UI.getElements().root || document.getElementById('local-ai-course-assistant');
         UI.setPersonalizationPaused(root ? root.querySelector('.local-ai-course-assistant__pers') : null, !!info.paused);
-        if (!info.paused && info.note) {
+        if (info.note) {
             UI.markMessagePersonalized(getLastAssistantMessageEl(), info);
         }
     };
