@@ -3765,3 +3765,5 @@ $string['personalization:source_goals'] = 'מטרות למידה';
 $string['personalization:source_profile'] = 'פרופיל למידה';
 $string['personalization:source_memory'] = 'הערות זיכרון';
 $string['personalization:manage'] = 'ניהול מידע שמור';
+
+$string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'האם ההודעה נשלחה בזמן שההתאמה האישית השמורה הייתה מושהית, כך שלעולם לא תשמש לבניית פרופיל הלמידה.';

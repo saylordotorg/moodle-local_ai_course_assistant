@@ -3762,3 +3762,5 @@ $string['personalization:source_goals'] = '学习目标';
 $string['personalization:source_profile'] = '学习档案';
 $string['personalization:source_memory'] = '记忆笔记';
 $string['personalization:manage'] = '管理已保存的信息';
+
+$string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = '该消息是否在已保存的个性化处于暂停状态时发送，这类消息绝不会用于构建学习档案。';

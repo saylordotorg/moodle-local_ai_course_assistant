@@ -3758,3 +3758,5 @@ $string['personalization:source_goals'] = 'kaayyoo baruu';
 $string['personalization:source_profile'] = 'ibsa baruu';
 $string['personalization:source_memory'] = 'yaadannoo';
 $string['personalization:manage'] = 'Odeeffannoo kuufame bulchi';
+
+$string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'Ergaan yeroo dhuunfaan kuufame addaan citee ture ergame ta\'uu isaa, kanaaf ibsa baruu ijaaruuf gonkumaa hin fayyadamu.';

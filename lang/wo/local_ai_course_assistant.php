@@ -3746,3 +3746,5 @@ $string['personalization:source_goals'] = 'yéeney jàng';
 $string['personalization:source_profile'] = 'profil jàng';
 $string['personalization:source_memory'] = 'bind yu xel';
 $string['personalization:manage'] = 'Saytu xibaar yu ñu denc';
+
+$string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'Ndax bataaxal bi yónnee nañu ko ci jamono bi personnalisation bi ñu denc taxaw, ngir bu ñu ko jëfandikoo ngir defar profil jàng bi.';

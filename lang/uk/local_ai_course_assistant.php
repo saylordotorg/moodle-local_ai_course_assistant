@@ -3766,3 +3766,5 @@ $string['personalization:source_goals'] = 'цілі навчання';
 $string['personalization:source_profile'] = 'профіль навчання';
 $string['personalization:source_memory'] = 'нотатки пам’яті';
 $string['personalization:manage'] = 'Керувати збереженою інформацією';
+
+$string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'Чи було повідомлення надіслано, поки збережену персоналізацію призупинено, щоб воно ніколи не використовувалося для побудови профілю навчання.';

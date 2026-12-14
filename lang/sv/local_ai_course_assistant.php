@@ -3725,3 +3725,5 @@ $string['personalization:source_goals'] = 'lärandemål';
 $string['personalization:source_profile'] = 'lärprofil';
 $string['personalization:source_memory'] = 'minnesanteckningar';
 $string['personalization:manage'] = 'Hantera sparad information';
+
+$string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'Om meddelandet skickades medan sparad personalisering var pausad, så att det aldrig används för att bygga lärprofilen.';

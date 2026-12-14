@@ -3746,3 +3746,5 @@ $string['personalization:source_goals'] = 'mục tiêu học tập';
 $string['personalization:source_profile'] = 'hồ sơ học tập';
 $string['personalization:source_memory'] = 'ghi chú bộ nhớ';
 $string['personalization:manage'] = 'Quản lý thông tin đã lưu';
+
+$string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'Tin nhắn có được gửi khi cá nhân hóa đã lưu đang tạm dừng hay không, để không bao giờ dùng nó xây dựng hồ sơ học tập.';

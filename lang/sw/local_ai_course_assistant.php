@@ -3770,3 +3770,5 @@ $string['personalization:source_goals'] = 'malengo ya kujifunza';
 $string['personalization:source_profile'] = 'wasifu wa kujifunza';
 $string['personalization:source_memory'] = 'madokezo ya kumbukumbu';
 $string['personalization:manage'] = 'Simamia taarifa zilizohifadhiwa';
+
+$string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'Kama ujumbe ulitumwa wakati ubinafsishaji uliohifadhiwa ulikuwa umesitishwa, ili usitumike kamwe kujenga wasifu wa kujifunza.';

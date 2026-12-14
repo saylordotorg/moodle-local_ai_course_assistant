@@ -3746,3 +3746,5 @@ $string['personalization:source_goals'] = 'ਸਿੱਖਣ ਦੇ ਟੀਚੇ';
 $string['personalization:source_profile'] = 'ਸਿੱਖਣ ਪ੍ਰੋਫਾਈਲ';
 $string['personalization:source_memory'] = 'ਯਾਦਦਾਸ਼ਤ ਨੋਟ';
 $string['personalization:manage'] = 'ਸੁਰੱਖਿਅਤ ਜਾਣਕਾਰੀ ਸੰਭਾਲੋ';
+
+$string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'ਕੀ ਸੁਨੇਹਾ ਉਦੋਂ ਭੇਜਿਆ ਗਿਆ ਸੀ ਜਦੋਂ ਸੁਰੱਖਿਅਤ ਨਿੱਜੀਕਰਨ ਰੁਕਿਆ ਹੋਇਆ ਸੀ, ਤਾਂ ਜੋ ਇਸ ਨੂੰ ਸਿੱਖਣ ਪ੍ਰੋਫਾਈਲ ਬਣਾਉਣ ਲਈ ਕਦੇ ਨਾ ਵਰਤਿਆ ਜਾਵੇ।';

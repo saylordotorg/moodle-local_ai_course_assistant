@@ -3726,3 +3726,5 @@ $string['personalization:source_goals'] = 'Lernziele';
 $string['personalization:source_profile'] = 'Lernprofil';
 $string['personalization:source_memory'] = 'Gedächtnisnotizen';
 $string['personalization:manage'] = 'Gespeicherte Informationen verwalten';
+
+$string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'Ob die Nachricht gesendet wurde, während die gespeicherte Personalisierung pausiert war, und deshalb nie zum Aufbau des Lernprofils verwendet wird.';

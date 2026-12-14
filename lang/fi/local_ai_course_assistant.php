@@ -3726,3 +3726,5 @@ $string['personalization:source_goals'] = 'oppimistavoitteet';
 $string['personalization:source_profile'] = 'oppimisprofiili';
 $string['personalization:source_memory'] = 'muistiinpanot';
 $string['personalization:manage'] = 'Hallitse tallennettuja tietoja';
+
+$string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'Lähetettiinkö viesti, kun tallennettu personointi oli keskeytettynä, jolloin sitä ei koskaan käytetä oppimisprofiilin rakentamiseen.';

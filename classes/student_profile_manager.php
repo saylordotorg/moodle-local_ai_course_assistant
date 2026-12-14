@@ -83,7 +83,7 @@ PROMPT;
 
         $msgcount = $DB->count_records_select(
             'local_ai_course_assistant_msgs',
-            "userid = :userid AND courseid = :courseid AND role = 'user'",
+            "userid = :userid AND courseid = :courseid AND role = 'user' AND personalization_paused = 0",
             ['userid' => $userid, 'courseid' => $courseid]
         );
 
@@ -102,7 +102,8 @@ PROMPT;
 
         $msgssinceprofile = $DB->count_records_select(
             'local_ai_course_assistant_msgs',
-            "userid = :userid AND courseid = :courseid AND role = 'user' AND timecreated > :since",
+            "userid = :userid AND courseid = :courseid AND role = 'user' AND timecreated > :since"
+                . " AND personalization_paused = 0",
             ['userid' => $userid, 'courseid' => $courseid, 'since' => $profile->timemodified]
         );
 
@@ -124,6 +125,7 @@ PROMPT;
             "SELECT m.role, m.message, m.timecreated
                FROM {local_ai_course_assistant_msgs} m
               WHERE m.userid = :userid AND m.courseid = :courseid
+                    AND m.personalization_paused = 0
               ORDER BY m.timecreated DESC",
             ['userid' => $userid, 'courseid' => $courseid],
             0,

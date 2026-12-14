@@ -3754,3 +3754,5 @@ $string['personalization:source_goals'] = 'सीखने के लक्ष�
 $string['personalization:source_profile'] = 'सीखने की प्रोफ़ाइल';
 $string['personalization:source_memory'] = 'मेमोरी नोट';
 $string['personalization:manage'] = 'सहेजी गई जानकारी प्रबंधित करें';
+
+$string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'क्या संदेश तब भेजा गया था जब सहेजा गया वैयक्तिकरण रुका हुआ था, ताकि उसका उपयोग सीखने की प्रोफ़ाइल बनाने में कभी न हो।';

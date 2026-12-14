@@ -3770,3 +3770,5 @@ $string['personalization:source_goals'] = 'hadafyada waxbarashada';
 $string['personalization:source_profile'] = 'xogta waxbarashada';
 $string['personalization:source_memory'] = 'qoraallada xusuusta';
 $string['personalization:manage'] = 'Maaree xogta la keydiyay';
+
+$string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'Haddii fariinta la diray inta shaqsiyeynta la keydiyay la hakiyay, si aan marnaba loogu isticmaalin dhismaha xogta waxbarashada.';

@@ -3764,3 +3764,5 @@ $string['personalization:source_goals'] = 'obiettivi di apprendimento';
 $string['personalization:source_profile'] = 'profilo di apprendimento';
 $string['personalization:source_memory'] = 'note di memoria';
 $string['personalization:manage'] = 'Gestisci le informazioni salvate';
+
+$string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'Indica se il messaggio è stato inviato mentre la personalizzazione salvata era in pausa, così da non essere mai usato per costruire il profilo di apprendimento.';

@@ -3724,3 +3724,5 @@ $string['personalization:source_goals'] = 'শেখার লক্ষ্য';
 $string['personalization:source_profile'] = 'শেখার প্রোফাইল';
 $string['personalization:source_memory'] = 'স্মৃতি নোট';
 $string['personalization:manage'] = 'সংরক্ষিত তথ্য পরিচালনা করুন';
+
+$string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'সংরক্ষিত ব্যক্তিগতকরণ বিরতিতে থাকাকালীন বার্তাটি পাঠানো হয়েছিল কি না, যাতে এটি কখনও শেখার প্রোফাইল তৈরিতে ব্যবহৃত না হয়।';

@@ -3771,3 +3771,5 @@ $string['personalization:source_goals'] = 'imigomo yokufunda';
 $string['personalization:source_profile'] = 'iphrofayili yokufunda';
 $string['personalization:source_memory'] = 'amanothi enkumbulo';
 $string['personalization:manage'] = 'Phatha ulwazi olulondoloziwe';
+
+$string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'Ukuthi umlayezo uthunyelwe ngenkathi ukwenza ngokwezifiso okulondoloziwe kumisiwe yini, ukuze ungasetshenziswa nanini ukwakha iphrofayili yokufunda.';

@@ -3725,3 +3725,5 @@ $string['personalization:source_goals'] = 'เป้าหมายการเ�
 $string['personalization:source_profile'] = 'โปรไฟล์การเรียนรู้';
 $string['personalization:source_memory'] = 'บันทึกความจำ';
 $string['personalization:manage'] = 'จัดการข้อมูลที่บันทึกไว้';
+
+$string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'ข้อความถูกส่งขณะที่การปรับให้เหมาะกับแต่ละบุคคลที่บันทึกไว้ถูกหยุดชั่วคราวหรือไม่ เพื่อไม่ให้นำไปใช้สร้างโปรไฟล์การเรียนรู้';

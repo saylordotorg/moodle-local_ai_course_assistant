@@ -3727,3 +3727,5 @@ $string['personalization:source_goals'] = 'studijní cíle';
 $string['personalization:source_profile'] = 'studijní profil';
 $string['personalization:source_memory'] = 'poznámky v paměti';
 $string['personalization:manage'] = 'Spravovat uložené informace';
+
+$string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'Zda byla zpráva odeslána, když byla uložená personalizace pozastavena, a proto se nikdy nepoužije k vytvoření studijního profilu.';

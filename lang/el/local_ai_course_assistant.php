@@ -3767,3 +3767,5 @@ $string['personalization:source_goals'] = 'στόχοι μάθησης';
 $string['personalization:source_profile'] = 'προφίλ μάθησης';
 $string['personalization:source_memory'] = 'σημειώσεις μνήμης';
 $string['personalization:manage'] = 'Διαχείριση αποθηκευμένων πληροφοριών';
+
+$string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'Αν το μήνυμα στάλθηκε ενώ η αποθηκευμένη εξατομίκευση ήταν σε παύση, ώστε να μη χρησιμοποιείται ποτέ για τη δημιουργία του προφίλ μάθησης.';

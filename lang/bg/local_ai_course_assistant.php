@@ -3727,3 +3727,5 @@ $string['personalization:source_goals'] = 'цели на обучение';
 $string['personalization:source_profile'] = 'профил на обучение';
 $string['personalization:source_memory'] = 'бележки в паметта';
 $string['personalization:manage'] = 'Управление на запазената информация';
+
+$string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'Дали съобщението е изпратено, докато запазената персонализация е била на пауза, така че никога да не се използва за изграждане на профила на обучение.';

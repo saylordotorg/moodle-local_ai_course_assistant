@@ -3770,3 +3770,5 @@ $string['personalization:source_goals'] = 'layunin sa pag-aaral';
 $string['personalization:source_profile'] = 'profile sa pag-aaral';
 $string['personalization:source_memory'] = 'mga tala sa memorya';
 $string['personalization:manage'] = 'Pamahalaan ang naka-save na impormasyon';
+
+$string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'Kung ipinadala ang mensahe habang naka-pause ang naka-save na personalization, kaya hindi ito kailanman gagamitin sa pagbuo ng profile sa pag-aaral.';

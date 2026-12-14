@@ -3741,3 +3741,5 @@ $string['personalization:source_goals'] = 'ebumnobi mmụta';
 $string['personalization:source_profile'] = 'profaịlụ mmụta';
 $string['personalization:source_memory'] = 'ndetu ncheta';
 $string['personalization:manage'] = 'Jikwaa ozi echekwara';
+
+$string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'Ma e zigara ozi ahụ mgbe a kwụsịtụrụ nhazi nkeonwe echekwara, ka a ghara iji ya wulite profaịlụ mmụta.';

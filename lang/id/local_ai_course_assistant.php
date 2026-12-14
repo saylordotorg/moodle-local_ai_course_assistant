@@ -3778,3 +3778,5 @@ $string['personalization:source_goals'] = 'tujuan belajar';
 $string['personalization:source_profile'] = 'profil belajar';
 $string['personalization:source_memory'] = 'catatan memori';
 $string['personalization:manage'] = 'Kelola informasi tersimpan';
+
+$string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'Apakah pesan dikirim saat personalisasi tersimpan dijeda, sehingga tidak pernah digunakan untuk membangun profil belajar.';

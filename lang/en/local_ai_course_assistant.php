@@ -47,6 +47,7 @@ $string['privacy:metadata:local_ai_course_assistant_convs:userid'] = 'The ID of 
 $string['privacy:metadata:local_ai_course_assistant_convs:courseid'] = 'The ID of the course the conversation belongs to.';
 $string['privacy:metadata:local_ai_course_assistant_convs:title'] = 'The title of the conversation.';
 $string['privacy:metadata:local_ai_course_assistant_convs:personalization_paused'] = 'Whether the user paused saved personalization for this chat.';
+$string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'Whether the message was sent while saved personalization was paused, so it is never used to build the learning profile.';
 $string['privacy:metadata:local_ai_course_assistant_convs:timecreated'] = 'The time the conversation was created.';
 $string['privacy:metadata:local_ai_course_assistant_convs:timemodified'] = 'The time the conversation was last modified.';
 $string['privacy:metadata:local_ai_course_assistant_msgs'] = 'Stores individual messages in AI tutor chat conversations.';

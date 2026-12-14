@@ -3754,3 +3754,5 @@ $string['personalization:source_goals'] = 'kalan laɲiniw';
 $string['personalization:source_profile'] = 'kalan sɛbɛn';
 $string['personalization:source_memory'] = 'hakilijigin sɛbɛnw';
 $string['personalization:manage'] = 'Marayalen ɲɛnabɔ';
+
+$string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'Cogoya min na ni mɔnni mara lasegin waati dɔ ye, ci in nana ci, o la a tɛ baara kɛ abada ka kalan sɛbɛn lamara.';

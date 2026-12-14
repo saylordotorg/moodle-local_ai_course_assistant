@@ -3753,3 +3753,5 @@ $string['personalization:source_goals'] = 'manufofin koyo';
 $string['personalization:source_profile'] = 'bayanin koyo';
 $string['personalization:source_memory'] = 'bayanan ƙwaƙwalwa';
 $string['personalization:manage'] = 'Sarrafa bayanan da aka adana';
+
+$string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'Ko an aika saƙon yayin da aka dakatar da keɓancewar da aka adana, don haka ba a taɓa amfani da shi wajen gina bayanin koyo ba.';

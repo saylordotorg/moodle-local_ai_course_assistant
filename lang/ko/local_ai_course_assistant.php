@@ -3724,3 +3724,5 @@ $string['personalization:source_goals'] = '학습 목표';
 $string['personalization:source_profile'] = '학습 프로필';
 $string['personalization:source_memory'] = '메모리 노트';
 $string['personalization:manage'] = '저장된 정보 관리';
+
+$string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = '저장된 개인화가 일시중지된 동안 메시지가 전송되었는지 여부로, 이 메시지는 학습 프로필을 만드는 데 사용되지 않습니다.';

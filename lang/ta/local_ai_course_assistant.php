@@ -3747,3 +3747,5 @@ $string['personalization:source_goals'] = 'கற்றல் இலக்கு
 $string['personalization:source_profile'] = 'கற்றல் சுயவிவரம்';
 $string['personalization:source_memory'] = 'நினைவகக் குறிப்புகள்';
 $string['personalization:manage'] = 'சேமித்த தகவலை நிர்வகி';
+
+$string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'சேமிக்கப்பட்ட தனிப்பயனாக்கம் இடைநிறுத்தப்பட்டிருந்தபோது செய்தி அனுப்பப்பட்டதா என்பது; எனவே அது கற்றல் சுயவிவரத்தை உருவாக்க ஒருபோதும் பயன்படுத்தப்படாது.';

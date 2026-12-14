@@ -3769,3 +3769,5 @@ $string['personalization:source_goals'] = 'matlamat pembelajaran';
 $string['personalization:source_profile'] = 'profil pembelajaran';
 $string['personalization:source_memory'] = 'nota memori';
 $string['personalization:manage'] = 'Urus maklumat tersimpan';
+
+$string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'Sama ada mesej dihantar semasa pemperibadian tersimpan dijeda, supaya ia tidak pernah digunakan untuk membina profil pembelajaran.';

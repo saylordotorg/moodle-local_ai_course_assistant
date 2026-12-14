@@ -30,10 +30,10 @@ See the [Changelog](https://github.com/saylordotorg/moodle-local_ai_course_assis
 Learners can see when their saved information shapes a reply, and can pause it for one chat (issue #383).
 
 - **A note under the reply.** When a reply used the learner's saved learning goals, learning profile or memory notes, a short note under it says which kinds it used, with a link to the page where the learner manages their data. It names the kind of information only, never its text. When a reply used none, there is no note.
-- **Pause personalization for this chat.** A small switch above the message box. While it is on, replies use none of the three, and nothing from that chat is added to the learning profile or the memory notes. The pause is stored with the chat on the server, so a reload keeps it; clearing the chat starts a new one with personalization on again. Resuming uses the learner's saved information as it is then, including anything they changed or deleted while paused.
+- **Pause personalization for this chat.** A small switch above the message box. While it is on, replies use none of the three, and nothing from that chat is added to the learning profile or the memory notes, even after resuming (messages sent while paused are marked and left out when the profile is rebuilt). The pause is stored with the chat on the server, so a reload keeps it; clearing the chat starts a new one with personalization on again. Resuming uses the learner's saved information as it is then, including anything they changed or deleted while paused.
 - **What a pause does not change.** Mastery tracking and objective steering, usage counting and spend caps, rate limits, safety handling, quiz and integrity rules, audit rows, chat storage and retention, and instructor analytics all work exactly as for any other chat.
 - **Admin setting.** **Let learners pause saved personalization in a chat** (with the empathy and memory settings), on by default. The switch and the note appear only while goals, memory notes or the learning profile is on. A chat that is not paused gets exactly the prompt it got before.
-- **Upgrade:** adds one column to the conversations table (default not paused). Purge caches after the upgrade.
+- **Upgrade:** adds a column to the conversations table and one to the messages table (both default 0, so nothing existing changes). Purge caches after the upgrade.
 
 ### What's new in 8.4.3
 

@@ -2477,6 +2477,22 @@ function xmldb_local_ai_course_assistant_upgrade($oldversion) {
         if (!$dbman->field_exists($table, $field)) {
             $dbman->add_field($table, $field);
         }
+        // Messages written while paused are marked, so a profile regenerated after the learner resumes never reads
+        // them. Default 0: every existing message counts exactly as before.
+        $table = new xmldb_table('local_ai_course_assistant_msgs');
+        $field = new xmldb_field(
+            'personalization_paused',
+            XMLDB_TYPE_INTEGER,
+            '1',
+            null,
+            XMLDB_NOTNULL,
+            null,
+            '0',
+            'source'
+        );
+        if (!$dbman->field_exists($table, $field)) {
+            $dbman->add_field($table, $field);
+        }
         upgrade_plugin_savepoint(true, 2026121400, 'local', 'ai_course_assistant');
     }
 

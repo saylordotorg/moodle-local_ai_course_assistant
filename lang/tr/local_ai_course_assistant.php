@@ -3727,3 +3727,5 @@ $string['personalization:source_goals'] = 'öğrenme hedefleri';
 $string['personalization:source_profile'] = 'öğrenme profili';
 $string['personalization:source_memory'] = 'hafıza notları';
 $string['personalization:manage'] = 'Kayıtlı bilgileri yönet';
+
+$string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'İletinin kayıtlı kişiselleştirme duraklatılmışken gönderilip gönderilmediği; böylece öğrenme profilini oluşturmak için asla kullanılmaz.';

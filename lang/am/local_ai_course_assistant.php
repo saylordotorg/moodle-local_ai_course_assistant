@@ -3753,3 +3753,5 @@ $string['personalization:source_goals'] = 'የትምህርት ግቦች';
 $string['personalization:source_profile'] = 'የትምህርት መገለጫ';
 $string['personalization:source_memory'] = 'የትውስታ ማስታወሻዎች';
 $string['personalization:manage'] = 'የተቀመጠ መረጃን አስተዳድር';
+
+$string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'መልእክቱ የተቀመጠ ግላዊነት ለጊዜው በቆመበት ጊዜ የተላከ እንደሆነ፤ ስለዚህ የትምህርት መገለጫን ለመገንባት ፈጽሞ አይጠቀምም።';

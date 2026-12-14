@@ -3749,3 +3749,5 @@ $string['personalization:source_goals'] = 'leerdoelen';
 $string['personalization:source_profile'] = 'leerprofiel';
 $string['personalization:source_memory'] = 'geheugennotities';
 $string['personalization:manage'] = 'Opgeslagen informatie beheren';
+
+$string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'Of het bericht is verzonden terwijl opgeslagen personalisatie gepauzeerd was, zodat het nooit wordt gebruikt om het leerprofiel op te bouwen.';

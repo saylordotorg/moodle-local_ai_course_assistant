@@ -3724,3 +3724,5 @@ $string['personalization:source_goals'] = 'أهداف التعلم';
 $string['personalization:source_profile'] = 'ملف التعلم';
 $string['personalization:source_memory'] = 'ملاحظات الذاكرة';
 $string['personalization:manage'] = 'إدارة المعلومات المحفوظة';
+
+$string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'ما إذا كانت الرسالة قد أُرسلت أثناء إيقاف التخصيص المحفوظ مؤقتًا، فلا تُستخدم أبدًا لبناء ملف التعلم.';

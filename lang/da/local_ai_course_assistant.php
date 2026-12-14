@@ -3726,3 +3726,5 @@ $string['personalization:source_goals'] = 'læringsmål';
 $string['personalization:source_profile'] = 'læringsprofil';
 $string['personalization:source_memory'] = 'hukommelsesnoter';
 $string['personalization:manage'] = 'Administrer gemte oplysninger';
+
+$string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'Om beskeden blev sendt, mens gemt personalisering var sat på pause, så den aldrig bruges til at opbygge læringsprofilen.';

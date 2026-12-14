@@ -3766,3 +3766,5 @@ $string['personalization:source_goals'] = 'tanulási célok';
 $string['personalization:source_profile'] = 'tanulási profil';
 $string['personalization:source_memory'] = 'memóriajegyzetek';
 $string['personalization:manage'] = 'Mentett információk kezelése';
+
+$string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'Elküldték-e az üzenetet, amíg a mentett személyre szabás szünetelt, így azt soha nem használjuk a tanulási profil felépítéséhez.';

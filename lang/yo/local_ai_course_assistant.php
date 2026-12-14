@@ -3747,3 +3747,5 @@ $string['personalization:source_goals'] = 'àwọn èròngbà ẹ̀kọ́';
 $string['personalization:source_profile'] = 'àkọsílẹ̀ ẹ̀kọ́';
 $string['personalization:source_memory'] = 'àwọn àkọsílẹ̀ ìrántí';
 $string['personalization:manage'] = 'Ṣàkóso àlàyé tí a fipamọ́';
+
+$string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'Boya a fi ifiranṣẹ náà ránṣẹ́ nígbà tí a da ìmúbáramu-ara-ẹni tí a fipamọ́ dúró, kí a má lò ó láéláé láti kọ́ àkọsílẹ̀ ẹ̀kọ́.';
