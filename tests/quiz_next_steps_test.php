@@ -29,6 +29,8 @@ use local_ai_course_assistant\external\respond_quiz_next_step;
  * @covers     \local_ai_course_assistant\study_planner
  * @covers     \local_ai_course_assistant\external\get_quiz_next_steps
  * @covers     \local_ai_course_assistant\external\respond_quiz_next_step
+ * @covers     \local_ai_course_assistant\context_builder
+ * @covers     \local_ai_course_assistant\analytics
  */
 final class quiz_next_steps_test extends \advanced_testcase {
     /** @var \stdClass */
@@ -394,5 +396,102 @@ final class quiz_next_steps_test extends \advanced_testcase {
         $context = study_planner::get_plan_context((int) $this->student->id, $courseid);
         $this->assertStringContainsString('Confidence intervals explained', $context);
         $this->assertStringContainsString('Hours per week: 4', $context);
+    }
+
+    /**
+     * Record this quiz's own answers as attempts, as the quiz's onAnswer hook does while it runs.
+     *
+     * @param string $key
+     * @param bool[] $answers
+     * @return void
+     */
+    private function record_quiz_answers(string $key, array $answers): void {
+        foreach ($answers as $correct) {
+            objective_manager::record_attempt((int) $this->student->id, (int) $this->course->id, $this->obj[$key], $correct);
+        }
+    }
+
+    public function test_earlier_correct_answers_do_not_back_a_single_miss(): void {
+        // Two earlier correct answers, then one miss now: the earlier practice shows no weakness.
+        $this->record_quiz_answers('ci', [true, true]);
+        $this->waitForSecond();
+        $this->record_quiz_answers('ci', [false]);
+        $out = $this->suggest($this->results(['ci' => [false], 'ht' => [true], 'reg' => [true]]));
+        $this->assertCount(1, $out['actions']);
+        $this->assertSame('general', $out['actions'][0]['kind'], 'one miss with clean earlier practice names no topic');
+        $this->assertSame('thin', $out['actions'][0]['general']);
+    }
+
+    public function test_earlier_misses_back_a_single_miss(): void {
+        // One earlier miss and one earlier correct answer, then one miss now.
+        $this->record_quiz_answers('ci', [false, true]);
+        $this->waitForSecond();
+        $this->record_quiz_answers('ci', [false]);
+        $out = $this->suggest($this->results(['ci' => [false], 'ht' => [true], 'reg' => [true]]));
+        $this->assertSame([$this->obj['ci']], array_column($out['actions'], 'objectiveid'));
+        $this->assertStringContainsString('earlier practice', $out['actions'][0]['reason']);
+    }
+
+    public function test_the_mastery_window_does_not_hide_earlier_practice(): void {
+        // A window of two: this quiz's two answers would fill it, leaving no earlier attempts, unless it is widened.
+        set_config('mastery_window', 2, 'local_ai_course_assistant');
+        $this->record_quiz_answers('ci', [false, false]);
+        $this->waitForSecond();
+        $this->record_quiz_answers('ci', [false, true]);
+        $out = $this->suggest($this->results(['ci' => [false, true], 'ht' => [true]]));
+        $this->assertSame([$this->obj['ci']], array_column($out['actions'], 'objectiveid'));
+    }
+
+    public function test_respond_is_refused_while_a_graded_attempt_is_open(): void {
+        global $DB;
+        $a = $this->suggest($this->results(['ci' => [false, false, true]]))['actions'][0];
+        $quiz = $this->getDataGenerator()->create_module('quiz', ['course' => $this->course->id]);
+        $DB->insert_record('quiz_attempts', (object) [
+            'quiz' => $quiz->id, 'userid' => $this->student->id, 'attempt' => 1, 'uniqueid' => random_int(100000, 999999),
+            'layout' => '', 'state' => 'inprogress', 'timestart' => time(), 'preview' => 0, 'timemodified' => time(),
+            'timemodifiedoffline' => 0, 'sumgrades' => null,
+        ]);
+        set_config('quiz_lock_enabled', 1, 'local_ai_course_assistant');
+        try {
+            respond_quiz_next_step::execute((int) $this->course->id, $a['objectiveid'], $a['cmid'], $a['token'], 'add');
+            $this->fail('a step was added while a graded attempt was open');
+        } catch (\moodle_exception $e) {
+            $this->assertSame('nextsteps:unavailable', $e->errorcode);
+        }
+        $this->assertFalse($DB->record_exists('local_ai_course_assistant_plans', ['userid' => $this->student->id]));
+        $this->assertFalse($this->suggest($this->results(['ci' => [false, false, true]]))['enabled']);
+    }
+
+    public function test_the_prompt_cache_key_follows_the_plan_and_the_course(): void {
+        $fp = new \ReflectionMethod(context_builder::class, 'personalisation_fingerprint');
+        $fp->setAccessible(true);
+        $userid = (int) $this->student->id;
+        $courseid = (int) $this->course->id;
+        $before = $fp->invoke(null, $userid, $courseid);
+        $this->waitForSecond();
+        study_planner::add_action($userid, $courseid, ['objectiveid' => $this->obj['ci'], 'cmid' => $this->cm['ci']]);
+        $added = $fp->invoke(null, $userid, $courseid);
+        $this->assertNotSame($before, $added, 'adding a step must change the cache key');
+        set_coursemodule_visible($this->cm['ci'], 0);
+        $hidden = $fp->invoke(null, $userid, $courseid);
+        $this->assertNotSame($added, $hidden, 'hiding an activity must change the key while a plan lists steps');
+        $this->assertStringNotContainsString(
+            'Confidence intervals explained',
+            study_planner::get_plan_context($userid, $courseid)
+        );
+    }
+
+    public function test_plans_with_only_saved_steps_are_not_counted_as_study_plans(): void {
+        $courseid = (int) $this->course->id;
+        study_planner::add_action(
+            (int) $this->student->id,
+            $courseid,
+            ['objectiveid' => $this->obj['ci'], 'cmid' => $this->cm['ci']]
+        );
+        $this->assertSame(0, (int) analytics::get_overview($courseid)['studyplan_adoption']);
+        $this->assertSame(0, (int) analytics::get_overview(0)['studyplan_adoption'], 'site-wide too');
+        study_planner::save_plan((int) $this->student->id, $courseid, 3.0);
+        $this->assertSame(1, (int) analytics::get_overview($courseid)['studyplan_adoption']);
+        $this->assertSame(1, (int) analytics::get_overview(0)['studyplan_adoption']);
     }
 }

@@ -1321,8 +1321,19 @@ class context_builder {
             ['userid' => $userid, 'courseid' => $courseid],
             IGNORE_MISSING
         );
+        // 8.6.0 (#382): the study plan, so a next step added from a practice quiz reaches the prompt on the next
+        // turn. A plan's saved steps are listed only while the learner can open the activity, so while a plan exists
+        // the course's modinfo revision is in the key too (hiding or restricting an activity bumps it).
+        $plan = $DB->get_record(
+            'local_ai_course_assistant_plans',
+            ['userid' => $userid, 'courseid' => $courseid],
+            'id, timemodified',
+            IGNORE_MISSING
+        );
+        $planmod = $plan ? (int) $plan->timemodified : 0;
+        $cacherev = $plan ? (int) $DB->get_field('course', 'cacherev', ['id' => $courseid], IGNORE_MISSING) : 0;
         // Underscores: the cache definition takes simple keys only (a-z, 0-9, _).
-        return $goalsmod . '_' . $memmod . '_' . $profmod;
+        return $goalsmod . '_' . $memmod . '_' . $profmod . '_' . $planmod . '_' . $cacherev;
     }
 
     /**

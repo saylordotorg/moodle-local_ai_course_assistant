@@ -172,12 +172,7 @@ class quiz_next_steps {
             $backed = false;
             $score = 1.0;
             if ($usemastery) {
-                $m = objective_manager::compute_mastery($userid, $oid);
-                $prior = (int) $m['attempts'] - $tally['asked'];
-                if ($m['status'] !== 'mastered' && $prior >= self::MIN_PRIOR_ATTEMPTS) {
-                    $backed = true;
-                    $score = (float) $m['score'];
-                }
+                [$backed, $score] = self::earlier_signal($userid, $oid, $tally['asked']);
             }
             if ($tally['missed'] < self::MIN_MISSES_ALONE && !$backed) {
                 continue;
@@ -222,8 +217,56 @@ class quiz_next_steps {
     }
 
     /**
-     * The signed token for one suggestion. Bound to the user, the course, the objective and the activity, and keyed
-     * with the session key, so a token cannot be replayed by another user or in another session.
+     * Whether the learner's EARLIER practice on an objective shows a weakness, leaving this quiz out.
+     *
+     * The quiz's own answers are recorded as mastery attempts while it runs (newest first), so the newest $asked
+     * rows are this quiz and are dropped; the window is widened by $asked first so the earlier window is complete.
+     * If those rows have not landed yet, real earlier rows are dropped instead, which only makes this stricter.
+     *
+     * Backed means: at least MIN_PRIOR_ATTEMPTS earlier attempts, at least one of them wrong (or partial credit
+     * below 1), and those earlier attempts alone not at mastery. "Not mastered" on its own is not enough: with the
+     * mastery prior, a handful of all-correct answers is never "mastered", so it would back almost every miss.
+     *
+     * @param int $userid
+     * @param int $objectiveid
+     * @param int $asked Questions on this objective in this quiz.
+     * @return array{0: bool, 1: float} [backed, earlier mastery score (1.0 when not backed)]
+     */
+    private static function earlier_signal(int $userid, int $objectiveid, int $asked): array {
+        $raw = get_config('local_ai_course_assistant', 'mastery_window');
+        $window = ($raw === false || $raw === '' || (int) $raw <= 0) ? 8 : (int) $raw;
+        $rows = array_values(objective_manager::get_attempts($userid, $objectiveid, $window + max(0, $asked)));
+        $earlier = array_slice($rows, max(0, $asked), $window);
+        if (count($earlier) < self::MIN_PRIOR_ATTEMPTS) {
+            return [false, 1.0];
+        }
+        $misses = 0;
+        foreach ($earlier as $att) {
+            $correctness = (isset($att->score) && $att->score !== null)
+                ? (float) $att->score
+                : (((int) $att->iscorrect === 1) ? 1.0 : 0.0);
+            if ($correctness < 1.0) {
+                $misses++;
+            }
+        }
+        if ($misses < 1) {
+            return [false, 1.0];
+        }
+        $m = objective_manager::compute_mastery($userid, $objectiveid, $earlier);
+        if ($m['status'] === 'mastered') {
+            return [false, 1.0];
+        }
+        return [true, (float) $m['score']];
+    }
+
+    /**
+     * The token for one suggestion: an HMAC of the user, course, objective and activity keyed with the session key.
+     *
+     * It ties a suggestion to the session that received it and stops another user's suggestion being replayed, but
+     * it is not a secret from the learner (the page holds the session key), so a learner could mint a token for any
+     * objective and activity pair. That is not the protection: respond() always acts on the caller's own plan, checks
+     * that the objective belongs to the course, and re-checks that the caller can open the activity, so the most a
+     * forged token can do is put another activity the learner can already open into their own plan.
      *
      * @param int $userid
      * @param int $courseid
@@ -263,6 +306,9 @@ class quiz_next_steps {
             throw new \moodle_exception('invalidparameter', 'debug');
         }
         if (!self::enabled_for_course($courseid)) {
+            throw new \moodle_exception('nextsteps:unavailable', 'local_ai_course_assistant');
+        }
+        if (quiz_lock::is_locked_for($userid, support_mode::integrity_scope($courseid))) {
             throw new \moodle_exception('nextsteps:unavailable', 'local_ai_course_assistant');
         }
         $expected = self::token($userid, $courseid, $objectiveid, $cmid);
