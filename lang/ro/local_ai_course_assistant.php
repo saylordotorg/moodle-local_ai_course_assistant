@@ -3713,3 +3713,18 @@ $string['analytics:unknown_error'] = 'Eroare necunoscută';
 $string['answeraudit:learnerremoved'] = 'Eliminat';
 $string['branding:default_display_name'] = 'Asistent de învățare AI';
 $string['privacy:metadata:answer_audit:linkhash'] = 'O cheie unidirecțională creată din cursant, mesaj, conversație și o sare aleatorie. Când textul este eliminat, cursantul, mesajul și conversația sunt șterse, iar sarea este ștearsă, astfel încât cheia nu mai duce înapoi la cursant.';
+
+$string['privacy:metadata:local_ai_course_assistant_convs:personalization_paused'] = 'Dacă utilizatorul a pus în pauză personalizarea salvată pentru acest chat.';
+$string['empathy:pause_enabled'] = 'Permite cursanților să pună în pauză personalizarea salvată într-un chat';
+$string['empathy:pause_enabled_desc'] = 'Activat implicit. Cursanții văd un control „Pune în pauză personalizarea pentru acest chat” și, sub un răspuns care a folosit obiectivele salvate, profilul de învățare sau notițele de memorie, o scurtă notă cu un link pentru a le gestiona. Cât timp un chat este în pauză, [[tutorshort]] nu folosește aceste trei elemente și nu adaugă nimic în profil sau în notițele de memorie din acel chat. Tot restul funcționează ca de obicei, inclusiv urmărirea stăpânirii, contorizarea utilizării și plafoanele de cheltuieli, limitele de rată, tratarea siguranței, rândurile de audit și stocarea chatului. Se afișează doar cât timp obiectivele, notițele de memorie sau profilul de învățare sunt activate.';
+$string['personalization:pause'] = 'Pune în pauză personalizarea pentru acest chat';
+$string['personalization:paused_status'] = 'În pauză pentru acest chat. Obiectivele tale salvate, profilul de învățare și notițele de memorie nu sunt folosite și nu se actualizează.';
+$string['personalization:toggle_failed'] = 'Personalizarea nu a putut fi schimbată. Încearcă din nou.';
+$string['personalization:unavailable'] = 'Punerea în pauză a personalizării nu este disponibilă pe acest site.';
+$string['personalization:used'] = 'Acest răspuns a folosit informațiile tale salvate: {$a}.';
+$string['personalization:source_goals'] = 'obiective de învățare';
+$string['personalization:source_profile'] = 'profil de învățare';
+$string['personalization:source_memory'] = 'notițe de memorie';
+$string['personalization:manage'] = 'Gestionează informațiile salvate';
+
+$string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'Dacă mesajul a fost trimis cât timp personalizarea salvată era în pauză, astfel încât să nu fie folosit niciodată pentru a construi profilul de învățare.';

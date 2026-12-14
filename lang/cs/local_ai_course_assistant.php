@@ -3714,3 +3714,18 @@ $string['analytics:unknown_error'] = 'Neznámá chyba';
 $string['answeraudit:learnerremoved'] = 'Odebráno';
 $string['branding:default_display_name'] = 'Asistent učení s umělou inteligencí';
 $string['privacy:metadata:answer_audit:linkhash'] = 'Jednosměrný klíč vytvořený z studenta, zprávy a konverzace a náhodné soli. Při odstranění textu se student, zpráva a konverzace vymažou a sůl se odstraní, takže klíč již nevede zpět ke studentovi.';
+
+$string['privacy:metadata:local_ai_course_assistant_convs:personalization_paused'] = 'Zda uživatel pozastavil uloženou personalizaci pro tento chat.';
+$string['empathy:pause_enabled'] = 'Umožnit studentům pozastavit uloženou personalizaci v chatu';
+$string['empathy:pause_enabled_desc'] = 'Ve výchozím nastavení zapnuto. Studenti vidí ovládací prvek „Pozastavit personalizaci pro tento chat“ a pod odpovědí, která použila jejich uložené cíle, studijní profil nebo poznámky v paměti, krátkou poznámku s odkazem na jejich správu. Když je chat pozastaven, [[tutorshort]] tyto tři věci nepoužívá a z tohoto chatu nic nepřidává do profilu ani do poznámek v paměti. Vše ostatní funguje jako obvykle, včetně sledování zvládnutí, počítání využití a limitů výdajů, limitů četnosti, zpracování bezpečnosti, auditních záznamů a ukládání chatu. Zobrazuje se, jen když jsou zapnuté cíle, poznámky v paměti nebo studijní profil.';
+$string['personalization:pause'] = 'Pozastavit personalizaci pro tento chat';
+$string['personalization:paused_status'] = 'Pozastaveno pro tento chat. Vaše uložené cíle, studijní profil a poznámky v paměti se nepoužívají ani neaktualizují.';
+$string['personalization:toggle_failed'] = 'Personalizaci se nepodařilo změnit. Zkuste to prosím znovu.';
+$string['personalization:unavailable'] = 'Pozastavení personalizace není na tomto webu k dispozici.';
+$string['personalization:used'] = 'Tato odpověď použila vaše uložené údaje: {$a}.';
+$string['personalization:source_goals'] = 'studijní cíle';
+$string['personalization:source_profile'] = 'studijní profil';
+$string['personalization:source_memory'] = 'poznámky v paměti';
+$string['personalization:manage'] = 'Spravovat uložené informace';
+
+$string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'Zda byla zpráva odeslána, když byla uložená personalizace pozastavena, a proto se nikdy nepoužije k vytvoření studijního profilu.';

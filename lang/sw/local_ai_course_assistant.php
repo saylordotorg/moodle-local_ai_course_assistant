@@ -3757,3 +3757,18 @@ $string['analytics:unknown_error'] = 'Hitilafu isiyojulikana';
 $string['answeraudit:learnerremoved'] = 'Imeondolewa';
 $string['branding:default_display_name'] = 'Msaidizi wa Kujifunza wa AI';
 $string['privacy:metadata:answer_audit:linkhash'] = 'Ufunguo wa njia moja uliotengenezwa kutoka kwa mwanafunzi, ujumbe, mazungumzo na chumvi nasibu. Maandishi yanapoondolewa, mwanafunzi, ujumbe na mazungumzo huondolewa na chumvi hufutwa, kwa hivyo ufunguo hauelekezi tena kwa mwanafunzi.';
+
+$string['privacy:metadata:local_ai_course_assistant_convs:personalization_paused'] = 'Kama mtumiaji alisitisha ubinafsishaji uliohifadhiwa kwa gumzo hili.';
+$string['empathy:pause_enabled'] = 'Ruhusu wanafunzi kusitisha ubinafsishaji uliohifadhiwa kwenye gumzo';
+$string['empathy:pause_enabled_desc'] = 'Imewashwa kwa chaguomsingi. Wanafunzi huona kitufe cha “Sitisha ubinafsishaji kwa gumzo hili”, na dokezo fupi chini ya jibu lililotumia malengo yao yaliyohifadhiwa, wasifu wa kujifunza au madokezo ya kumbukumbu, pamoja na kiungo cha kuyasimamia. Gumzo linapositishwa, [[tutorshort]] haitumii mambo hayo matatu wala kuongeza chochote kwenye wasifu au madokezo ya kumbukumbu kutoka gumzo hilo. Kila kitu kingine hufanya kazi kama kawaida, ikiwemo ufuatiliaji wa umahiri, kuhesabu matumizi na viwango vya juu vya matumizi ya fedha, vikomo vya kasi, ushughulikiaji wa usalama, safu za ukaguzi na uhifadhi wa gumzo. Huonyeshwa tu malengo, madokezo ya kumbukumbu au wasifu wa kujifunza vikiwa vimewashwa.';
+$string['personalization:pause'] = 'Sitisha ubinafsishaji kwa gumzo hili';
+$string['personalization:paused_status'] = 'Imesitishwa kwa gumzo hili. Malengo yako yaliyohifadhiwa, wasifu wako wa kujifunza na madokezo yako ya kumbukumbu hayatumiki wala kusasishwa.';
+$string['personalization:toggle_failed'] = 'Imeshindwa kubadilisha ubinafsishaji. Tafadhali jaribu tena.';
+$string['personalization:unavailable'] = 'Kusitisha ubinafsishaji hakupatikani kwenye tovuti hii.';
+$string['personalization:used'] = 'Jibu hili lilitumia taarifa zako zilizohifadhiwa: {$a}.';
+$string['personalization:source_goals'] = 'malengo ya kujifunza';
+$string['personalization:source_profile'] = 'wasifu wa kujifunza';
+$string['personalization:source_memory'] = 'madokezo ya kumbukumbu';
+$string['personalization:manage'] = 'Simamia taarifa zilizohifadhiwa';
+
+$string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'Kama ujumbe ulitumwa wakati ubinafsishaji uliohifadhiwa ulikuwa umesitishwa, ili usitumike kamwe kujenga wasifu wa kujifunza.';

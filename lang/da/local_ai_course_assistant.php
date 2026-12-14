@@ -3713,3 +3713,18 @@ $string['analytics:unknown_error'] = 'Ukendt fejl';
 $string['answeraudit:learnerremoved'] = 'Fjernet';
 $string['branding:default_display_name'] = 'AI-læringsassistent';
 $string['privacy:metadata:answer_audit:linkhash'] = 'En envejsnøgle lavet af den lærende, beskeden og samtalen samt et tilfældigt salt. Når teksten fjernes, ryddes den lærende, beskeden og samtalen, og saltet slettes, så nøglen ikke længere fører tilbage til den lærende.';
+
+$string['privacy:metadata:local_ai_course_assistant_convs:personalization_paused'] = 'Om brugeren har sat gemt personalisering på pause for denne chat.';
+$string['empathy:pause_enabled'] = 'Lad kursister sætte gemt personalisering på pause i en chat';
+$string['empathy:pause_enabled_desc'] = 'Slået til som standard. Kursister ser en kontrol, “Sæt personalisering på pause for denne chat”, og en kort note under et svar, der brugte deres gemte mål, læringsprofil eller hukommelsesnoter, med et link til at administrere dem. Mens en chat er sat på pause, bruger [[tutorshort]] ikke de tre ting og tilføjer ikke noget til profilen eller hukommelsesnoterne fra den chat. Alt andet fungerer som normalt, herunder mestringssporing, optælling af forbrug og forbrugsgrænser, hastighedsgrænser, sikkerhedshåndtering, auditrækker og lagring af chat. Vises kun, mens mål, hukommelsesnoter eller læringsprofilen er slået til.';
+$string['personalization:pause'] = 'Sæt personalisering på pause for denne chat';
+$string['personalization:paused_status'] = 'På pause for denne chat. Dine gemte mål, din læringsprofil og dine hukommelsesnoter bruges eller opdateres ikke.';
+$string['personalization:toggle_failed'] = 'Personaliseringen kunne ikke ændres. Prøv igen.';
+$string['personalization:unavailable'] = 'Pause af personalisering er ikke tilgængelig på dette websted.';
+$string['personalization:used'] = 'Dette svar brugte dine gemte {$a}.';
+$string['personalization:source_goals'] = 'læringsmål';
+$string['personalization:source_profile'] = 'læringsprofil';
+$string['personalization:source_memory'] = 'hukommelsesnoter';
+$string['personalization:manage'] = 'Administrer gemte oplysninger';
+
+$string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'Om beskeden blev sendt, mens gemt personalisering var sat på pause, så den aldrig bruges til at opbygge læringsprofilen.';

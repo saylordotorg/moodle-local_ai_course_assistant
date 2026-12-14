@@ -3713,3 +3713,18 @@ $string['analytics:unknown_error'] = 'Nieznany błąd';
 $string['answeraudit:learnerremoved'] = 'Usunięto';
 $string['branding:default_display_name'] = 'Asystent nauki AI';
 $string['privacy:metadata:answer_audit:linkhash'] = 'Jednokierunkowy klucz utworzony z użytkownika uczącego się, wiadomości, rozmowy i losowej soli. Po usunięciu tekstu dane uczącego się, wiadomości i rozmowy są czyszczone, a sól jest usuwana, więc klucz nie prowadzi już z powrotem do uczącego się.';
+
+$string['privacy:metadata:local_ai_course_assistant_convs:personalization_paused'] = 'Czy użytkownik wstrzymał zapisaną personalizację w tym czacie.';
+$string['empathy:pause_enabled'] = 'Pozwól uczącym się wstrzymywać zapisaną personalizację w czacie';
+$string['empathy:pause_enabled_desc'] = 'Domyślnie włączone. Uczący się widzą kontrolkę „Wstrzymaj personalizację w tym czacie” oraz pod odpowiedzią, która wykorzystała ich zapisane cele, profil nauki lub notatki pamięci, krótką informację z linkiem do zarządzania nimi. Gdy czat jest wstrzymany, [[tutorshort]] nie korzysta z tych trzech rzeczy i nie dodaje niczego do profilu ani notatek pamięci z tego czatu. Wszystko inne działa jak zwykle, w tym śledzenie opanowania, liczenie użycia i limity wydatków, limity szybkości, obsługa bezpieczeństwa, wiersze audytu i przechowywanie czatu. Widoczne tylko wtedy, gdy włączone są cele, notatki pamięci lub profil nauki.';
+$string['personalization:pause'] = 'Wstrzymaj personalizację w tym czacie';
+$string['personalization:paused_status'] = 'Wstrzymano w tym czacie. Twoje zapisane cele, profil nauki i notatki pamięci nie są używane ani aktualizowane.';
+$string['personalization:toggle_failed'] = 'Nie udało się zmienić personalizacji. Spróbuj ponownie.';
+$string['personalization:unavailable'] = 'Wstrzymywanie personalizacji nie jest dostępne w tej witrynie.';
+$string['personalization:used'] = 'Ta odpowiedź wykorzystała Twoje zapisane dane: {$a}.';
+$string['personalization:source_goals'] = 'cele nauki';
+$string['personalization:source_profile'] = 'profil nauki';
+$string['personalization:source_memory'] = 'notatki pamięci';
+$string['personalization:manage'] = 'Zarządzaj zapisanymi informacjami';
+
+$string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'Czy wiadomość wysłano, gdy zapisana personalizacja była wstrzymana, dzięki czemu nigdy nie służy do budowania profilu nauki.';

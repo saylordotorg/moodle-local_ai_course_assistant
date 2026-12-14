@@ -151,6 +151,14 @@ class context_builder {
     public static array $last_breakdown = [];
 
     /**
+     * 8.5.0 (#383): which saved personalization the last build_system_prompt() call actually put in the prompt
+     * (personalization_pause source keys: goals, profile, memory). Empty when none, or when the chat was paused.
+     *
+     * @var string[]
+     */
+    public static array $lastpersonalizationused = [];
+
+    /**
      * Resolve per-course prompt verbosity.
      *
      * Returns one of 'concise' (default), 'standard', 'verbose'. Per-course
@@ -245,6 +253,9 @@ class context_builder {
      * @param string $quizmode        v5.2.0: 'coach' to inject coach-mode SAFETY block; '' otherwise.
      * @param string $langsource      Where $lang came from: 'saved', 'pinned', 'locked' or ''/'default' (see language_support).
      * @param string $langhold        Comma-separated languages the learner declined to switch to this session.
+     * @param bool   $personalizationpaused 8.5.0 (#383): the learner paused saved personalization for this chat, so
+     *                                the prompt carries none of their saved goals, profile or memory notes. False
+     *                                (the default) builds exactly the prompt this method always built.
      * @return string The complete system prompt.
      */
     public static function build_system_prompt(
@@ -256,9 +267,12 @@ class context_builder {
         string $pagetitle = '',
         string $quizmode = '',
         string $langsource = '',
-        string $langhold = ''
+        string $langhold = '',
+        bool $personalizationpaused = false
     ): string {
         global $DB;
+
+        self::$lastpersonalizationused = [];
 
         // Filter before deciding whether this is a RAG turn. A chunk with empty
         // content cannot ground anything, and counting it would put the prompt in
@@ -309,8 +323,17 @@ class context_builder {
             $langfp = substr(sha1($langsource . '|' . $langhold), 0, 8);
             $cachekey = "prompt_{$courseid}_{$userid}_{$pageid}_" . ($lang ?: 'auto')
                 . "_{$togglefp}_{$qmkey}_{$persfp}_{$titlefp}_{$langfp}";
+            // 8.5.0 (#383): a paused chat's prompt is a different prompt, so it gets its own key and can never be
+            // served to the same learner's unpaused turns (or the other way round).
+            if ($personalizationpaused) {
+                $cachekey .= '_np';
+            }
             $cached = $cache->get($cachekey);
-            if ($cached !== false) {
+            // The note "this reply used your saved goals" needs to know what the cached prompt carried, so that is
+            // cached next to it; an entry without it (written before 8.5.0) is simply rebuilt once.
+            $cachedused = $cached !== false ? $cache->get($cachekey . '_pu') : false;
+            if ($cached !== false && is_array($cachedused)) {
+                self::$lastpersonalizationused = $cachedused;
                 return $cached;
             }
         }
@@ -562,7 +585,10 @@ class context_builder {
         // v5.3.0: learner goals (volunteered career/why-here answers).
         // Sits just below personalization so the model sees who the learner
         // is, then why they came; never forces the connection.
-        if ($userid > 0) {
+        // 8.5.0 (#383): a paused chat gets none of the three saved sources (goals, memory notes, profile). Nothing
+        // else in this method looks at the pause: mastery, the learning path, the study plan and every safety and
+        // behavior section are built exactly as before.
+        if ($userid > 0 && !$personalizationpaused) {
             $goalsblock = learner_goals_manager::build_prompt_section($userid, $courseid);
             if ($goalsblock !== '') {
                 $sections[] = new section('learner_goals', section::CAT_LEARNER, 75, $goalsblock, 0);
@@ -577,7 +603,7 @@ class context_builder {
             }
         }
         if ($userid > 0 && $userrole === 'student') {
-            $profile = student_profile_manager::get_profile($userid, $courseid);
+            $profile = $personalizationpaused ? null : student_profile_manager::get_profile($userid, $courseid);
             if (!empty($profile)) {
                 $sections[] = new section(
                     'student_profile',
@@ -1034,6 +1060,7 @@ class context_builder {
         // Stash the breakdown so the optional debug log can render it
         // without re-running assembly.
         self::$last_breakdown = $assembled['breakdown'];
+        self::$lastpersonalizationused = personalization_pause::used_from_breakdown($assembled['breakdown']);
 
         // v7.2.3: leave a mark when course content did not survive intact, so the
         // settings page can warn. Until now [TRUNCATED] and [DROPPED] appeared
@@ -1046,6 +1073,7 @@ class context_builder {
         // Cache only for non-RAG mode (RAG prompts are query-specific).
         if (!$ragmode) {
             $cache->set($cachekey, $prompt);
+            $cache->set($cachekey . '_pu', self::$lastpersonalizationused);
         }
 
         // v5.0.1: legacy post-cache "Current Page" injection removed —
@@ -1256,10 +1284,18 @@ class context_builder {
      * Keep this list in sync with every toggle that course_settings.php can
      * flip and that build_system_prompt() reads.
      *
-     * Per-learner personalisation freshness marker (v5.3.0). Hashes the
-     * latest timemodified of the learner's goals and memory rows in this
+     * Per-learner personalisation freshness marker (v5.3.0). Encodes the
+     * timemodified of the learner's goals, memory and profile rows in this
      * course so a save invalidates the cached prompt without a manual
-     * purge. Returns "0" when neither row exists.
+     * purge.
+     *
+     * 8.5.0 (#383): all three values, not their maximum, and the profile
+     * too. With the maximum, deleting the goals row while the memory row
+     * was newer left the marker unchanged, so the deleted goals kept being
+     * served from the cache; the profile was not in the marker at all, so a
+     * regenerated or deleted profile was served stale too. Resuming a paused
+     * chat has to see what the learner changed or deleted while it was
+     * paused, which needs both fixed.
      *
      * @param int $userid
      * @param int $courseid
@@ -1279,8 +1315,14 @@ class context_builder {
             ['userid' => $userid, 'courseid' => $courseid],
             IGNORE_MISSING
         );
-        $combined = max($goalsmod, $memmod);
-        return (string)$combined;
+        $profmod = (int)$DB->get_field(
+            'local_ai_course_assistant_profiles',
+            'timemodified',
+            ['userid' => $userid, 'courseid' => $courseid],
+            IGNORE_MISSING
+        );
+        // Underscores: the cache definition takes simple keys only (a-z, 0-9, _).
+        return $goalsmod . '_' . $memmod . '_' . $profmod;
     }
 
     /**

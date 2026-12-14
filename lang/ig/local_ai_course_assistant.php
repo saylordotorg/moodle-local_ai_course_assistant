@@ -3728,3 +3728,18 @@ $string['analytics:unknown_error'] = 'Njehie amaghị';
 $string['answeraudit:learnerremoved'] = 'Wepụrụ';
 $string['branding:default_display_name'] = 'Onye enyemaka mmụta AI';
 $string['privacy:metadata:answer_audit:linkhash'] = 'Igodo otu ụzọ e mere site n\'onye mmụta, ozi na mkparịta ụka yana nnu ezighị ezi. Mgbe a wepụrụ ederede, a na-ehichapụ onye mmụta, ozi na mkparịta ụka ma hichapụ nnu ahụ, ya mere igodo ahụ anaghịzi eduga azụ n\'onye mmụta.';
+
+$string['privacy:metadata:local_ai_course_assistant_convs:personalization_paused'] = 'Ma onye ọrụ kwụsịtụrụ nhazi nkeonwe echekwara maka mkparịta ụka a.';
+$string['empathy:pause_enabled'] = 'Hapụ ndị mmụta ka ha kwụsịtụ nhazi nkeonwe echekwara n\'ime mkparịta ụka';
+$string['empathy:pause_enabled_desc'] = 'Ọ dị n\'ọrụ na ndabara. Ndị mmụta na-ahụ njikwa “Kwụsịtụ nhazi nkeonwe maka mkparịta ụka a”, na obere ndetu n\'okpuru azịza ji ebumnobi ha echekwara, profaịlụ mmụta ha ma ọ bụ ndetu ncheta ha, yana njikọ iji jikwaa ha. Mgbe a kwụsịtụrụ mkparịta ụka, [[tutorshort]] anaghị eji ndị atọ ahụ ma ọ bụ tinye ihe n\'ime profaịlụ ma ọ bụ ndetu ncheta site na mkparịta ụka ahụ. Ihe ndị ọzọ niile na-arụ ọrụ dị ka ọ na-adị, gụnyere nsochi nkà, ọnụọgụ iji na oke mmefu, oke ọsọ, njikwa nchekwa, ahịrị nyocha na nchekwa mkparịta ụka. A na-egosi ya naanị mgbe ebumnobi, ndetu ncheta ma ọ bụ profaịlụ mmụta nọ n\'ọrụ.';
+$string['personalization:pause'] = 'Kwụsịtụ nhazi nkeonwe maka mkparịta ụka a';
+$string['personalization:paused_status'] = 'E kwụsịtụrụ maka mkparịta ụka a. A naghị eji ma ọ bụ melite ebumnobi gị echekwara, profaịlụ mmụta gị na ndetu ncheta gị.';
+$string['personalization:toggle_failed'] = 'Enweghị ike ịgbanwe nhazi nkeonwe. Biko nwaa ọzọ.';
+$string['personalization:unavailable'] = 'Ịkwụsịtụ nhazi nkeonwe adịghị na saịtị a.';
+$string['personalization:used'] = 'Azịza a jiri ihe ị chekwara: {$a}.';
+$string['personalization:source_goals'] = 'ebumnobi mmụta';
+$string['personalization:source_profile'] = 'profaịlụ mmụta';
+$string['personalization:source_memory'] = 'ndetu ncheta';
+$string['personalization:manage'] = 'Jikwaa ozi echekwara';
+
+$string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'Ma e zigara ozi ahụ mgbe a kwụsịtụrụ nhazi nkeonwe echekwara, ka a ghara iji ya wulite profaịlụ mmụta.';

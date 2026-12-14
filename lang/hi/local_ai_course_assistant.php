@@ -3741,3 +3741,18 @@ $string['analytics:unknown_error'] = 'अज्ञात त्रुटि';
 $string['answeraudit:learnerremoved'] = 'हटाया गया';
 $string['branding:default_display_name'] = 'AI अधिगम सहायक';
 $string['privacy:metadata:answer_audit:linkhash'] = 'एक एकतरफ़ा कुंजी जो शिक्षार्थी, संदेश और बातचीत तथा एक यादृच्छिक सॉल्ट से बनाई जाती है। जब पाठ हटाया जाता है, तो शिक्षार्थी, संदेश और बातचीत साफ़ कर दिए जाते हैं और सॉल्ट हटा दिया जाता है, इसलिए कुंजी अब शिक्षार्थी तक वापस नहीं ले जाती।';
+
+$string['privacy:metadata:local_ai_course_assistant_convs:personalization_paused'] = 'क्या उपयोगकर्ता ने इस चैट के लिए सहेजा गया वैयक्तिकरण रोका है।';
+$string['empathy:pause_enabled'] = 'शिक्षार्थियों को चैट में सहेजा गया वैयक्तिकरण रोकने दें';
+$string['empathy:pause_enabled_desc'] = 'डिफ़ॉल्ट रूप से चालू। शिक्षार्थियों को “इस चैट के लिए वैयक्तिकरण रोकें” नियंत्रण दिखता है, और जिस उत्तर में उनके सहेजे गए लक्ष्य, सीखने की प्रोफ़ाइल या मेमोरी नोट इस्तेमाल हुए हों, उसके नीचे उन्हें प्रबंधित करने के लिंक के साथ एक छोटा नोट दिखता है। चैट रुकी होने पर [[tutorshort]] इन तीनों का उपयोग नहीं करता और उस चैट से प्रोफ़ाइल या मेमोरी नोट में कुछ नहीं जोड़ता। बाकी सब कुछ सामान्य रूप से चलता है, जिसमें दक्षता ट्रैकिंग, उपयोग की गिनती और खर्च सीमाएँ, दर सीमाएँ, सुरक्षा प्रबंधन, ऑडिट पंक्तियाँ और चैट संग्रहण शामिल हैं। यह केवल तभी दिखता है जब लक्ष्य, मेमोरी नोट या सीखने की प्रोफ़ाइल चालू हो।';
+$string['personalization:pause'] = 'इस चैट के लिए वैयक्तिकरण रोकें';
+$string['personalization:paused_status'] = 'इस चैट के लिए रुका हुआ है। आपके सहेजे गए लक्ष्य, सीखने की प्रोफ़ाइल और मेमोरी नोट उपयोग या अपडेट नहीं किए जा रहे।';
+$string['personalization:toggle_failed'] = 'वैयक्तिकरण बदला नहीं जा सका। कृपया फिर से प्रयास करें।';
+$string['personalization:unavailable'] = 'इस साइट पर वैयक्तिकरण रोकना उपलब्ध नहीं है।';
+$string['personalization:used'] = 'इस उत्तर में आपके सहेजे गए {$a} का उपयोग हुआ।';
+$string['personalization:source_goals'] = 'सीखने के लक्ष्य';
+$string['personalization:source_profile'] = 'सीखने की प्रोफ़ाइल';
+$string['personalization:source_memory'] = 'मेमोरी नोट';
+$string['personalization:manage'] = 'सहेजी गई जानकारी प्रबंधित करें';
+
+$string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'क्या संदेश तब भेजा गया था जब सहेजा गया वैयक्तिकरण रुका हुआ था, ताकि उसका उपयोग सीखने की प्रोफ़ाइल बनाने में कभी न हो।';

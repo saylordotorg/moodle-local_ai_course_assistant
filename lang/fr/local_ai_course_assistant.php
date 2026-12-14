@@ -3714,3 +3714,18 @@ $string['analytics:unknown_error'] = 'Erreur inconnue';
 $string['answeraudit:learnerremoved'] = 'Supprimé';
 $string['branding:default_display_name'] = 'Assistant d\'apprentissage IA';
 $string['privacy:metadata:answer_audit:linkhash'] = 'Une clé à sens unique créée à partir de l\'étudiant, du message et de la conversation, ainsi que d\'un sel aléatoire. Lorsque le texte est supprimé, l\'étudiant, le message et la conversation sont effacés et le sel est supprimé, de sorte que la clé ne permet plus de remonter à l\'étudiant.';
+
+$string['privacy:metadata:local_ai_course_assistant_convs:personalization_paused'] = 'Indique si l’utilisateur a mis en pause la personnalisation enregistrée pour ce chat.';
+$string['empathy:pause_enabled'] = 'Permettre aux apprenants de mettre en pause la personnalisation enregistrée dans un chat';
+$string['empathy:pause_enabled_desc'] = 'Activé par défaut. Les apprenants voient une commande « Suspendre la personnalisation pour ce chat » et, sous une réponse qui a utilisé leurs objectifs enregistrés, leur profil d’apprentissage ou leurs notes de mémoire, une courte note avec un lien pour les gérer. Tant qu’un chat est en pause, [[tutorshort]] n’utilise pas ces trois éléments et n’ajoute rien au profil ni aux notes de mémoire à partir de ce chat. Tout le reste fonctionne comme d’habitude, y compris le suivi de la maîtrise, le comptage de l’utilisation et les plafonds de dépenses, les limites de débit, le traitement de la sécurité, les lignes d’audit et le stockage du chat. Affiché uniquement lorsque les objectifs, les notes de mémoire ou le profil d’apprentissage sont activés.';
+$string['personalization:pause'] = 'Suspendre la personnalisation pour ce chat';
+$string['personalization:paused_status'] = 'En pause pour ce chat. Vos objectifs enregistrés, votre profil d’apprentissage et vos notes de mémoire ne sont ni utilisés ni mis à jour.';
+$string['personalization:toggle_failed'] = 'Impossible de modifier la personnalisation. Veuillez réessayer.';
+$string['personalization:unavailable'] = 'La suspension de la personnalisation n’est pas disponible sur ce site.';
+$string['personalization:used'] = 'Cette réponse a utilisé vos informations enregistrées : {$a}.';
+$string['personalization:source_goals'] = 'objectifs d’apprentissage';
+$string['personalization:source_profile'] = 'profil d’apprentissage';
+$string['personalization:source_memory'] = 'notes de mémoire';
+$string['personalization:manage'] = 'Gérer les informations enregistrées';
+
+$string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'Indique si le message a été envoyé pendant que la personnalisation enregistrée était en pause, afin qu’il ne serve jamais à construire le profil d’apprentissage.';

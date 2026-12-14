@@ -3713,3 +3713,18 @@ $string['analytics:unknown_error'] = 'Unbekannter Fehler';
 $string['answeraudit:learnerremoved'] = 'Entfernt';
 $string['branding:default_display_name'] = 'KI-Lernassistent';
 $string['privacy:metadata:answer_audit:linkhash'] = 'Ein Einwegschlüssel, der aus Lernenden, Nachricht, Unterhaltung und einem zufälligen Salt gebildet wird. Wenn der Text entfernt wird, werden Lernende, Nachricht und Unterhaltung gelöscht und der Salt wird verworfen, sodass der Schlüssel nicht mehr zu den Lernenden zurückführt.';
+
+$string['privacy:metadata:local_ai_course_assistant_convs:personalization_paused'] = 'Ob der Nutzer die gespeicherte Personalisierung für diesen Chat pausiert hat.';
+$string['empathy:pause_enabled'] = 'Lernenden erlauben, die gespeicherte Personalisierung in einem Chat zu pausieren';
+$string['empathy:pause_enabled_desc'] = 'Standardmäßig aktiviert. Lernende sehen die Schaltfläche „Personalisierung für diesen Chat pausieren“ und unter einer Antwort, die ihre gespeicherten Ziele, ihr Lernprofil oder ihre Gedächtnisnotizen verwendet hat, einen kurzen Hinweis mit einem Link zur Verwaltung. Solange ein Chat pausiert ist, verwendet [[tutorshort]] diese drei Dinge nicht und ergänzt aus diesem Chat weder das Profil noch die Gedächtnisnotizen. Alles andere funktioniert wie gewohnt, einschließlich Lernstandserfassung, Nutzungszählung und Ausgabenlimits, Ratenbegrenzungen, Sicherheitsbehandlung, Auditzeilen und Chatspeicherung. Wird nur angezeigt, solange Ziele, Gedächtnisnotizen oder das Lernprofil aktiviert sind.';
+$string['personalization:pause'] = 'Personalisierung für diesen Chat pausieren';
+$string['personalization:paused_status'] = 'Für diesen Chat pausiert. Deine gespeicherten Ziele, dein Lernprofil und deine Gedächtnisnotizen werden nicht verwendet oder aktualisiert.';
+$string['personalization:toggle_failed'] = 'Die Personalisierung konnte nicht geändert werden. Bitte versuche es erneut.';
+$string['personalization:unavailable'] = 'Das Pausieren der Personalisierung ist auf dieser Website nicht verfügbar.';
+$string['personalization:used'] = 'Diese Antwort hat deine gespeicherten Daten verwendet: {$a}.';
+$string['personalization:source_goals'] = 'Lernziele';
+$string['personalization:source_profile'] = 'Lernprofil';
+$string['personalization:source_memory'] = 'Gedächtnisnotizen';
+$string['personalization:manage'] = 'Gespeicherte Informationen verwalten';
+
+$string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'Ob die Nachricht gesendet wurde, während die gespeicherte Personalisierung pausiert war, und deshalb nie zum Aufbau des Lernprofils verwendet wird.';

@@ -65,6 +65,20 @@ define(['core/ajax'], function(Ajax) {
     };
 
     /**
+     * 8.5.0 (#383): pause or resume saved personalization for the caller's own chat in a course.
+     *
+     * @param {number} courseid
+     * @param {boolean} paused
+     * @returns {Promise} Resolves to {paused: boolean}, the state the server now enforces.
+     */
+    const setPersonalizationPause = function(courseid, paused) {
+        return Ajax.call([{
+            methodname: 'local_ai_course_assistant_set_personalization_pause',
+            args: {courseid: courseid, paused: !!paused},
+        }])[0];
+    };
+
+    /**
      * Get client-side config.
      *
      * @param {number} courseid
@@ -573,6 +587,7 @@ define(['core/ajax'], function(Ajax) {
         startAvatarSession: startAvatarSession,
         getHistory: getHistory,
         clearHistory: clearHistory,
+        setPersonalizationPause: setPersonalizationPause,
         getConfig: getConfig,
         updateStudyPlan: updateStudyPlan,
         getStudyPlan: getStudyPlan,

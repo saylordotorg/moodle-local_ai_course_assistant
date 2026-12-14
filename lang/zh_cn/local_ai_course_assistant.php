@@ -3749,3 +3749,18 @@ $string['analytics:unknown_error'] = '未知错误';
 $string['answeraudit:learnerremoved'] = '已移除';
 $string['branding:default_display_name'] = 'AI 学习助手';
 $string['privacy:metadata:answer_audit:linkhash'] = '由学习者、消息、对话和一个随机盐值生成的单向密钥。文本被删除后，学习者、消息和对话会被清除，盐值也会被删除，因此该密钥不再能追溯到学习者。';
+
+$string['privacy:metadata:local_ai_course_assistant_convs:personalization_paused'] = '用户是否已为此聊天暂停已保存的个性化。';
+$string['empathy:pause_enabled'] = '允许学习者在聊天中暂停已保存的个性化';
+$string['empathy:pause_enabled_desc'] = '默认开启。学习者会看到“暂停此聊天的个性化”控件；当回复使用了其已保存的目标、学习档案或记忆笔记时，回复下方会显示一条简短说明，并附有管理链接。聊天处于暂停状态时，[[tutorshort]] 不会使用这三项内容，也不会根据该聊天向档案或记忆笔记添加内容。其他一切照常运行，包括掌握度跟踪、用量统计与支出上限、速率限制、安全处理、审计记录和聊天存储。仅在目标、记忆笔记或学习档案处于开启状态时显示。';
+$string['personalization:pause'] = '暂停此聊天的个性化';
+$string['personalization:paused_status'] = '此聊天已暂停。你已保存的目标、学习档案和记忆笔记不会被使用或更新。';
+$string['personalization:toggle_failed'] = '无法更改个性化设置。请重试。';
+$string['personalization:unavailable'] = '此站点不支持暂停个性化。';
+$string['personalization:used'] = '此回复使用了你已保存的{$a}。';
+$string['personalization:source_goals'] = '学习目标';
+$string['personalization:source_profile'] = '学习档案';
+$string['personalization:source_memory'] = '记忆笔记';
+$string['personalization:manage'] = '管理已保存的信息';
+
+$string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = '该消息是否在已保存的个性化处于暂停状态时发送，这类消息绝不会用于构建学习档案。';

@@ -158,7 +158,10 @@ class get_realtime_token extends external_api {
                 // English-locked course stays English whatever the browser says.
                 $langlocked
                     ? \local_ai_course_assistant\language_support::SOURCE_LOCKED
-                    : \local_ai_course_assistant\language_support::normalise_source((string)$params['langsource'])
+                    : \local_ai_course_assistant\language_support::normalise_source((string)$params['langsource']),
+                '',
+                // 8.5.0 (#383): live voice in a chat with saved personalization paused gets none of it either.
+                \local_ai_course_assistant\personalization_pause::is_paused((int)$USER->id, (int)$params['courseid'])
             );
             $hascurrentpage = ((int)$params['pageid'] > 0 && (string)$params['pagetitle'] !== '');
             $pagetitleq = (string)$params['pagetitle'];

@@ -3711,3 +3711,18 @@ $string['analytics:unknown_error'] = '알 수 없는 오류';
 $string['answeraudit:learnerremoved'] = '삭제됨';
 $string['branding:default_display_name'] = 'AI 학습 도우미';
 $string['privacy:metadata:answer_audit:linkhash'] = '학습자, 메시지, 대화와 무작위 솔트로 만든 단방향 키입니다. 텍스트가 삭제되면 학습자, 메시지, 대화가 지워지고 솔트도 삭제되므로, 이 키로는 더 이상 학습자를 추적할 수 없습니다.';
+
+$string['privacy:metadata:local_ai_course_assistant_convs:personalization_paused'] = '사용자가 이 채팅에서 저장된 개인화를 일시중지했는지 여부.';
+$string['empathy:pause_enabled'] = '학습자가 채팅에서 저장된 개인화를 일시중지할 수 있도록 허용';
+$string['empathy:pause_enabled_desc'] = '기본적으로 켜져 있습니다. 학습자에게는 “이 채팅의 개인화 일시중지” 컨트롤이 표시되고, 저장된 목표, 학습 프로필 또는 메모리 노트를 사용한 답변 아래에는 이를 관리하는 링크가 있는 짧은 안내가 표시됩니다. 채팅이 일시중지된 동안 [[tutorshort]]은(는) 이 세 가지를 사용하지 않으며 그 채팅에서 프로필이나 메모리 노트에 내용을 추가하지 않습니다. 숙달도 추적, 사용량 집계와 지출 한도, 요청 속도 제한, 안전 처리, 감사 행, 채팅 저장을 포함한 나머지 모든 기능은 평소처럼 작동합니다. 목표, 메모리 노트 또는 학습 프로필이 켜져 있는 동안에만 표시됩니다.';
+$string['personalization:pause'] = '이 채팅의 개인화 일시중지';
+$string['personalization:paused_status'] = '이 채팅에서 일시중지되었습니다. 저장된 목표, 학습 프로필, 메모리 노트는 사용되거나 업데이트되지 않습니다.';
+$string['personalization:toggle_failed'] = '개인화를 변경할 수 없습니다. 다시 시도해 주세요.';
+$string['personalization:unavailable'] = '이 사이트에서는 개인화 일시중지를 사용할 수 없습니다.';
+$string['personalization:used'] = '이 답변은 저장된 {$a}을(를) 사용했습니다.';
+$string['personalization:source_goals'] = '학습 목표';
+$string['personalization:source_profile'] = '학습 프로필';
+$string['personalization:source_memory'] = '메모리 노트';
+$string['personalization:manage'] = '저장된 정보 관리';
+
+$string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = '저장된 개인화가 일시중지된 동안 메시지가 전송되었는지 여부로, 이 메시지는 학습 프로필을 만드는 데 사용되지 않습니다.';

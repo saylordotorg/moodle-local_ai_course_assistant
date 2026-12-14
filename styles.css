@@ -709,6 +709,93 @@ a.aica-source-pill:hover svg {
     opacity: 0.8;
 }
 
+/* 8.5.0 (#383): "This reply used your saved ..." note under an assistant reply. */
+.local-ai-course-assistant__msg-personalized {
+    margin: 6px 0 0;
+    font-size: 12px;
+    color: #475569;
+}
+
+.local-ai-course-assistant__msg-personalized a {
+    color: inherit;
+    text-decoration: underline;
+}
+
+/* 8.5.0 (#383): per-chat pause of saved personalization, a small row above the composer. */
+.local-ai-course-assistant__pers {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+    margin: 0 2px 6px;
+    font-size: 12px;
+    color: #475569;
+}
+
+.local-ai-course-assistant__pers-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 4px;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.local-ai-course-assistant__pers-toggle:focus-visible {
+    outline: 2px solid #1d4ed8;
+    outline-offset: 2px;
+}
+
+.local-ai-course-assistant__pers-switch {
+    position: relative;
+    flex-shrink: 0;
+    width: 26px;
+    height: 14px;
+    border-radius: 7px;
+    background: #94a3b8;
+    transition: background-color 0.15s;
+}
+
+.local-ai-course-assistant__pers-switch::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #fff;
+    transition: transform 0.15s;
+}
+
+.local-ai-course-assistant__pers-toggle[aria-pressed="true"] .local-ai-course-assistant__pers-switch {
+    background: #1d4ed8;
+}
+
+.local-ai-course-assistant__pers-toggle[aria-pressed="true"] .local-ai-course-assistant__pers-switch::after {
+    transform: translateX(12px);
+}
+
+.local-ai-course-assistant__pers-status:empty {
+    display: none;
+}
+
+.local-ai-course-assistant__pers-status a {
+    color: inherit;
+    text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .local-ai-course-assistant__pers-switch,
+    .local-ai-course-assistant__pers-switch::after {
+        transition: none;
+    }
+}
+
 /* Stop button slot — always visible outside scrollable messages */
 .local-ai-course-assistant__stop-slot {
     flex-shrink: 0;

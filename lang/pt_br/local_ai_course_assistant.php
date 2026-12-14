@@ -3733,3 +3733,18 @@ $string['analytics:unknown_error'] = 'Erro desconhecido';
 $string['answeraudit:learnerremoved'] = 'Removido';
 $string['branding:default_display_name'] = 'Assistente de Aprendizagem com IA';
 $string['privacy:metadata:answer_audit:linkhash'] = 'Uma chave unidirecional criada a partir do aluno, da mensagem, da conversa e de um sal aleatório. Quando o texto é removido, o aluno, a mensagem e a conversa são apagados e o sal é excluído, de modo que a chave não leva mais ao aluno.';
+
+$string['privacy:metadata:local_ai_course_assistant_convs:personalization_paused'] = 'Se o usuário pausou a personalização salva para este chat.';
+$string['empathy:pause_enabled'] = 'Permitir que os alunos pausem a personalização salva em um chat';
+$string['empathy:pause_enabled_desc'] = 'Ativado por padrão. Os alunos veem um controle “Pausar a personalização neste chat” e, abaixo de uma resposta que usou suas metas salvas, perfil de aprendizagem ou notas de memória, uma nota curta com um link para gerenciá-los. Enquanto um chat está pausado, o [[tutorshort]] não usa essas três coisas nem acrescenta nada ao perfil ou às notas de memória a partir desse chat. Tudo o mais funciona normalmente, incluindo acompanhamento de domínio, contagem de uso e limites de gasto, limites de taxa, tratamento de segurança, linhas de auditoria e armazenamento do chat. Exibido somente enquanto metas, notas de memória ou perfil de aprendizagem estiverem ativados.';
+$string['personalization:pause'] = 'Pausar a personalização neste chat';
+$string['personalization:paused_status'] = 'Pausada neste chat. Suas metas salvas, seu perfil de aprendizagem e suas notas de memória não são usados nem atualizados.';
+$string['personalization:toggle_failed'] = 'Não foi possível alterar a personalização. Tente novamente.';
+$string['personalization:unavailable'] = 'Pausar a personalização não está disponível neste site.';
+$string['personalization:used'] = 'Esta resposta usou suas informações salvas: {$a}.';
+$string['personalization:source_goals'] = 'metas de aprendizagem';
+$string['personalization:source_profile'] = 'perfil de aprendizagem';
+$string['personalization:source_memory'] = 'notas de memória';
+$string['personalization:manage'] = 'Gerenciar informações salvas';
+
+$string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'Se a mensagem foi enviada enquanto a personalização salva estava pausada, de modo que nunca seja usada para montar o perfil de aprendizagem.';

@@ -223,6 +223,9 @@ class conversation_manager {
         // dropping it keeps under-counting Gemini. Stored raw so the consumer,
         // which knows the provider, can decide.
         $record->reasoning_tokens  = ($role !== 'user') ? $reasoningtokens : null;
+        // 8.5.0 (#383): mark a row written while the chat has saved personalization paused, so the learning profile
+        // is never built from it, even after the learner resumes. The row is stored, counted and capped as usual.
+        $record->personalization_paused = personalization_pause::is_paused($userid, $courseid) ? 1 : 0;
         $record->timecreated = time();
 
         $id = $DB->insert_record('local_ai_course_assistant_msgs', $record);

@@ -56,6 +56,13 @@ $functions = [
         'capabilities' => 'local/ai_course_assistant:use',
         'services' => [MOODLE_OFFICIAL_MOBILE_SERVICE],
     ],
+    'local_ai_course_assistant_set_personalization_pause' => [
+        'classname' => \local_ai_course_assistant\external\set_personalization_pause::class,
+        'description' => 'Pause or resume saved personalization (goals, profile, memory notes) for the caller\'s own chat.',
+        'type' => 'write',
+        'ajax' => true,
+        'capabilities' => 'local/ai_course_assistant:use',
+    ],
     'local_ai_course_assistant_get_learning_path' => [
         'classname' => \local_ai_course_assistant\external\get_learning_path::class,
         'description' => 'Get the learner\'s program learning path for a course.',

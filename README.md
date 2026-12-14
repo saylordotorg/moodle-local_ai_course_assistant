@@ -14,16 +14,26 @@ A 1:37 tour of version 8.4: an answer from the course with a link to its source,
 
 A 4:57 chaptered tour of version 8.4 for admins, teachers and developers: what learners and teachers see, the settings hub, providers, keys and failover, spend caps and branding, the 8.4 answer safety features (guidance rules, claim check, answer audit, review outcomes), what is off by default and the known limits, then privacy and installation. Recorded on a Saylor test site in a test course with test accounts and no student data. Narration is AI-generated.
 
-## Version 8.4.3
+## Version 8.5.0
 
 **Release Date:** December 2026
-**Plugin build:** 2026120801
+**Plugin build:** 2026121400
 **Requires:** Moodle 4.5+ (2024100700). `version.php` declares support for Moodle 4.5 to 5.3; CI covers 4.5, 5.0, 5.1 and 5.3 (5.2 is declared but not tested).
 **Moodle Workplace:** not tested, and not recommended on a multi-tenant site. See [Moodle Workplace](#moodle-workplace) below.
 **License:** GPL v3+
 **Maturity:** Stable. In production on Saylor's Learn and Degrees sites.
 
 See the [Changelog](https://github.com/saylordotorg/moodle-local_ai_course_assistant/wiki/Changelog) for what's new and the [GitHub Releases](https://github.com/saylordotorg/moodle-local_ai_course_assistant/releases) page for the canonical version list.
+
+### What's new in 8.5.0
+
+Learners can see when their saved information shapes a reply, and can pause it for one chat (issue #383).
+
+- **A note under the reply.** When a reply used the learner's saved learning goals, learning profile or memory notes, a short note under it says which kinds it used, with a link to the page where the learner manages their data. It names the kind of information only, never its text. When a reply used none, there is no note.
+- **Pause personalization for this chat.** A small switch above the message box. While it is on, replies use none of the three, and nothing from that chat is added to the learning profile or the memory notes, even after resuming (messages sent while paused are marked and left out when the profile is rebuilt). The pause is stored with the chat on the server, so a reload keeps it; clearing the chat starts a new one with personalization on again. Resuming uses the learner's saved information as it is then, including anything they changed or deleted while paused.
+- **What a pause does not change.** Mastery tracking and objective steering, usage counting and spend caps, rate limits, safety handling, quiz and integrity rules, audit rows, chat storage and retention, and instructor analytics all work exactly as for any other chat.
+- **Admin setting.** **Let learners pause saved personalization in a chat** (with the empathy and memory settings), on by default. The switch and the note appear only while goals, memory notes or the learning profile is on. A chat that is not paused gets exactly the prompt it got before.
+- **Upgrade:** adds a column to the conversations table and one to the messages table (both default 0, so nothing existing changes). Purge caches after the upgrade.
 
 ### What's new in 8.4.3
 

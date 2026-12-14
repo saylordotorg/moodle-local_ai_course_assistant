@@ -3765,3 +3765,18 @@ $string['analytics:unknown_error'] = 'Kesalahan tidak diketahui';
 $string['answeraudit:learnerremoved'] = 'Dihapus';
 $string['branding:default_display_name'] = 'Asisten Pembelajaran AI';
 $string['privacy:metadata:answer_audit:linkhash'] = 'Kunci satu arah yang dibuat dari pembelajar, pesan, dan percakapan serta sebuah salt acak. Ketika teks dihapus, pembelajar, pesan, dan percakapan dikosongkan dan salt dihapus, sehingga kunci tidak lagi mengarah kembali ke pembelajar.';
+
+$string['privacy:metadata:local_ai_course_assistant_convs:personalization_paused'] = 'Apakah pengguna menjeda personalisasi tersimpan untuk obrolan ini.';
+$string['empathy:pause_enabled'] = 'Izinkan pembelajar menjeda personalisasi tersimpan dalam obrolan';
+$string['empathy:pause_enabled_desc'] = 'Aktif secara default. Pembelajar melihat kontrol “Jeda personalisasi untuk obrolan ini”, dan catatan singkat di bawah balasan yang menggunakan tujuan tersimpan, profil belajar, atau catatan memori mereka, lengkap dengan tautan untuk mengelolanya. Selama obrolan dijeda, [[tutorshort]] tidak menggunakan ketiganya dan tidak menambahkan apa pun ke profil atau catatan memori dari obrolan itu. Semua hal lain berjalan seperti biasa, termasuk pelacakan penguasaan, penghitungan penggunaan dan batas biaya, batas laju, penanganan keamanan, baris audit, dan penyimpanan obrolan. Hanya ditampilkan selama tujuan, catatan memori, atau profil belajar aktif.';
+$string['personalization:pause'] = 'Jeda personalisasi untuk obrolan ini';
+$string['personalization:paused_status'] = 'Dijeda untuk obrolan ini. Tujuan tersimpan, profil belajar, dan catatan memori Anda tidak digunakan atau diperbarui.';
+$string['personalization:toggle_failed'] = 'Tidak dapat mengubah personalisasi. Silakan coba lagi.';
+$string['personalization:unavailable'] = 'Menjeda personalisasi tidak tersedia di situs ini.';
+$string['personalization:used'] = 'Balasan ini menggunakan {$a} tersimpan Anda.';
+$string['personalization:source_goals'] = 'tujuan belajar';
+$string['personalization:source_profile'] = 'profil belajar';
+$string['personalization:source_memory'] = 'catatan memori';
+$string['personalization:manage'] = 'Kelola informasi tersimpan';
+
+$string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'Apakah pesan dikirim saat personalisasi tersimpan dijeda, sehingga tidak pernah digunakan untuk membangun profil belajar.';

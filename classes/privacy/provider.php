@@ -67,6 +67,7 @@ class provider implements
                 'userid' => 'privacy:metadata:local_ai_course_assistant_convs:userid',
                 'courseid' => 'privacy:metadata:local_ai_course_assistant_convs:courseid',
                 'title' => 'privacy:metadata:local_ai_course_assistant_convs:title',
+                'personalization_paused' => 'privacy:metadata:local_ai_course_assistant_convs:personalization_paused',
                 'timecreated' => 'privacy:metadata:local_ai_course_assistant_convs:timecreated',
                 'timemodified' => 'privacy:metadata:local_ai_course_assistant_convs:timemodified',
             ],
@@ -80,6 +81,7 @@ class provider implements
                 'courseid' => 'privacy:metadata:local_ai_course_assistant_msgs:courseid',
                 'role' => 'privacy:metadata:local_ai_course_assistant_msgs:role',
                 'message' => 'privacy:metadata:local_ai_course_assistant_msgs:message',
+                'personalization_paused' => 'privacy:metadata:local_ai_course_assistant_msgs:personalization_paused',
                 'tokens_used' => 'privacy:metadata:local_ai_course_assistant_msgs:tokens_used',
                 'prompt_tokens' => 'privacy:metadata:local_ai_course_assistant_msgs:prompt_tokens',
                 'completion_tokens' => 'privacy:metadata:local_ai_course_assistant_msgs:completion_tokens',
@@ -871,6 +873,7 @@ class provider implements
                         'role' => $msg->role,
                         'message' => $msg->message,
                         'timecreated' => transform::datetime($msg->timecreated),
+                        'personalization_paused' => transform::yesno(!empty($msg->personalization_paused)),
                     ];
                 }
 
@@ -879,6 +882,7 @@ class provider implements
                     (object) [
                         'title' => $conv->title,
                         'timecreated' => transform::datetime($conv->timecreated),
+                        'personalization_paused' => transform::yesno(!empty($conv->personalization_paused)),
                         'messages' => $exportedmessages,
                     ]
                 );

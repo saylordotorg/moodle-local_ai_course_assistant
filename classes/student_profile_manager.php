@@ -64,10 +64,16 @@ PROMPT;
      *
      * @param int $userid
      * @param int $courseid
-     * @return bool True if the profile should be regenerated.
+     * @return bool True if the profile should be regenerated. Always false while the learner's chat in this course
+     *              has saved personalization paused (8.5.0).
      */
     public static function needs_update(int $userid, int $courseid): bool {
         global $DB;
+
+        // 8.5.0 (#383): a chat with saved personalization paused never updates the profile.
+        if (personalization_pause::is_paused($userid, $courseid)) {
+            return false;
+        }
 
         $rawinterval = get_config('local_ai_course_assistant', 'profile_update_interval');
         $interval = ($rawinterval === false || $rawinterval === '') ? 10 : (int) $rawinterval;
@@ -77,7 +83,7 @@ PROMPT;
 
         $msgcount = $DB->count_records_select(
             'local_ai_course_assistant_msgs',
-            "userid = :userid AND courseid = :courseid AND role = 'user'",
+            "userid = :userid AND courseid = :courseid AND role = 'user' AND personalization_paused = 0",
             ['userid' => $userid, 'courseid' => $courseid]
         );
 
@@ -96,7 +102,8 @@ PROMPT;
 
         $msgssinceprofile = $DB->count_records_select(
             'local_ai_course_assistant_msgs',
-            "userid = :userid AND courseid = :courseid AND role = 'user' AND timecreated > :since",
+            "userid = :userid AND courseid = :courseid AND role = 'user' AND timecreated > :since"
+                . " AND personalization_paused = 0",
             ['userid' => $userid, 'courseid' => $courseid, 'since' => $profile->timemodified]
         );
 
@@ -118,6 +125,7 @@ PROMPT;
             "SELECT m.role, m.message, m.timecreated
                FROM {local_ai_course_assistant_msgs} m
               WHERE m.userid = :userid AND m.courseid = :courseid
+                    AND m.personalization_paused = 0
               ORDER BY m.timecreated DESC",
             ['userid' => $userid, 'courseid' => $courseid],
             0,

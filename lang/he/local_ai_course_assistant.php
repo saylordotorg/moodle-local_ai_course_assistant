@@ -3752,3 +3752,18 @@ $string['analytics:unknown_error'] = 'שגיאה לא ידועה';
 $string['answeraudit:learnerremoved'] = 'הוסר';
 $string['branding:default_display_name'] = 'עוזר למידה מבוסס AI';
 $string['privacy:metadata:answer_audit:linkhash'] = 'מפתח חד-כיווני שנוצר מהלומד, ההודעה והשיחה ומ-salt אקראי. כשהטקסט מוסר, הלומד, ההודעה והשיחה נמחקים וה-salt נמחק, כך שהמפתח אינו מוביל עוד בחזרה ללומד.';
+
+$string['privacy:metadata:local_ai_course_assistant_convs:personalization_paused'] = 'האם המשתמש השהה את ההתאמה האישית השמורה בצ׳אט הזה.';
+$string['empathy:pause_enabled'] = 'לאפשר ללומדים להשהות התאמה אישית שמורה בצ׳אט';
+$string['empathy:pause_enabled_desc'] = 'מופעל כברירת מחדל. הלומדים רואים פקד «השהיית ההתאמה האישית בצ׳אט הזה», ומתחת לתשובה שהשתמשה במטרות השמורות שלהם, בפרופיל הלמידה או בהערות הזיכרון שלהם מופיעה הערה קצרה עם קישור לניהולם. כשצ׳אט מושהה, [[tutorshort]] אינו משתמש בשלושת אלה ואינו מוסיף לפרופיל או להערות הזיכרון מהצ׳אט הזה. כל השאר פועל כרגיל, כולל מעקב שליטה, ספירת שימוש ומגבלות הוצאה, מגבלות קצב, טיפול בבטיחות, שורות ביקורת ואחסון צ׳אט. מוצג רק כשמטרות, הערות זיכרון או פרופיל למידה מופעלים.';
+$string['personalization:pause'] = 'השהיית ההתאמה האישית בצ׳אט הזה';
+$string['personalization:paused_status'] = 'מושהה בצ׳אט הזה. המטרות השמורות, פרופיל הלמידה והערות הזיכרון שלך לא נמצאים בשימוש ולא מתעדכנים.';
+$string['personalization:toggle_failed'] = 'לא ניתן היה לשנות את ההתאמה האישית. נסו שוב.';
+$string['personalization:unavailable'] = 'השהיית ההתאמה האישית אינה זמינה באתר הזה.';
+$string['personalization:used'] = 'התשובה הזו השתמשה במידע השמור שלך: {$a}.';
+$string['personalization:source_goals'] = 'מטרות למידה';
+$string['personalization:source_profile'] = 'פרופיל למידה';
+$string['personalization:source_memory'] = 'הערות זיכרון';
+$string['personalization:manage'] = 'ניהול מידע שמור';
+
+$string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'האם ההודעה נשלחה בזמן שההתאמה האישית השמורה הייתה מושהית, כך שלעולם לא תשמש לבניית פרופיל הלמידה.';

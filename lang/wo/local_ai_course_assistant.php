@@ -3733,3 +3733,18 @@ $string['analytics:unknown_error'] = 'Unknown error';
 $string['answeraudit:learnerremoved'] = 'Dindi nañu ko';
 $string['branding:default_display_name'] = 'AI Learning Assistant';
 $string['privacy:metadata:answer_audit:linkhash'] = 'A one-way key made from the learner, message and conversation and a random salt. When the text is removed the learner, message and conversation are cleared and the salt is deleted, so the key no longer leads back to the learner.';
+
+$string['privacy:metadata:local_ai_course_assistant_convs:personalization_paused'] = 'Ndax jëfandikukat bi taxawal na personnalisation bi ñu denc ci waxtaan wii.';
+$string['empathy:pause_enabled'] = 'Bàyyi ndongo yi ñu taxawal personnalisation bi ñu denc ci waxtaan';
+$string['empathy:pause_enabled_desc'] = 'Day tàmbali ci bu ñu ko defalee. Ndongo yi dinañu gis butoŋ bu di «Taxawal personnalisation ci waxtaan wii», ak ab bind bu gàtt ci suuf tontu bi jëfandikoo seeni yéene yu ñu denc, seen profil jàng walla seeni bind yu xel, ak lien bu ñu may ñu di ko saytu. Bu waxtaan wi taxawee, [[tutorshort]] du jëfandikoo ñett yooyu te du yokk dara ci profil bi walla bind yu xel yi ci waxtaan woowu. Yeneen yépp dañuy dox ni mu ko jëmale, ci biir topp ndam, lim jëfandikoo ak dayo xaalis, dayo gaaw, saytu kaaraange, rëdd audit ak denc waxtaan. Dafay feeñ rekk bu yéene yi, bind yu xel yi walla profil jàng bi tàmbalee.';
+$string['personalization:pause'] = 'Taxawal personnalisation ci waxtaan wii';
+$string['personalization:paused_status'] = 'Taxaw na ci waxtaan wii. Seeni yéene yu ñu denc, seen profil jàng ak seeni bind yu xel jëfandikoo ñu leen te yees leen.';
+$string['personalization:toggle_failed'] = 'Mënuñu soppi personnalisation bi. Jéemaatal.';
+$string['personalization:unavailable'] = 'Taxawal personnalisation amul ci site bii.';
+$string['personalization:used'] = 'Tontu bii jëfandikoo na li nga denc: {$a}.';
+$string['personalization:source_goals'] = 'yéeney jàng';
+$string['personalization:source_profile'] = 'profil jàng';
+$string['personalization:source_memory'] = 'bind yu xel';
+$string['personalization:manage'] = 'Saytu xibaar yu ñu denc';
+
+$string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'Ndax bataaxal bi yónnee nañu ko ci jamono bi personnalisation bi ñu denc taxaw, ngir bu ñu ko jëfandikoo ngir defar profil jàng bi.';

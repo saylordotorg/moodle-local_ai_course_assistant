@@ -3733,3 +3733,18 @@ $string['analytics:unknown_error'] = 'Lỗi không xác định';
 $string['answeraudit:learnerremoved'] = 'Đã xóa';
 $string['branding:default_display_name'] = 'Trợ lý học tập AI';
 $string['privacy:metadata:answer_audit:linkhash'] = 'Một khóa một chiều được tạo từ người học, tin nhắn, cuộc trò chuyện và một giá trị ngẫu nhiên (salt). Khi văn bản bị xóa, người học, tin nhắn và cuộc trò chuyện được xóa và salt bị hủy, nên khóa không còn dẫn ngược về người học.';
+
+$string['privacy:metadata:local_ai_course_assistant_convs:personalization_paused'] = 'Người dùng có tạm dừng cá nhân hóa đã lưu cho cuộc trò chuyện này hay không.';
+$string['empathy:pause_enabled'] = 'Cho phép người học tạm dừng cá nhân hóa đã lưu trong cuộc trò chuyện';
+$string['empathy:pause_enabled_desc'] = 'Bật theo mặc định. Người học thấy nút “Tạm dừng cá nhân hóa cho cuộc trò chuyện này” và một ghi chú ngắn bên dưới câu trả lời đã dùng mục tiêu đã lưu, hồ sơ học tập hoặc ghi chú bộ nhớ của họ, kèm liên kết để quản lý. Trong khi cuộc trò chuyện bị tạm dừng, [[tutorshort]] không dùng ba mục đó và không thêm gì vào hồ sơ hay ghi chú bộ nhớ từ cuộc trò chuyện ấy. Mọi thứ khác vẫn hoạt động như thường, gồm theo dõi mức thành thạo, đếm mức sử dụng và hạn mức chi tiêu, giới hạn tốc độ, xử lý an toàn, dòng kiểm toán và lưu trữ cuộc trò chuyện. Chỉ hiển thị khi mục tiêu, ghi chú bộ nhớ hoặc hồ sơ học tập đang bật.';
+$string['personalization:pause'] = 'Tạm dừng cá nhân hóa cho cuộc trò chuyện này';
+$string['personalization:paused_status'] = 'Đã tạm dừng cho cuộc trò chuyện này. Mục tiêu đã lưu, hồ sơ học tập và ghi chú bộ nhớ của bạn không được dùng hoặc cập nhật.';
+$string['personalization:toggle_failed'] = 'Không thể thay đổi cá nhân hóa. Vui lòng thử lại.';
+$string['personalization:unavailable'] = 'Trang web này không có tính năng tạm dừng cá nhân hóa.';
+$string['personalization:used'] = 'Câu trả lời này đã dùng {$a} đã lưu của bạn.';
+$string['personalization:source_goals'] = 'mục tiêu học tập';
+$string['personalization:source_profile'] = 'hồ sơ học tập';
+$string['personalization:source_memory'] = 'ghi chú bộ nhớ';
+$string['personalization:manage'] = 'Quản lý thông tin đã lưu';
+
+$string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'Tin nhắn có được gửi khi cá nhân hóa đã lưu đang tạm dừng hay không, để không bao giờ dùng nó xây dựng hồ sơ học tập.';

@@ -3741,3 +3741,18 @@ $string['analytics:unknown_error'] = 'Unknown error';
 $string['answeraudit:learnerremoved'] = 'Removed';
 $string['branding:default_display_name'] = 'AI Learning Assistant';
 $string['privacy:metadata:answer_audit:linkhash'] = 'A one-way key made from the learner, message and conversation and a random salt. When the text is removed the learner, message and conversation are cleared and the salt is deleted, so the key no longer leads back to the learner.';
+
+$string['privacy:metadata:local_ai_course_assistant_convs:personalization_paused'] = 'Baarakɛla ye nin baro ka mɔnni mara kɛlɛ lasegin waati dɔ ye wa.';
+$string['empathy:pause_enabled'] = 'A to kalandenw ka se ka baro kɔnɔ mɔnni mara lasegin waati dɔ ye';
+$string['empathy:pause_enabled_desc'] = 'A bɛ daminɛ ni a sigilen bɛ. Kalandenw bɛna «Nin baro ka mɔnni lasegin waati dɔ ye» jɔyɔrɔ ye, ani cogoya dɔɔnin ka jaabi kɔfɛ min ye u ka laɲini marayalenw, kalan sɛbɛn walima hakilijigin sɛbɛnw baara, ni u ka ɲɛnabɔ jɛ. Ni baro lasegin waati dɔ ye, [[tutorshort]] tɛ nin saba ninnu baara, wa a tɛ u fara olu kan nin baro ma. Wɛrɛw bɛɛ bɛ baara kɛ i n\'a fɔ fɔlɔ. A bɛ yira dɔrɔn ni laɲiniw, hakilijigin sɛbɛnw walima kalan sɛbɛn bɛ baara la.';
+$string['personalization:pause'] = 'Nin baro ka mɔnni lasegin waati dɔ ye';
+$string['personalization:paused_status'] = 'Lasegin waati dɔ ye nin baro kama. I ka laɲini marayalenw, kalan sɛbɛn ani hakilijigin sɛbɛnw tɛ baara kɛ ni u tɛ kɔrɔ.';
+$string['personalization:toggle_failed'] = 'Mɔnni ma se ka masiri. Aw ye a segin ka a lajɛ.';
+$string['personalization:unavailable'] = 'Mɔnni lasegin waati dɔ ye tɛ yen nin siti kan.';
+$string['personalization:used'] = 'Nin jaabi ye i ka marayalen baara: {$a}.';
+$string['personalization:source_goals'] = 'kalan laɲiniw';
+$string['personalization:source_profile'] = 'kalan sɛbɛn';
+$string['personalization:source_memory'] = 'hakilijigin sɛbɛnw';
+$string['personalization:manage'] = 'Marayalen ɲɛnabɔ';
+
+$string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'Cogoya min na ni mɔnni mara lasegin waati dɔ ye, ci in nana ci, o la a tɛ baara kɛ abada ka kalan sɛbɛn lamara.';

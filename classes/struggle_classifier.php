@@ -136,6 +136,11 @@ class struggle_classifier {
         if (!(bool)get_config('local_ai_course_assistant', 'struggle_classifier_enabled')) {
             return;
         }
+        // 8.5.0 (#383): nothing from a chat with saved personalization paused may end up in the learner's memory
+        // notes, and a stage-1 row is the first step towards one.
+        if (personalization_pause::is_paused($userid, $courseid)) {
+            return;
+        }
         $DB->insert_record(self::TABLE_SIGNAL, (object)[
             'userid' => $userid,
             'courseid' => $courseid,
@@ -189,7 +194,10 @@ class struggle_classifier {
                 [$sess->userid, $sess->courseid, $sess->session_id, 'unprocessed']
             );
 
-            if ($label === 'frustrated' && !empty($sess->topic_hint)) {
+            // 8.5.0 (#383): no memory note while the learner's chat is paused. The session is still labeled, so it
+            // is not written later either.
+            $paused = personalization_pause::is_paused((int)$sess->userid, (int)$sess->courseid);
+            if ($label === 'frustrated' && !empty($sess->topic_hint) && !$paused) {
                 learner_memory_manager::record_sticking_point(
                     (int)$sess->userid,
                     (int)$sess->courseid,

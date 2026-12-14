@@ -3753,3 +3753,18 @@ $string['analytics:unknown_error'] = 'Ismeretlen hiba';
 $string['answeraudit:learnerremoved'] = 'Eltávolítva';
 $string['branding:default_display_name'] = 'AI tanulási asszisztens';
 $string['privacy:metadata:answer_audit:linkhash'] = 'Egyirányú kulcs, amely a tanulóból, az üzenetből és a beszélgetésből, valamint egy véletlenszerű sóból készül. Amikor a szöveg törlődik, a tanuló, az üzenet és a beszélgetés törlődik, a só pedig megsemmisül, így a kulcs már nem vezet vissza a tanulóhoz.';
+
+$string['privacy:metadata:local_ai_course_assistant_convs:personalization_paused'] = 'Szüneteltette-e a felhasználó a mentett személyre szabást ebben a csevegésben.';
+$string['empathy:pause_enabled'] = 'A tanulók szüneteltethessék a mentett személyre szabást egy csevegésben';
+$string['empathy:pause_enabled_desc'] = 'Alapértelmezés szerint be van kapcsolva. A tanulók látnak egy „Személyre szabás szüneteltetése ebben a csevegésben” vezérlőt, valamint a mentett céljaikat, tanulási profiljukat vagy memóriajegyzeteiket használó válasz alatt egy rövid megjegyzést a kezelésükre mutató hivatkozással. Amíg egy csevegés szünetel, a(z) [[tutorshort]] nem használja ezt a hármat, és nem ad hozzá semmit a profilhoz vagy a memóriajegyzetekhez az adott csevegésből. Minden más a szokásos módon működik, beleértve az elsajátítás követését, a használat számlálását és a költési korlátokat, a sebességkorlátokat, a biztonsági kezelést, az auditsorokat és a csevegés tárolását. Csak akkor jelenik meg, ha a célok, a memóriajegyzetek vagy a tanulási profil be van kapcsolva.';
+$string['personalization:pause'] = 'Személyre szabás szüneteltetése ebben a csevegésben';
+$string['personalization:paused_status'] = 'Szünetel ebben a csevegésben. A mentett céljaidat, tanulási profilodat és memóriajegyzeteidet nem használjuk és nem frissítjük.';
+$string['personalization:toggle_failed'] = 'Nem sikerült módosítani a személyre szabást. Kérjük, próbáld újra.';
+$string['personalization:unavailable'] = 'A személyre szabás szüneteltetése nem érhető el ezen az oldalon.';
+$string['personalization:used'] = 'Ez a válasz a mentett adataidat használta: {$a}.';
+$string['personalization:source_goals'] = 'tanulási célok';
+$string['personalization:source_profile'] = 'tanulási profil';
+$string['personalization:source_memory'] = 'memóriajegyzetek';
+$string['personalization:manage'] = 'Mentett információk kezelése';
+
+$string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'Elküldték-e az üzenetet, amíg a mentett személyre szabás szünetelt, így azt soha nem használjuk a tanulási profil felépítéséhez.';

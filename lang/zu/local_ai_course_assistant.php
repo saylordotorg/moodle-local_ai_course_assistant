@@ -3758,3 +3758,18 @@ $string['analytics:unknown_error'] = 'Iphutha elingaziwa';
 $string['answeraudit:learnerremoved'] = 'Kususiwe';
 $string['branding:default_display_name'] = 'Umsizi Wokufunda we-AI';
 $string['privacy:metadata:answer_audit:linkhash'] = 'Ukhiye oqonde ngohlangothi olulodwa owenziwe kumfundi, umyalezo nengxoxo kanye nosawoti ongahleliwe (salt). Uma umbhalo ususwa, umfundi, umyalezo nengxoxo kuyahlanzwa futhi usawoti uyasuswa, ngakho ukhiye akusabuyiseli kumfundi.';
+
+$string['privacy:metadata:local_ai_course_assistant_convs:personalization_paused'] = 'Ukuthi umsebenzisi umise okwesikhashana ukwenza ngokwezifiso okulondoloziwe kule ngxoxo.';
+$string['empathy:pause_enabled'] = 'Vumela abafundi bame okwesikhashana ukwenza ngokwezifiso okulondoloziwe engxoxweni';
+$string['empathy:pause_enabled_desc'] = 'Kuvuliwe ngokuzenzekelayo. Abafundi bayabona isilawuli esithi “Misa okwesikhashana ukwenza ngokwezifiso kule ngxoxo”, nenothi emfushane ngaphansi kwempendulo esebenzise imigomo yabo elondoloziwe, iphrofayili yokufunda noma amanothi enkumbulo, nesixhumanisi sokuyiphatha. Ngenkathi ingxoxo imisiwe, [[tutorshort]] ayisebenzisi lezo ezintathu futhi ayengezi lutho kuphrofayili noma emanothini enkumbulo kuleyo ngxoxo. Konke okunye kusebenza njengenjwayelo, kuhlanganise ukulandelela ubungcweti, ukubala ukusetshenziswa nemikhawulo yezindleko, imikhawulo yesivinini, ukuphatha ukuphepha, imigqa yokucwaninga nokugcinwa kwengxoxo. Kuboniswa kuphela uma imigomo, amanothi enkumbulo noma iphrofayili yokufunda kuvuliwe.';
+$string['personalization:pause'] = 'Misa okwesikhashana ukwenza ngokwezifiso kule ngxoxo';
+$string['personalization:paused_status'] = 'Kumiswe okwesikhashana kule ngxoxo. Imigomo yakho elondoloziwe, iphrofayili yokufunda namanothi enkumbulo akusetshenziswa futhi akubuyekezwa.';
+$string['personalization:toggle_failed'] = 'Ayikwazanga ukushintsha ukwenza ngokwezifiso. Sicela uzame futhi.';
+$string['personalization:unavailable'] = 'Ukumisa ukwenza ngokwezifiso akutholakali kule sayithi.';
+$string['personalization:used'] = 'Le mpendulo isebenzise lokho olondolozile: {$a}.';
+$string['personalization:source_goals'] = 'imigomo yokufunda';
+$string['personalization:source_profile'] = 'iphrofayili yokufunda';
+$string['personalization:source_memory'] = 'amanothi enkumbulo';
+$string['personalization:manage'] = 'Phatha ulwazi olulondoloziwe';
+
+$string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'Ukuthi umlayezo uthunyelwe ngenkathi ukwenza ngokwezifiso okulondoloziwe kumisiwe yini, ukuze ungasetshenziswa nanini ukwakha iphrofayili yokufunda.';
