@@ -260,7 +260,7 @@ final class image_input_test extends \advanced_testcase {
     public function test_size_and_dimension_limits(): void {
         $png = self::make_image('png', 300, 20);
         $this->assertSame('toolarge', self::refusal($png, strlen($png) - 1));
-        $this->assertSame('', self::refusal($png, strlen($png)));
+        $this->assertSame('', self::refusal($png, strlen($png) * 2));
         $this->assertSame('dimensions', self::refusal($png, 4194304, 299));
         $this->assertSame('', self::refusal($png, 4194304, 300));
         $tall = self::make_image('jpeg', 10, 500);
@@ -281,10 +281,14 @@ final class image_input_test extends \advanced_testcase {
         // The settings are clamped.
         set_config('image_input_max_mb', 99, 'local_ai_course_assistant');
         set_config('image_input_max_px', 10, 'local_ai_course_assistant');
-        $this->assertSame(10, image_input::max_mb());
+        $this->assertSame(5, image_input::max_mb());
         $this->assertSame(256, image_input::max_px());
         unset_config('image_input_max_mb', 'local_ai_course_assistant');
-        $this->assertSame(4 * 1024 * 1024, image_input::max_bytes(), 'the default is 4 MB');
+        $this->assertSame(
+            min(4 * 1024 * 1024, image_input::post_limit_bytes()),
+            image_input::max_bytes(),
+            'the default is 4 MB, held under post_max_size'
+        );
     }
 
     public function test_metadata_is_stripped(): void {
@@ -506,7 +510,7 @@ final class image_input_test extends \advanced_testcase {
         $data = image_input::widget_data((int) $this->course->id, false, false);
         $this->assertTrue($data['imageinput']);
         $this->assertTrue($data['imagemodelok']);
-        $this->assertSame(4 * 1024 * 1024, $data['imagemaxbytes']);
+        $this->assertSame(image_input::max_bytes(), $data['imagemaxbytes']);
         $this->assertStringContainsString('4 MB', $data['imagelimits']);
         $this->assertArrayHasKey('imageinput', support_mode::SUPPRESSED_FLAGS, 'never on the support surface');
         $this->assertFalse(image_input::course_enabled(SITEID));
@@ -544,7 +548,15 @@ final class image_input_test extends \advanced_testcase {
             "\$streamoptions['attachment'] = \\local_ai_course_assistant\\image_input::attachment(",
             $src
         );
-        $this->assertStringContainsString('image_input::provider_reads_images($provider)', $src);
+        $this->assertStringContainsString('image_input::provider_reads_images($imageprovider[0])', $src);
+        // Review #3: with an image the answering client is built and checked BEFORE the question is stored (and
+        // before retrieval pays for an embedding), then reused.
+        $early = strpos($src, '$imageprovider = local_ai_course_assistant_sse_build_provider(');
+        $this->assertNotFalse($early);
+        $this->assertLessThan($store, $early, 'the image provider is built and checked before the question is stored');
+        $this->assertLessThan(strpos($src, 'rag_retriever::retrieve('), $early);
+        $this->assertStringContainsString('if ($imageprovider === null) {', $src);
+        $this->assertStringContainsString('= $imageprovider;', $src);
         $this->assertStringContainsString('image_input::count_tokens(', $src);
         $this->assertSame(
             2,
@@ -553,6 +565,162 @@ final class image_input_test extends \advanced_testcase {
         );
         // Only the image path reads or sends anything new.
         $this->assertSame(1, substr_count($src, "optional_param('image'"));
+    }
+
+    // Review follow-ups (PR #387).
+
+    /**
+     * Configure per-call failover with one backup row.
+     *
+     * @param string $provider
+     * @param string $model
+     */
+    private function backup(string $provider, string $model): void {
+        set_config('failover_per_call_enabled', 1, 'local_ai_course_assistant');
+        set_config(
+            'comparison_providers',
+            "{$provider}|test-backup-key-1234567890|{$model}||",
+            'local_ai_course_assistant'
+        );
+        set_config('spend_failover_chain', 'chat:' . $provider, 'local_ai_course_assistant');
+    }
+
+    public function test_a_text_only_failover_backup_greys_the_button_and_is_refused(): void {
+        global $DB;
+        $this->enable();
+        $this->backup('deepseek', 'deepseek-chat');
+        $data = image_input::widget_data((int) $this->course->id, false, false);
+        $this->assertFalse($data['imagemodelok'], 'the button agrees with the server: a backup cannot read images');
+        $this->assertFalse(image_input::chat_models_read_images((int) $this->course->id));
+        $result = send_message::execute(
+            (int) $this->course->id,
+            self::QUESTION,
+            0,
+            base64_encode(self::make_image('png'))
+        );
+        $this->assertFalse($result['success']);
+        $this->assertSame(image_input::refusal_text('model'), $result['response']);
+        $this->assertSame([], stub_provider::$calls);
+        $this->assertSame(0, $DB->count_records('local_ai_course_assistant_msgs'), 'nothing stored');
+
+        $this->backup('openai', 'gpt-4o-mini');
+        $this->assertTrue(image_input::chat_models_read_images((int) $this->course->id), 'a vision backup is fine');
+        $this->assertTrue(image_input::widget_data((int) $this->course->id, false, false)['imagemodelok']);
+    }
+
+    public function test_an_open_attempt_refuses_images_whatever_the_quiz_or_page_says(): void {
+        global $DB;
+        $this->enable();
+        $quiz = $this->getDataGenerator()->create_module('quiz', ['course' => $this->course->id, 'timelimit' => 0]);
+        // The teacher allows full help on this quiz, so the quiz lock does not apply.
+        quiz_config_manager::save((int) $quiz->cmid, (int) $this->course->id, 'full');
+        $DB->insert_record('quiz_attempts', (object) [
+            'quiz' => $quiz->id, 'userid' => $this->student->id, 'attempt' => 1,
+            'uniqueid' => $DB->count_records('quiz_attempts') + 5000, 'layout' => '1,0', 'state' => 'inprogress',
+            'preview' => 0, 'timestart' => time() - 60, 'timemodified' => time(), 'sumgrades' => null,
+        ]);
+        $this->assertNull(
+            quiz_lock::active_attempt((int) $this->student->id, (int) $this->course->id),
+            'precondition: the quiz lock lets this attempt through'
+        );
+        $this->assertTrue(image_input::has_open_quiz_attempt((int) $this->student->id, (int) $this->course->id));
+        $this->assertNull(image_input::widget_data((int) $this->course->id, false, false, (int) $this->student->id));
+
+        // A hand-made request that names no page is still refused, and nothing is stored or sent.
+        $result = send_message::execute(
+            (int) $this->course->id,
+            self::QUESTION,
+            0,
+            base64_encode(self::make_image('png'))
+        );
+        $this->assertFalse($result['success']);
+        $this->assertSame(image_input::refusal_text('unavailable'), $result['response']);
+        $this->assertSame([], stub_provider::$calls);
+        $this->assertSame(0, $DB->count_records('local_ai_course_assistant_msgs'));
+
+        // Submitted: images are back.
+        $DB->set_field('quiz_attempts', 'state', 'finished', ['userid' => $this->student->id]);
+        $this->assertFalse(image_input::has_open_quiz_attempt((int) $this->student->id, (int) $this->course->id));
+        $this->assertTrue(send_message::execute(
+            (int) $this->course->id,
+            self::QUESTION,
+            0,
+            base64_encode(self::make_image('png'))
+        )['success']);
+    }
+
+    public function test_the_size_cap_fits_post_max_size_and_the_vendor_limit(): void {
+        $this->assertSame(
+            (int) floor((8 * 1048576 - image_input::POST_HEADROOM) * 3 / 4),
+            image_input::post_limit_bytes('8M')
+        );
+        $this->assertSame(
+            (int) floor((2 * 1048576 - image_input::POST_HEADROOM) * 3 / 4),
+            image_input::post_limit_bytes('2M')
+        );
+        $this->assertSame(PHP_INT_MAX, image_input::post_limit_bytes('0'), 'no PHP limit');
+        $this->assertLessThanOrEqual(image_input::post_limit_bytes(), image_input::max_bytes());
+        set_config('image_input_max_mb', 10, 'local_ai_course_assistant');
+        $this->assertSame(5, image_input::max_mb(), 'never above the 5 MB Anthropic accepts');
+        $this->assertSame(4096, image_input::MAX_PX_RANGE[1], 'the per-side cap implies the area cap');
+        $this->assertSame(image_input::MAX_AREA, image_input::MAX_PX_RANGE[1] ** 2);
+    }
+
+    public function test_a_re_encoded_image_that_grew_is_refused(): void {
+        // Noise saved at JPEG quality 5 grows when re-encoded at 90.
+        $img = imagecreatetruecolor(64, 64);
+        mt_srand(7);
+        for ($x = 0; $x < 64; $x++) {
+            for ($y = 0; $y < 64; $y++) {
+                imagesetpixel($img, $x, $y, mt_rand(0, 0xFFFFFF));
+            }
+        }
+        ob_start();
+        imagejpeg($img, null, 5);
+        $small = (string) ob_get_clean();
+        $this->assertSame('toolarge', self::refusal($small, strlen($small)));
+        $this->assertSame('', self::refusal($small, 4194304));
+    }
+
+    public function test_long_base64_is_redacted_from_every_audit_detail(): void {
+        $blob = base64_encode(self::make_image('png', 64, 64));
+        $this->assertGreaterThan(200, strlen($blob));
+        $text = 'HTTP 400: Could not process image ' . $blob . ' (request id abc)';
+        $redacted = security::redact_secrets($text);
+        $this->assertStringNotContainsString(substr($blob, 0, 60), $redacted);
+        $this->assertStringContainsString('[data]', $redacted);
+        $this->assertStringContainsString('(request id abc)', $redacted);
+        // The failover chain's audit detail and the learned-capability evidence go through the same redaction.
+        $detail = provider\failover_chain::describe_failure(new \moodle_exception(
+            'error',
+            'local_ai_course_assistant',
+            '',
+            null,
+            $text
+        ));
+        $this->assertStringNotContainsString(substr($blob, 0, 60), $detail);
+        // Ordinary error text is untouched.
+        $this->assertSame('HTTP 429: rate limited', security::redact_secrets('HTTP 429: rate limited'));
+    }
+
+    public function test_an_image_refusal_does_not_count_toward_the_site_circuit(): void {
+        global $CFG;
+        $src = file_get_contents($CFG->dirroot . '/local/ai_course_assistant/classes/provider/failover_chain.php');
+        $this->assertSame(2, substr_count($src, "\$this->note_failure(\$entry, \$e, !empty(\$options['attachment']))"));
+        $this->assertSame(2, substr_count(
+            $src,
+            "empty(\$options['attachment']) ? self::history_variants_for_retry(\$e, \$messages, \$entry) : []"
+        ));
+        $this->assertStringContainsString("if (\$effect === 'none' && \$withimage) {", $src);
+    }
+
+    public function test_animated_webp_is_found_from_chunk_headers_only(): void {
+        // A still WebP whose data happens to contain "ANIM" is not animated.
+        $still = 'RIFF' . pack('V', 4 + 8 + 12) . 'WEBP' . 'VP8L' . pack('V', 12) . 'xxANIMxxxxxx';
+        $this->assertFalse(image_input::is_animated($still, 'image/webp'));
+        $anim = 'RIFF' . pack('V', 4 + 8 + 6 + 8 + 4) . 'WEBP' . 'ANIM' . pack('V', 6) . str_repeat("\0", 6)
+            . 'ANMF' . pack('V', 4) . 'yyyy';
+        $this->assertTrue(image_input::is_animated($anim, 'image/webp'));
     }
 
     /**

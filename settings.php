@@ -3585,7 +3585,8 @@ if ($hassiteconfig) {
     $settings->add(new \local_ai_course_assistant\admin_setting_bounded_int(
         'local_ai_course_assistant/image_input_max_mb',
         get_string('settings:image_input_max_mb', 'local_ai_course_assistant'),
-        get_string('settings:image_input_max_mb_desc', 'local_ai_course_assistant'),
+        get_string('settings:image_input_max_mb_desc', 'local_ai_course_assistant',
+            \local_ai_course_assistant\image_input::max_mb_label()),
         (string) \local_ai_course_assistant\image_input::DEFAULT_MAX_MB,
         \local_ai_course_assistant\image_input::MAX_MB_RANGE[0],
         \local_ai_course_assistant\image_input::MAX_MB_RANGE[1]

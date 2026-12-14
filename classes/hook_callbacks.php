@@ -998,7 +998,8 @@ class hook_callbacks {
         $imageinputdata = \local_ai_course_assistant\image_input::widget_data(
             (int) $courseid,
             $isquizpage,
-            $attemptlocked || $quizlocked
+            $attemptlocked || $quizlocked,
+            (int) ($USER->id ?? 0)
         );
         if ($imageinputdata !== null) {
             $templatedata = array_merge($templatedata, $imageinputdata);

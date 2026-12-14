@@ -53,20 +53,27 @@ class image_input {
     /** @var int Default size cap in MB. */
     public const DEFAULT_MAX_MB = 4;
 
-    /** @var int[] Allowed range for the size cap in MB. */
-    public const MAX_MB_RANGE = [1, 10];
+    /**
+     * @var int[] Allowed range for the size cap in MB. The top is 5 MB because Anthropic refuses larger images; the
+     *     effective cap is also held under what PHP's post_max_size can carry as base64 (see max_bytes()).
+     */
+    public const MAX_MB_RANGE = [1, 5];
 
     /** @var int Default cap on the width and on the height, in pixels. */
     public const DEFAULT_MAX_PX = 4096;
 
-    /** @var int[] Allowed range for the pixel cap. */
-    public const MAX_PX_RANGE = [256, 8000];
+    /** @var int[] Allowed range for the pixel cap. The top keeps a decoded bitmap under about 64 MB (see MAX_AREA). */
+    public const MAX_PX_RANGE = [256, 4096];
 
     /**
-     * @var int Cap on width x height whatever the per-side cap (4096 x 4096), so one request never makes GD hold more
-     *     than about 64 MB of bitmap.
+     * @var int Cap on width x height (4096 x 4096), checked from the header before decoding, so one request never
+     *     makes GD hold more than about 64 MB of bitmap. With MAX_PX_RANGE topping out at 4096 the per-side limit the
+     *     learner is shown always implies it.
      */
     public const MAX_AREA = 16777216;
+
+    /** @var int Bytes kept free in the POST body for the message and the other fields. */
+    public const POST_HEADROOM = 262144;
 
     /** @var string[] Accepted types, by sniffed MIME. */
     public const MIMES = ['image/png', 'image/jpeg', 'image/webp'];
@@ -136,16 +143,41 @@ class image_input {
     }
 
     /**
-     * Size cap in bytes.
+     * The effective size cap in bytes: the setting, held under what PHP's post_max_size can carry. The image travels
+     * as base64 (4 bytes per 3), and PHP silently empties the whole POST when it is over post_max_size, which would
+     * reach the learner as a confusing session error instead of "too large".
      *
      * @return int
      */
     public static function max_bytes(): int {
-        return self::max_mb() * 1024 * 1024;
+        return min(self::max_mb() * 1024 * 1024, self::post_limit_bytes());
     }
 
     /**
-     * Size cap in MB, clamped to MAX_MB_RANGE.
+     * The largest image PHP's post_max_size lets through as base64, or PHP_INT_MAX when PHP sets no limit.
+     *
+     * @param string|null $postmaxsize ini value to use instead of the server's (for tests)
+     * @return int
+     */
+    public static function post_limit_bytes(?string $postmaxsize = null): int {
+        $post = get_real_size($postmaxsize ?? (string) ini_get('post_max_size'));
+        if ($post <= 0) {
+            return PHP_INT_MAX;
+        }
+        return max(0, (int) floor(($post - self::POST_HEADROOM) * 3 / 4));
+    }
+
+    /**
+     * The effective size cap in MB as shown to people ("4", "2.5").
+     *
+     * @return string
+     */
+    public static function max_mb_label(): string {
+        return format_float(self::max_bytes() / 1048576, 1, true, true);
+    }
+
+    /**
+     * The size setting in MB, clamped to MAX_MB_RANGE (before the post_max_size limit).
      *
      * @return int
      */
@@ -269,7 +301,84 @@ class image_input {
     }
 
     /**
+     * Do the course's chat model AND, while per-call failover is on, every chat failover backup read images? Judged
+     * by name, without building a client, so the widget's button agrees with the server's check
+     * (provider_reads_images() on the real client). Memoised per course for the request.
+     *
+     * @param int $courseid
+     * @return bool
+     */
+    public static function chat_models_read_images(int $courseid): bool {
+        static $memo = [];
+        if (array_key_exists($courseid, $memo)) {
+            return $memo[$courseid];
+        }
+        [$provider, $model] = self::configured_model($courseid);
+        $ok = self::model_reads_images($provider, $model);
+        if ($ok && (bool) get_config('local_ai_course_assistant', 'failover_per_call_enabled')) {
+            foreach (spend_guard::resolve_failover_chain('chat') as $entry) {
+                $member = (string) ($entry['model'] ?? '');
+                // As base_provider::build_fallbacks(): a row with no model of its own uses its provider's default,
+                // or the site model when it is the same provider.
+                if ($member === '' && strtolower((string) $entry['provider']) === strtolower($provider)) {
+                    $member = (string) get_config('local_ai_course_assistant', 'model');
+                }
+                if (!self::model_reads_images((string) $entry['provider'], $member)) {
+                    $ok = false;
+                    break;
+                }
+            }
+        }
+        if (!defined('PHPUNIT_TEST') || !PHPUNIT_TEST) {
+            $memo[$courseid] = $ok;
+        }
+        return $ok;
+    }
+
+    /**
+     * Has the learner a fresh in-progress quiz attempt in this course, whatever the quiz's assistance level, the
+     * page or the quiz lock setting say? One indexed query. Images are refused while one is open.
+     *
+     * "Fresh" is the quiz lock's own test: inside the quiz's time limit (plus grace), or, for an untimed quiz,
+     * inside the lock's window. Teacher previews do not count.
+     *
+     * @param int $userid
+     * @param int $courseid
+     * @return bool
+     */
+    public static function has_open_quiz_attempt(int $userid, int $courseid): bool {
+        global $DB;
+        if ($userid <= 0 || $courseid <= 0) {
+            return false;
+        }
+        $now = time();
+        return $DB->record_exists_sql(
+            "SELECT 1
+               FROM {quiz_attempts} qa
+               JOIN {quiz} q ON q.id = qa.quiz
+              WHERE qa.userid = :userid
+                AND q.course = :courseid
+                AND qa.state = 'inprogress'
+                AND qa.preview = 0
+                AND (
+                      (q.timelimit > 0 AND qa.timestart + q.timelimit >= :nowminusgrace)
+                   OR (q.timelimit = 0 AND qa.timestart >= :cutoff)
+                    )",
+            [
+                'userid' => $userid,
+                'courseid' => $courseid,
+                'nowminusgrace' => $now - quiz_lock::GRACE_SECONDS,
+                'cutoff' => $now - quiz_lock::window_seconds(),
+            ]
+        );
+    }
+
+    /**
      * Is this course module a quiz in this course? Image input is never offered on a quiz page.
+     *
+     * This page check is a convenience for the interface, not a control: the page id comes from the browser.
+     * The control is has_open_quiz_attempt() (and the quiz lock before it), which read the database. Only mod_quiz
+     * counts; lesson, H5P and other activity pages still show the button.
      *
      * @param int $courseid
      * @param int $cmid
@@ -296,21 +405,25 @@ class image_input {
      * @param int $courseid
      * @param bool $quizpage Whether the page is any quiz page.
      * @param bool $locked Whether the quiz lock applies to this learner here.
+     * @param int $userid The learner (0: no open-attempt check).
      * @return array|null
      */
-    public static function widget_data(int $courseid, bool $quizpage, bool $locked): ?array {
-        if ($quizpage || $locked || !self::course_enabled($courseid)) {
+    public static function widget_data(int $courseid, bool $quizpage, bool $locked, int $userid = 0): ?array {
+        if (
+            $quizpage || $locked || !self::course_enabled($courseid)
+                || ($userid > 0 && self::has_open_quiz_attempt($userid, $courseid))
+        ) {
             return null;
         }
-        $mb = self::max_mb();
+        $mb = self::max_mb_label();
         $px = self::max_px();
-        $modelok = self::configured_model_reads_images($courseid);
+        $modelok = self::chat_models_read_images($courseid);
         $s = fn(string $k, $a = null) => get_string('imageinput:' . $k, 'local_ai_course_assistant', $a);
         $continue = $s('continue_text');
         return [
             'imageinput' => true,
             'imagemodelok' => $modelok,
-            'imagemaxbytes' => $mb * 1024 * 1024,
+            'imagemaxbytes' => self::max_bytes(),
             'imagemaxpx' => $px,
             'imagelimits' => $s('limits', (object) ['mb' => $mb, 'px' => $px]),
             'imageunavailable' => $modelok ? '' : $s('unavailable_model'),
@@ -334,7 +447,7 @@ class image_input {
     public static function refusal_text(string $reason): string {
         $a = null;
         if ($reason === 'toolarge') {
-            $a = self::max_mb();
+            $a = self::max_mb_label();
         } else if ($reason === 'dimensions') {
             $a = self::max_px();
         }
@@ -349,16 +462,23 @@ class image_input {
      *
      * @param string $encoded Base64 from the request (a data: prefix is tolerated and ignored).
      * @param int $courseid
-     * @param int $pageid Course-module id the browser says the learner is on (0 when none).
+     * @param int $pageid Course-module id the browser says the learner is on (0 when none). Only a convenience:
+     *     the open-attempt check below is what holds, whatever page id is sent.
+     * @param int $userid The learner (0: the current user).
      * @return array{base64: string, mime: string, width: int, height: int, bytes: int, tokens: int}
      * @throws image_input_exception
      */
-    public static function prepare(string $encoded, int $courseid, int $pageid): array {
-        if (!self::course_enabled($courseid) || self::is_quiz_page($courseid, $pageid)) {
+    public static function prepare(string $encoded, int $courseid, int $pageid, int $userid = 0): array {
+        global $USER;
+        $userid = $userid ?: (int) ($USER->id ?? 0);
+        if (
+            !self::course_enabled($courseid) || self::is_quiz_page($courseid, $pageid)
+                || self::has_open_quiz_attempt($userid, $courseid)
+        ) {
             throw new image_input_exception('unavailable');
         }
-        // The cheap refusals first: nothing is decoded for a course whose model cannot read it.
-        if (!self::configured_model_reads_images($courseid)) {
+        // The cheap refusals first: nothing is decoded for a course whose models cannot read it.
+        if (!self::chat_models_read_images($courseid)) {
             throw new image_input_exception('model');
         }
         return self::decode_and_check($encoded, self::max_bytes(), self::max_px());
@@ -412,6 +532,10 @@ class image_input {
         }
         [$clean, $outmime] = self::reencode($bytes, $mime);
         unset($bytes);
+        // Re-encoding can make a file bigger (a JPEG saved again at quality 90, a WebP saved as PNG).
+        if (strlen($clean) > $maxbytes) {
+            throw new image_input_exception('toolarge');
+        }
         return [
             'base64' => base64_encode($clean),
             'mime' => $outmime,
@@ -459,7 +583,17 @@ class image_input {
             if (substr($bytes, 12, 4) === 'VP8X' && strlen($bytes) > 20 && (ord($bytes[20]) & 0x02)) {
                 return true;
             }
-            return strpos($bytes, 'ANIM', 12) !== false;
+            // Walk the RIFF chunk headers (not the compressed data, which may hold the same four bytes by chance).
+            $len = strlen($bytes);
+            for ($pos = 12, $n = 0; $pos + 8 <= $len && $n < 64; $n++) {
+                $fourcc = substr($bytes, $pos, 4);
+                if ($fourcc === 'ANIM' || $fourcc === 'ANMF') {
+                    return true;
+                }
+                $size = unpack('V', substr($bytes, $pos + 4, 4))[1];
+                $pos += 8 + $size + ($size & 1);
+            }
+            return false;
         }
         return false;
     }
@@ -536,9 +670,10 @@ class image_input {
     }
 
     /**
-     * Count the image against the caps: when the provider reported fewer prompt tokens than the image alone is
-     * estimated to cost (none at all, or a count that evidently left the image out), the estimate is added. A row
-     * with no model is ignored by the spend guard, so the serving model is filled in when the provider gave none.
+     * Count the image against the caps when the provider reports no prompt usage (or fewer prompt tokens than the
+     * image alone is estimated to cost): the estimate is added. A provider that reports a normal prompt count is
+     * trusted as reported; OpenAI, Anthropic and Gemini count image tokens in it. A row with no model is ignored by
+     * the spend guard, so the serving model is filled in when the provider gave none.
      *
      * @param array|null $usage get_last_token_usage()
      * @param array $image prepare()'s result
@@ -590,6 +725,7 @@ class image_input {
         if ($image !== null && !empty($image['base64'])) {
             $text = str_replace($image['base64'], '[image]', $text);
         }
+        // Any other long base64 run: the same rule security::redact_secrets() applies to every audit detail.
         return preg_replace('#[A-Za-z0-9+/]{200,}={0,2}#', '[data]', $text) ?? '';
     }
 }
