@@ -4288,12 +4288,12 @@ define([
      * @param {Function} onExit     Called when the student cancels/closes
      * @param {Function} onAnswer   Called with ({questionId, objectiveid, iscorrect})
      */
-    const showQuiz = function(questions, topic, onFinish, onExit, onAnswer) {
+    const showQuiz = function(questions, topic, onFinish, onExit, onAnswer, nextSteps) {
         if (!messagesContainer) {
             return;
         }
         scrollToBottom(true);
-        Quiz.init(messagesContainer, questions, topic, onFinish, onExit, onAnswer);
+        Quiz.init(messagesContainer, questions, topic, onFinish, onExit, onAnswer, nextSteps);
         scrollToBottom(true);
     };
 

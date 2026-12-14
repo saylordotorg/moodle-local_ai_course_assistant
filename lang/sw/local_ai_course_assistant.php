@@ -3772,3 +3772,23 @@ $string['personalization:source_memory'] = 'madokezo ya kumbukumbu';
 $string['personalization:manage'] = 'Simamia taarifa zilizohifadhiwa';
 
 $string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'Kama ujumbe ulitumwa wakati ubinafsishaji uliohifadhiwa ulikuwa umesitishwa, ili usitumike kamwe kujenga wasifu wa kujifunza.';
+
+$string['nextsteps:heading'] = 'Hatua zinazofuata zilizopendekezwa';
+$string['nextsteps:review_label'] = 'Rudia {$a}';
+$string['nextsteps:reason_quiz'] = 'Katika jaribio hili ulikosea {$a->missed} kati ya maswali {$a->asked} kuhusu "{$a->objective}".';
+$string['nextsteps:reason_backed'] = 'Katika jaribio hili ulikosea {$a->missed} kati ya maswali {$a->asked} kuhusu "{$a->objective}", na mazoezi yako ya awali kuhusu hilo bado hayajafikia umahiri.';
+$string['nextsteps:why'] = 'Kwa nini hili:';
+$string['nextsteps:general_label'] = 'Mapitio ya jumla';
+$string['nextsteps:general_thin'] = 'Jaribio hili ni fupi mno kuelekeza kwenye mada moja. Pitia majibu yako hapo juu, kisha jaribu jaribio lingine la mazoezi.';
+$string['nextsteps:general_nolink'] = 'Hakuna shughuli ya kozi unayoweza kufungua sasa inayolingana na maswali haya. Pitia majibu yako hapo juu, kisha jaribu jaribio lingine la mazoezi.';
+$string['nextsteps:practice'] = 'Jaribio jipya la mazoezi';
+$string['nextsteps:add'] = 'Ongeza kwenye mpango wangu wa masomo';
+$string['nextsteps:add_aria'] = 'Ongeza kwenye mpango wangu wa masomo: {$a}';
+$string['nextsteps:added'] = 'Imeongezwa kwenye mpango wako wa masomo.';
+$string['nextsteps:dismiss'] = 'Ondoa';
+$string['nextsteps:dismiss_aria'] = 'Ondoa pendekezo: {$a}';
+$string['nextsteps:dismissed'] = 'Pendekezo limeondolewa. Mpango wako wa masomo haujabadilika.';
+$string['nextsteps:failed'] = 'Imeshindwa kuhifadhi hilo. Tafadhali jaribu tena.';
+$string['nextsteps:unavailable'] = 'Hatua zinazofuata zilizopendekezwa hazipatikani hapa.';
+$string['settings:quiz_next_steps_enabled'] = 'Pendekeza hatua zinazofuata baada ya jaribio la mazoezi';
+$string['settings:quiz_next_steps_enabled_desc'] = 'Imewashwa kwa chaguo-msingi, na huonyeshwa tu kwenye kozi ambazo ufuatiliaji wa umahiri umewashwa. Muhtasari wa jaribio la mazoezi huonyesha hadi hatua tatu zinazofuata zilizochaguliwa kutoka kwenye maswali ambayo mwanafunzi alikosea, kila moja ni kiungo cha shughuli ya kozi ambayo mwanafunzi anaweza kuifungua sasa, pamoja na sababu fupi. Jaribio likiwa fupi mno kuelekeza popote, au hakuna shughuli ambayo mwanafunzi anaweza kuifungua inayolingana, huonyesha chaguo moja la mapitio ya jumla bila kutaja mada yoyote. Mipango ya masomo ikiwa imewashwa, wanafunzi wanaweza kuongeza hatua kwenye mpango wao au kuiondoa. [[tutorshort]] haionyeshi hili kamwe wakati wa jaribio la kupimwa alama, na haitumii malengo yaliyohifadhiwa, wasifu wa kujifunza au maelezo ya kumbukumbu.';

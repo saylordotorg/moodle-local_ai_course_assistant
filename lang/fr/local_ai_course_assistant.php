@@ -3729,3 +3729,23 @@ $string['personalization:source_memory'] = 'notes de mémoire';
 $string['personalization:manage'] = 'Gérer les informations enregistrées';
 
 $string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'Indique si le message a été envoyé pendant que la personnalisation enregistrée était en pause, afin qu’il ne serve jamais à construire le profil d’apprentissage.';
+
+$string['nextsteps:heading'] = 'Prochaines étapes suggérées';
+$string['nextsteps:review_label'] = 'Réviser {$a}';
+$string['nextsteps:reason_quiz'] = 'Dans ce quiz, sur « {$a->objective} », vous avez raté {$a->missed} sur {$a->asked}.';
+$string['nextsteps:reason_backed'] = 'Dans ce quiz, sur « {$a->objective} », vous avez raté {$a->missed} sur {$a->asked}, et votre entraînement précédent sur ce sujet n’a pas encore atteint la maîtrise.';
+$string['nextsteps:why'] = 'Pourquoi cela :';
+$string['nextsteps:general_label'] = 'Révision générale';
+$string['nextsteps:general_thin'] = 'Ce quiz est trop court pour cibler un seul sujet. Reprenez vos réponses ci-dessus, puis essayez un autre quiz d’entraînement.';
+$string['nextsteps:general_nolink'] = 'Aucune activité du cours que vous pouvez ouvrir maintenant ne correspond à ces questions. Reprenez vos réponses ci-dessus, puis essayez un autre quiz d’entraînement.';
+$string['nextsteps:practice'] = 'Nouveau quiz d’entraînement';
+$string['nextsteps:add'] = 'Ajouter à mon plan d’étude';
+$string['nextsteps:add_aria'] = 'Ajouter à mon plan d’étude : {$a}';
+$string['nextsteps:added'] = 'Ajouté à votre plan d’étude.';
+$string['nextsteps:dismiss'] = 'Ignorer';
+$string['nextsteps:dismiss_aria'] = 'Ignorer la suggestion : {$a}';
+$string['nextsteps:dismissed'] = 'Suggestion ignorée. Votre plan d’étude n’a pas changé.';
+$string['nextsteps:failed'] = 'Impossible d’enregistrer. Veuillez réessayer.';
+$string['nextsteps:unavailable'] = 'Les prochaines étapes suggérées ne sont pas disponibles ici.';
+$string['settings:quiz_next_steps_enabled'] = 'Suggérer les prochaines étapes après un quiz d’entraînement';
+$string['settings:quiz_next_steps_enabled_desc'] = 'Activé par défaut, et affiché uniquement dans les cours où le suivi de la maîtrise est activé. Le résumé du quiz d’entraînement affiche jusqu’à trois prochaines étapes choisies parmi les questions que l’apprenant a ratées, chacune sous forme de lien vers une activité du cours que l’apprenant peut ouvrir maintenant, avec une courte raison. Lorsque le quiz est trop court pour cibler quoi que ce soit, ou qu’aucune activité que l’apprenant peut ouvrir ne correspond, il affiche une option de révision générale sans nommer de sujet. Lorsque les plans d’étude sont activés, les apprenants peuvent ajouter une étape à leur plan ou l’ignorer. [[tutorshort]] ne l’affiche jamais pendant une tentative de quiz noté, et n’utilise ni objectifs enregistrés, ni profil d’apprentissage, ni notes de mémoire.';

@@ -3755,3 +3755,23 @@ $string['personalization:source_memory'] = 'የትውስታ ማስታወሻዎ�
 $string['personalization:manage'] = 'የተቀመጠ መረጃን አስተዳድር';
 
 $string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'መልእክቱ የተቀመጠ ግላዊነት ለጊዜው በቆመበት ጊዜ የተላከ እንደሆነ፤ ስለዚህ የትምህርት መገለጫን ለመገንባት ፈጽሞ አይጠቀምም።';
+
+$string['nextsteps:heading'] = 'የሚመከሩ ቀጣይ እርምጃዎች';
+$string['nextsteps:review_label'] = '{$a} ከልስ';
+$string['nextsteps:reason_quiz'] = 'በዚህ ፈተና ከ{$a->asked} ጥያቄዎች ውስጥ {$a->missed} በ"{$a->objective}" ላይ ተሳስተዋል።';
+$string['nextsteps:reason_backed'] = 'በዚህ ፈተና ከ{$a->asked} ጥያቄዎች ውስጥ {$a->missed} በ"{$a->objective}" ላይ ተሳስተዋል፤ ቀደም ብሎ የነበረው ልምምድዎም ገና ብቃት ላይ አልደረሰም።';
+$string['nextsteps:why'] = 'ለምን ይህ፦';
+$string['nextsteps:general_label'] = 'አጠቃላይ ክለሳ';
+$string['nextsteps:general_thin'] = 'ይህ ፈተና አንድን ርዕስ ለመጠቆም በጣም አጭር ነው። ከላይ ያሉትን መልሶችዎን ይመልከቱ፣ ከዚያ ሌላ የልምምድ ፈተና ይሞክሩ።';
+$string['nextsteps:general_nolink'] = 'አሁን መክፈት የሚችሉት እነዚህን ጥያቄዎች የሚመስል የኮርስ እንቅስቃሴ የለም። ከላይ ያሉትን መልሶችዎን ይመልከቱ፣ ከዚያ ሌላ የልምምድ ፈተና ይሞክሩ።';
+$string['nextsteps:practice'] = 'አዲስ የልምምድ ፈተና';
+$string['nextsteps:add'] = 'ወደ ጥናት ዕቅዴ አክል';
+$string['nextsteps:add_aria'] = 'ወደ ጥናት ዕቅዴ አክል፦ {$a}';
+$string['nextsteps:added'] = 'ወደ ጥናት ዕቅድዎ ታክሏል።';
+$string['nextsteps:dismiss'] = 'አሰናብት';
+$string['nextsteps:dismiss_aria'] = 'ጥቆማውን አሰናብት፦ {$a}';
+$string['nextsteps:dismissed'] = 'ጥቆማው ተሰናብቷል። የጥናት ዕቅድዎ አልተቀየረም።';
+$string['nextsteps:failed'] = 'ማስቀመጥ አልተቻለም። እባክዎ እንደገና ይሞክሩ።';
+$string['nextsteps:unavailable'] = 'የሚመከሩ ቀጣይ እርምጃዎች እዚህ አይገኙም።';
+$string['settings:quiz_next_steps_enabled'] = 'ከልምምድ ፈተና በኋላ ቀጣይ እርምጃዎችን ጠቁም';
+$string['settings:quiz_next_steps_enabled_desc'] = 'በነባሪ ነቅቷል፣ እና የብቃት ክትትል በተከፈተባቸው ኮርሶች ብቻ ይታያል። የልምምድ ፈተና ማጠቃለያ ተማሪው ከተሳሳተባቸው ጥያቄዎች የተመረጡ እስከ ሦስት ቀጣይ እርምጃዎችን ያሳያል፤ እያንዳንዳቸው ተማሪው አሁን ሊከፍተው ወደሚችል የኮርስ እንቅስቃሴ አገናኝ ሲሆኑ አጭር ምክንያት አላቸው። ፈተናው የትም ለመጠቆም በጣም አጭር ሲሆን ወይም ተማሪው ሊከፍተው የሚችል የሚስማማ እንቅስቃሴ ከሌለ፣ ርዕስ ሳይጠቅስ አንድ አጠቃላይ የክለሳ አማራጭ ያሳያል። የጥናት ዕቅዶች ሲነቁ፣ ተማሪዎች እርምጃን ወደ ዕቅዳቸው ማከል ወይም ማሰናበት ይችላሉ። [[tutorshort]] ይህንን ውጤት በሚሰጥ የፈተና ሙከራ ጊዜ በጭራሽ አያሳይም፣ እንዲሁም የተቀመጡ ግቦችን፣ የመማር መገለጫን ወይም የማስታወሻ ማስታወሻዎችን አይጠቀምም።';

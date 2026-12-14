@@ -3728,3 +3728,23 @@ $string['personalization:source_memory'] = 'muistiinpanot';
 $string['personalization:manage'] = 'Hallitse tallennettuja tietoja';
 
 $string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'Lähetettiinkö viesti, kun tallennettu personointi oli keskeytettynä, jolloin sitä ei koskaan käytetä oppimisprofiilin rakentamiseen.';
+
+$string['nextsteps:heading'] = 'Ehdotetut seuraavat askeleet';
+$string['nextsteps:review_label'] = 'Kertaa {$a}';
+$string['nextsteps:reason_quiz'] = 'Tässä tietovisassa menit väärin {$a->missed} kysymyksessä {$a->asked}:stä aiheessa "{$a->objective}".';
+$string['nextsteps:reason_backed'] = 'Tässä tietovisassa menit väärin {$a->missed} kysymyksessä {$a->asked}:stä aiheessa "{$a->objective}", eikä aiempi harjoittelusi siinä ole vielä yltänyt hallintaan.';
+$string['nextsteps:why'] = 'Miksi tämä:';
+$string['nextsteps:general_label'] = 'Yleinen kertaus';
+$string['nextsteps:general_thin'] = 'Tämä tietovisa on liian lyhyt osoittamaan yhtä aihetta. Katso vastauksesi yltä ja kokeile sitten toista harjoitustietovisaa.';
+$string['nextsteps:general_nolink'] = 'Mikään kurssin aktiviteetti, jonka voit nyt avata, ei vastaa näitä kysymyksiä. Katso vastauksesi yltä ja kokeile sitten toista harjoitustietovisaa.';
+$string['nextsteps:practice'] = 'Uusi harjoitustietovisa';
+$string['nextsteps:add'] = 'Lisää opiskelusuunnitelmaani';
+$string['nextsteps:add_aria'] = 'Lisää opiskelusuunnitelmaani: {$a}';
+$string['nextsteps:added'] = 'Lisätty opiskelusuunnitelmaasi.';
+$string['nextsteps:dismiss'] = 'Hylkää';
+$string['nextsteps:dismiss_aria'] = 'Hylkää ehdotus: {$a}';
+$string['nextsteps:dismissed'] = 'Ehdotus hylätty. Opiskelusuunnitelmasi ei muuttunut.';
+$string['nextsteps:failed'] = 'Tallennus epäonnistui. Yritä uudelleen.';
+$string['nextsteps:unavailable'] = 'Ehdotetut seuraavat askeleet eivät ole käytettävissä täällä.';
+$string['settings:quiz_next_steps_enabled'] = 'Ehdota seuraavia askeleita harjoitustietovisan jälkeen';
+$string['settings:quiz_next_steps_enabled_desc'] = 'Oletuksena päällä, ja näkyy vain kursseilla, joilla osaamisen seuranta on päällä. Harjoitustietovisan yhteenveto näyttää enintään kolme seuraavaa askelta, jotka valitaan opiskelijan väärin menneistä kysymyksistä; kukin on linkki kurssin aktiviteettiin, jonka opiskelija voi avata nyt, lyhyen perustelun kera. Kun tietovisa on liian lyhyt osoittamaan mihinkään tai mikään opiskelijan avattavissa oleva aktiviteetti ei sovi, se näyttää yhden yleisen kertausvaihtoehdon eikä nimeä aihetta. Kun opiskelusuunnitelmat ovat päällä, opiskelijat voivat lisätä askeleen suunnitelmaansa tai hylätä sen. [[tutorshort]] ei koskaan näytä tätä arvosteltavan tietovisayrityksen aikana, eikä se käytä tallennettuja tavoitteita, oppimisprofiilia tai muistimuistiinpanoja.';

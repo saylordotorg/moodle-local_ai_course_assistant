@@ -3748,3 +3748,23 @@ $string['personalization:source_memory'] = 'bind yu xel';
 $string['personalization:manage'] = 'Saytu xibaar yu ñu denc';
 
 $string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'Ndax bataaxal bi yónnee nañu ko ci jamono bi personnalisation bi ñu denc taxaw, ngir bu ñu ko jëfandikoo ngir defar profil jàng bi.';
+
+$string['nextsteps:heading'] = 'Yëfi lu ñuy def ca topp';
+$string['nextsteps:review_label'] = 'Saytu {$a} ba pare';
+$string['nextsteps:reason_quiz'] = 'Ci quiz bii, nga juum ci {$a->missed} ci {$a->asked} laaj yi ci "{$a->objective}".';
+$string['nextsteps:reason_backed'] = 'Ci quiz bii, nga juum ci {$a->missed} ci {$a->asked} laaj yi ci "{$a->objective}", te say jàppalante yu jëkk ci loolu àgg nañu ba tey ci xam-xam bu leer.';
+$string['nextsteps:why'] = 'Lu tax:';
+$string['nextsteps:general_label'] = 'Saytu bu jëm ci lépp';
+$string['nextsteps:general_thin'] = 'Quiz bii gàtt na lool ba du won benn mbir. Seetaat say tontu yi ci kaw, ba noppi jéem quiz bu jàppalante bu ne.';
+$string['nextsteps:general_nolink'] = 'Amul ligééy bu kurs bu mën nga ubbi léegi te ànd ak laaj yii. Seetaat say tontu yi ci kaw, ba noppi jéem quiz bu jàppalante bu ne.';
+$string['nextsteps:practice'] = 'Quiz bu jàppalante bu bees';
+$string['nextsteps:add'] = 'Yokk ko ci sama plan jàng';
+$string['nextsteps:add_aria'] = 'Yokk ko ci sama plan jàng: {$a}';
+$string['nextsteps:added'] = 'Yokk nañu ko ci sa plan jàng.';
+$string['nextsteps:dismiss'] = 'Bàyyi ko';
+$string['nextsteps:dismiss_aria'] = 'Bàyyi ndigal li: {$a}';
+$string['nextsteps:dismissed'] = 'Bàyyi nañu ndigal li. Sa plan jàng du soppiku.';
+$string['nextsteps:failed'] = 'Mënuñu ko denc. Jéemaat, bu la neex.';
+$string['nextsteps:unavailable'] = 'Yëfi lu ñuy def ca topp du ngi fi.';
+$string['settings:quiz_next_steps_enabled'] = 'Digal yëf yi ñuy def ca topp ginnaaw quiz bu jàppalante';
+$string['settings:quiz_next_steps_enabled_desc'] = 'Dafa tàmbali ci li ñu ko def te mu di feeñ rekk ci kurs yi ñu tàmbali topp xam-xam bu leer. Ndaw-ñaxtu quiz bu jàppalante bi dina wone ba ñatt yëf yu ñuy def ca topp, yu ñu tànn ci laaj yi jàngkat bi juum, ku nekk ab lëkkalekaay la ci ligééy bu kurs bu jàngkat bi mën a ubbi léegi, ak ab ndaw-ndigal. Bu quiz bi gàtt lool ba du wone dara, mbaa amul ligééy bu jàngkat bi mën a ubbi te ànd ak laaj yi, dina wone benn tànneef bu saytu bu jëm ci lépp te du tudd benn mbir. Bu plan jàng yi tàmbalee, jàngkat yi mën nañu yokk ab yëf ci seen plan mbaa bàyyi ko. [[tutorshort]] du ko wone souba-soubaa ci jéem bu quiz bu am bëgg, te du jëfandikoo yoon yi ñu denc, profil jàng mbaa bataaxal yu ndaje.';

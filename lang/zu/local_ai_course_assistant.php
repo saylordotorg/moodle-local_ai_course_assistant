@@ -3773,3 +3773,23 @@ $string['personalization:source_memory'] = 'amanothi enkumbulo';
 $string['personalization:manage'] = 'Phatha ulwazi olulondoloziwe';
 
 $string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'Ukuthi umlayezo uthunyelwe ngenkathi ukwenza ngokwezifiso okulondoloziwe kumisiwe yini, ukuze ungasetshenziswa nanini ukwakha iphrofayili yokufunda.';
+
+$string['nextsteps:heading'] = 'Izinyathelo ezilandelayo ezihlongozwayo';
+$string['nextsteps:review_label'] = 'Buyekeza {$a}';
+$string['nextsteps:reason_quiz'] = 'Kulolu hlolo uphosise {$a->missed} kwemibuzo engu-{$a->asked} ngokuthi "{$a->objective}".';
+$string['nextsteps:reason_backed'] = 'Kulolu hlolo uphosise {$a->missed} kwemibuzo engu-{$a->asked} ngokuthi "{$a->objective}", futhi ukuziqeqesha kwakho kwangaphambili kuyo akukafinyeleli ekukhoneni.';
+$string['nextsteps:why'] = 'Kungani lokhu:';
+$string['nextsteps:general_label'] = 'Ukubuyekeza okujwayelekile';
+$string['nextsteps:general_thin'] = 'Lolu hlolo lufushane kakhulu ukuba lukhombe isihloko esisodwa. Buyekeza izimpendulo zakho ngenhla, bese uzama olunye uhlolo lokuziqeqesha.';
+$string['nextsteps:general_nolink'] = 'Asikho isenzo sesifundo ongasivula manje esifana nale mibuzo. Buyekeza izimpendulo zakho ngenhla, bese uzama olunye uhlolo lokuziqeqesha.';
+$string['nextsteps:practice'] = 'Uhlolo olusha lokuziqeqesha';
+$string['nextsteps:add'] = 'Faka ohlelweni lwami lokufunda';
+$string['nextsteps:add_aria'] = 'Faka ohlelweni lwami lokufunda: {$a}';
+$string['nextsteps:added'] = 'Kufakwe ohlelweni lwakho lokufunda.';
+$string['nextsteps:dismiss'] = 'Cashisa';
+$string['nextsteps:dismiss_aria'] = 'Cashisa isiphakamiso: {$a}';
+$string['nextsteps:dismissed'] = 'Isiphakamiso sicashisiwe. Uhlelo lwakho lokufunda aluguquki.';
+$string['nextsteps:failed'] = 'Lokho akukwazanga ukulondolozwa. Sicela uzame futhi.';
+$string['nextsteps:unavailable'] = 'Izinyathelo ezilandelayo ezihlongozwayo azitholakali lapha.';
+$string['settings:quiz_next_steps_enabled'] = 'Hlongoza izinyathelo ezilandelayo ngemuva kohlolo lokuziqeqesha';
+$string['settings:quiz_next_steps_enabled_desc'] = 'Livuliwe ngokuzenzakalelayo, futhi liboniswa kuphela ezifundweni lapho ukulandelela ukukhona kuvuliwe. Isifinyezo soqeqesho lokuziqeqesha sibonisa izinyathelo ezilandelayo ezifika kwezintathu ezikhethwe emibuzweni umfundi ayiphosile, ngalunye luyisixhumanisi sesenzo sesifundo umfundi angasivula manje, nesizathu esifushane. Uma uhlolo lufushane kakhulu ukuba lukhombe noma kuphi, noma kungekho senzo umfundi angasivula esifanayo, sibonisa inketho eyodwa yokubuyekeza okujwayelekile singaqambi sihloko. Uma izinhlelo zokufunda zivuliwe, abafundi bangafaka isinyathelo ohlelweni lwabo noma basicashise. I-[[tutorshort]] ayiyibonisi le nto nanini phakathi nomzamo wohlolo olunamamaki, futhi ayisebenzisi izinjongo ezilondoloziwe, iphrofayela yokufunda noma amanothi enkumbulo.';

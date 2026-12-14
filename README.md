@@ -14,16 +14,27 @@ A 1:37 tour of version 8.4: an answer from the course with a link to its source,
 
 A 4:57 chaptered tour of version 8.4 for admins, teachers and developers: what learners and teachers see, the settings hub, providers, keys and failover, spend caps and branding, the 8.4 answer safety features (guidance rules, claim check, answer audit, review outcomes), what is off by default and the known limits, then privacy and installation. Recorded on a Saylor test site in a test course with test accounts and no student data. Narration is AI-generated.
 
-## Version 8.5.0
+## Version 8.6.0
 
 **Release Date:** December 2026
-**Plugin build:** 2026121400
+**Plugin build:** 2026121401
 **Requires:** Moodle 4.5+ (2024100700). `version.php` declares support for Moodle 4.5 to 5.3; CI covers 4.5, 5.0, 5.1 and 5.3 (5.2 is declared but not tested).
 **Moodle Workplace:** not tested, and not recommended on a multi-tenant site. See [Moodle Workplace](#moodle-workplace) below.
 **License:** GPL v3+
 **Maturity:** Stable. In production on Saylor's Learn and Degrees sites.
 
 See the [Changelog](https://github.com/saylordotorg/moodle-local_ai_course_assistant/wiki/Changelog) for what's new and the [GitHub Releases](https://github.com/saylordotorg/moodle-local_ai_course_assistant/releases) page for the canonical version list.
+
+### What's new in 8.6.0
+
+After a practice quiz, SOLA suggests what to study next (issue #382).
+
+- **Up to three next steps in the quiz summary.** Picked from the questions the learner just missed, each links to a named course activity with a one-line reason built from their own result (for example, how many they missed on that objective).
+- **Only activities the learner can open now.** Hidden, restricted and inaccessible activities are never suggested; the check runs on the server for that learner. Links use the course's competency links where an objective came from a competency, otherwise a conservative title match.
+- **Too little evidence, no guessing.** A very short quiz, or no activity the learner can open, gets one clearly labelled general review option, and SOLA names no topic and no skill gap.
+- **Add to my study plan, or dismiss.** With study plans on, a learner can save a step to their own plan or dismiss it; dismissing changes nothing.
+- **What it does not do.** It calls no model, stores nothing except a step the learner adds, never shows during a graded quiz attempt, and uses no saved goals, profile or memory notes (in a chat with personalization paused it also skips earlier mastery data).
+- **Admin setting.** **Suggest next steps after a practice quiz** (mastery tracking section), on by default, shown only in courses with mastery tracking on. No upgrade step; purge caches after the upgrade.
 
 ### What's new in 8.5.0
 

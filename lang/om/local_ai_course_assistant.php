@@ -3760,3 +3760,23 @@ $string['personalization:source_memory'] = 'yaadannoo';
 $string['personalization:manage'] = 'Odeeffannoo kuufame bulchi';
 
 $string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'Ergaan yeroo dhuunfaan kuufame addaan citee ture ergame ta\'uu isaa, kanaaf ibsa baruu ijaaruuf gonkumaa hin fayyadamu.';
+
+$string['nextsteps:heading'] = 'Tarkaanfiiwwan itti aanan gorsaman';
+$string['nextsteps:review_label'] = '{$a} irra deebi\'i';
+$string['nextsteps:reason_quiz'] = 'Qormaata kana keessatti gaaffilee {$a->asked} keessaa {$a->missed} "{$a->objective}" irratti dogoggoruun kee.';
+$string['nextsteps:reason_backed'] = 'Qormaata kana keessatti gaaffilee {$a->asked} keessaa {$a->missed} "{$a->objective}" irratti dogoggorte, shaakalli kee duraanis gahumsa irra hin ga\'in.';
+$string['nextsteps:why'] = 'Maaliif kana:';
+$string['nextsteps:general_label'] = 'Irra deebi\'ee ilaaluu waliigalaa';
+$string['nextsteps:general_thin'] = 'Qormaanni kun mata-duree tokko agarsiisuuf baay\'ee gabaabaa dha. Deebii kee armaan olitti irra deebi\'ii ilaali, achiis qormaata shaakalaa kan biraa yaali.';
+$string['nextsteps:general_nolink'] = 'Hojiin koorsii amma banuu dandeessu kan gaaffilee kanneen waliin hin deemne hin jiru. Deebii kee armaan olitti irra deebi\'ii ilaali, achiis qormaata shaakalaa kan biraa yaali.';
+$string['nextsteps:practice'] = 'Qormaata shaakalaa haaraa';
+$string['nextsteps:add'] = 'Karoora barumsaa kootti dabali';
+$string['nextsteps:add_aria'] = 'Karoora barumsaa kootti dabali: {$a}';
+$string['nextsteps:added'] = 'Karoora barumsaa kee irratti dabalameera.';
+$string['nextsteps:dismiss'] = 'Dhiisi';
+$string['nextsteps:dismiss_aria'] = 'Yaada kana dhiisi: {$a}';
+$string['nextsteps:dismissed'] = 'Yaanni dhiifameera. Karoorri barumsaa kee hin jijjiiramne.';
+$string['nextsteps:failed'] = 'Kana olkaa\'uu hin dandeenye. Maaloo irra deebi\'ii yaali.';
+$string['nextsteps:unavailable'] = 'Tarkaanfiiwwan itti aanan gorsaman as hin jiran.';
+$string['settings:quiz_next_steps_enabled'] = 'Qormaata shaakalaa booda tarkaanfii itti aanu gorsi';
+$string['settings:quiz_next_steps_enabled_desc'] = 'Of-eeggannoodhaan banamaa dha, koorsiiwwan hordoffiin gahumsaa itti banamee qofa keessatti mul\'ata. Cuunfaan qormaata shaakalaa tarkaanfiiwwan itti aanan hanga sadii gaaffilee barattichi dogoggore keessaa filataman agarsiisa, tokkoon tokkoon isaanii hojii koorsii barattichi amma banuu dandeessu kan sababa gabaabaa qabu ofitti hidhata. Qormaanni bakka tokko agarsiisuuf baay\'ee gabaabaa yoo ta\'e, yookaan hojiin barattichi banuu dandeessu kan walsimu yoo hin jiraanne, filannoo irra deebi\'ee ilaaluu waliigalaa tokko mata-duree hin ibsin agarsiisa. Karoorri barumsaa yoo banamee jiraate, barattoonni tarkaanfii tokko karoora isaanii irratti dabaluu ykn dhiisuu danda\'u. [[tutorshort]] yeroo yaalii qormaata qabxii itti kennamu gonkumaa kana hin agarsiisu, kaayyoowwan olkaa\'aman, profaayilii barumsaa yookaan yaadannoowwan yaadannoo hin fayyadamu.';

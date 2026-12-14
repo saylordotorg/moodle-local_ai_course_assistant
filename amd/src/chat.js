@@ -5080,6 +5080,28 @@ define([
                         Repo.recordObjectiveAttempt(courseId, payload.objectiveid, !!payload.iscorrect)
                             .catch(function() { /* mastery recording is non-critical */ });
                     };
+                    // 8.6.0 (#382): suggested next steps in the summary. The server decides whether they are on
+                    // (mastery on for the course, site setting on, no graded attempt open) and returns nothing
+                    // otherwise, so the summary is unchanged there.
+                    var quizNextSteps = {
+                        fetch: function(results) {
+                            return Repo.getQuizNextSteps(courseId, results);
+                        },
+                        respond: function(action, response) {
+                            return Repo.respondQuizNextStep(courseId, action, response);
+                        },
+                        onPractice: function() {
+                            if (root) {
+                                const activeQuiz = root.querySelector('.aica-quiz');
+                                if (activeQuiz) {
+                                    activeQuiz.remove();
+                                }
+                            }
+                            quizModeActive = false;
+                            setQuizBtnActive(quizBtn, false);
+                            handleQuiz();
+                        },
+                    };
                     UI.showQuiz(result.questions, result.topic, function onFinish(score, total, topic) {
                         quizModeActive = false;
                         setQuizBtnActive(quizBtn, false);
@@ -5123,7 +5145,7 @@ define([
                             pendingQuizChips = null;
                             setTimeout(function() { UI.showSuggestions(chips, handleSuggestionClick); }, 150);
                         }
-                    }, onQuizAnswer);
+                    }, onQuizAnswer, quizNextSteps);
                 }).catch(function() {
                     UI.showTyping(false);
                     quizModeActive = false;

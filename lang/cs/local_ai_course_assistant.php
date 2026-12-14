@@ -3729,3 +3729,23 @@ $string['personalization:source_memory'] = 'poznámky v paměti';
 $string['personalization:manage'] = 'Spravovat uložené informace';
 
 $string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'Zda byla zpráva odeslána, když byla uložená personalizace pozastavena, a proto se nikdy nepoužije k vytvoření studijního profilu.';
+
+$string['nextsteps:heading'] = 'Navrhované další kroky';
+$string['nextsteps:review_label'] = 'Zopakuj si {$a}';
+$string['nextsteps:reason_quiz'] = 'V tomto kvízu bylo u cíle "{$a->objective}" chybných odpovědí: {$a->missed} z {$a->asked}.';
+$string['nextsteps:reason_backed'] = 'V tomto kvízu bylo u cíle "{$a->objective}" chybných odpovědí: {$a->missed} z {$a->asked} a tvé dřívější procvičování tohoto cíle zatím nedosáhlo zvládnutí.';
+$string['nextsteps:why'] = 'Proč právě toto:';
+$string['nextsteps:general_label'] = 'Obecné opakování';
+$string['nextsteps:general_thin'] = 'Tento kvíz je příliš krátký na to, aby ukázal na jedno téma. Projdi si své odpovědi výše a zkus další procvičovací kvíz.';
+$string['nextsteps:general_nolink'] = 'Žádná aktivita v kurzu, kterou bys teď mohl(a) otevřít, těmto otázkám neodpovídá. Projdi si své odpovědi výše a zkus další procvičovací kvíz.';
+$string['nextsteps:practice'] = 'Nový procvičovací kvíz';
+$string['nextsteps:add'] = 'Přidat do mého studijního plánu';
+$string['nextsteps:add_aria'] = 'Přidat do mého studijního plánu: {$a}';
+$string['nextsteps:added'] = 'Přidáno do tvého studijního plánu.';
+$string['nextsteps:dismiss'] = 'Zamítnout';
+$string['nextsteps:dismiss_aria'] = 'Zamítnout návrh: {$a}';
+$string['nextsteps:dismissed'] = 'Návrh byl zamítnut. Tvůj studijní plán se nezměnil.';
+$string['nextsteps:failed'] = 'Nepodařilo se to uložit. Zkus to prosím znovu.';
+$string['nextsteps:unavailable'] = 'Navrhované další kroky tu nejsou k dispozici.';
+$string['settings:quiz_next_steps_enabled'] = 'Navrhovat další kroky po procvičovacím kvízu';
+$string['settings:quiz_next_steps_enabled_desc'] = 'Ve výchozím nastavení zapnuto a zobrazuje se jen v kurzech, kde je zapnuto sledování zvládnutí. Souhrn procvičovacího kvízu ukazuje až tři další kroky vybrané z otázek, které student zodpověděl špatně; každý je odkazem na aktivitu v kurzu, kterou může student hned otevřít, s krátkým důvodem. Když je kvíz příliš krátký na to, aby na něco ukázal, nebo žádná aktivita, kterou může student otevřít, neodpovídá, zobrazí se jedna obecná možnost opakování bez názvu tématu. Když jsou zapnuty studijní plány, mohou studenti krok přidat do svého plánu nebo ho zamítnout. [[tutorshort]] to nikdy nezobrazuje během hodnoceného pokusu o kvíz a nepoužívá žádné uložené cíle, studijní profil ani poznámky paměti.';

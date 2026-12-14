@@ -3771,3 +3771,23 @@ $string['personalization:source_memory'] = 'nota memori';
 $string['personalization:manage'] = 'Urus maklumat tersimpan';
 
 $string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'Sama ada mesej dihantar semasa pemperibadian tersimpan dijeda, supaya ia tidak pernah digunakan untuk membina profil pembelajaran.';
+
+$string['nextsteps:heading'] = 'Langkah seterusnya yang dicadangkan';
+$string['nextsteps:review_label'] = 'Ulang kaji {$a}';
+$string['nextsteps:reason_quiz'] = 'Dalam kuiz ini anda tersilap {$a->missed} daripada {$a->asked} soalan tentang "{$a->objective}".';
+$string['nextsteps:reason_backed'] = 'Dalam kuiz ini anda tersilap {$a->missed} daripada {$a->asked} soalan tentang "{$a->objective}", dan latihan anda sebelum ini tentangnya belum mencapai penguasaan.';
+$string['nextsteps:why'] = 'Mengapa ini:';
+$string['nextsteps:general_label'] = 'Ulang kaji umum';
+$string['nextsteps:general_thin'] = 'Kuiz ini terlalu pendek untuk menunjuk kepada satu topik. Lihat semula jawapan anda di atas, kemudian cuba kuiz latihan lain.';
+$string['nextsteps:general_nolink'] = 'Tiada aktiviti kursus yang boleh anda buka sekarang yang sepadan dengan soalan ini. Lihat semula jawapan anda di atas, kemudian cuba kuiz latihan lain.';
+$string['nextsteps:practice'] = 'Kuiz latihan baharu';
+$string['nextsteps:add'] = 'Tambah pada pelan pembelajaran saya';
+$string['nextsteps:add_aria'] = 'Tambah pada pelan pembelajaran saya: {$a}';
+$string['nextsteps:added'] = 'Ditambah pada pelan pembelajaran anda.';
+$string['nextsteps:dismiss'] = 'Ketepikan';
+$string['nextsteps:dismiss_aria'] = 'Ketepikan cadangan: {$a}';
+$string['nextsteps:dismissed'] = 'Cadangan diketepikan. Pelan pembelajaran anda tidak berubah.';
+$string['nextsteps:failed'] = 'Tidak dapat menyimpannya. Sila cuba lagi.';
+$string['nextsteps:unavailable'] = 'Langkah seterusnya yang dicadangkan tidak tersedia di sini.';
+$string['settings:quiz_next_steps_enabled'] = 'Cadangkan langkah seterusnya selepas kuiz latihan';
+$string['settings:quiz_next_steps_enabled_desc'] = 'Dihidupkan secara lalai, dan hanya dipaparkan dalam kursus yang penjejakan penguasaannya dihidupkan. Ringkasan kuiz latihan memaparkan sehingga tiga langkah seterusnya yang dipilih daripada soalan yang tersilap dijawab oleh pelajar, setiap satu ialah pautan ke aktiviti kursus yang boleh dibuka pelajar sekarang, dengan sebab ringkas. Apabila kuiz terlalu pendek untuk menunjuk ke mana-mana, atau tiada aktiviti yang boleh dibuka pelajar yang sepadan, ia memaparkan satu pilihan ulang kaji umum tanpa menamakan sebarang topik. Apabila pelan pembelajaran dihidupkan, pelajar boleh menambah satu langkah pada pelan mereka atau mengetepikannya. [[tutorshort]] tidak pernah memaparkan ini semasa percubaan kuiz bergred, dan tidak menggunakan matlamat tersimpan, profil pembelajaran atau nota memori.';

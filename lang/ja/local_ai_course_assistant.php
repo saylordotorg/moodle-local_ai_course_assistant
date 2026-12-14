@@ -3726,3 +3726,23 @@ $string['personalization:source_memory'] = 'メモリノート';
 $string['personalization:manage'] = '保存済みの情報を管理';
 
 $string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = '保存済みパーソナライズが一時停止中にメッセージが送信されたかどうか。該当するメッセージは学習プロフィールの作成には一切使用されません。';
+
+$string['nextsteps:heading'] = 'おすすめの次のステップ';
+$string['nextsteps:review_label'] = '{$a}を復習する';
+$string['nextsteps:reason_quiz'] = 'このクイズでは、「{$a->objective}」について{$a->asked}問中{$a->missed}問間違えました。';
+$string['nextsteps:reason_backed'] = 'このクイズでは、「{$a->objective}」について{$a->asked}問中{$a->missed}問間違えました。また、これまでの練習でもまだ習得には至っていません。';
+$string['nextsteps:why'] = '理由:';
+$string['nextsteps:general_label'] = '全体の復習';
+$string['nextsteps:general_thin'] = 'このクイズは短すぎて、1つのトピックに絞れません。上の自分の回答を見直してから、別の練習クイズに挑戦してみましょう。';
+$string['nextsteps:general_nolink'] = '今開けるコース内のアクティビティで、これらの問題に合うものはありません。上の自分の回答を見直してから、別の練習クイズに挑戦してみましょう。';
+$string['nextsteps:practice'] = '新しい練習クイズ';
+$string['nextsteps:add'] = '学習計画に追加';
+$string['nextsteps:add_aria'] = '学習計画に追加: {$a}';
+$string['nextsteps:added'] = '学習計画に追加しました。';
+$string['nextsteps:dismiss'] = '閉じる';
+$string['nextsteps:dismiss_aria'] = '提案を閉じる: {$a}';
+$string['nextsteps:dismissed'] = '提案を閉じました。学習計画は変わっていません。';
+$string['nextsteps:failed'] = '保存できませんでした。もう一度お試しください。';
+$string['nextsteps:unavailable'] = 'おすすめの次のステップはここでは利用できません。';
+$string['settings:quiz_next_steps_enabled'] = '練習クイズの後に次のステップを提案する';
+$string['settings:quiz_next_steps_enabled_desc'] = 'デフォルトでオンで、習得度の追跡がオンのコースでのみ表示されます。練習クイズの要約には、学習者が間違えた問題から選んだ次のステップが最大3つ表示され、それぞれ学習者が今開けるコースのアクティビティへのリンクと短い理由が付きます。クイズが短すぎて絞り込めない場合や、学習者が開けるアクティビティに合うものがない場合は、トピック名を示さずに全体の復習オプションを1つ表示します。学習計画がオンの場合、学習者はステップを計画に追加することも、閉じることもできます。[[tutorshort]]は、成績評価対象のクイズの受験中にはこれを表示せず、保存された目標、学習プロフィール、メモリノートも使用しません。';

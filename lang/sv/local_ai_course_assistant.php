@@ -3727,3 +3727,23 @@ $string['personalization:source_memory'] = 'minnesanteckningar';
 $string['personalization:manage'] = 'Hantera sparad information';
 
 $string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'Om meddelandet skickades medan sparad personalisering var pausad, så att det aldrig används för att bygga lärprofilen.';
+
+$string['nextsteps:heading'] = 'Föreslagna nästa steg';
+$string['nextsteps:review_label'] = 'Repetera {$a}';
+$string['nextsteps:reason_quiz'] = 'I den här quizen svarade du fel på {$a->missed} av {$a->asked} frågor om "{$a->objective}".';
+$string['nextsteps:reason_backed'] = 'I den här quizen svarade du fel på {$a->missed} av {$a->asked} frågor om "{$a->objective}", och din tidigare övning på det har ännu inte nått färdighet.';
+$string['nextsteps:why'] = 'Varför detta:';
+$string['nextsteps:general_label'] = 'Allmän repetition';
+$string['nextsteps:general_thin'] = 'Den här quizen är för kort för att peka på ett enda ämne. Titta igenom dina svar ovan och prova sedan en ny övningsquiz.';
+$string['nextsteps:general_nolink'] = 'Ingen kursaktivitet som du kan öppna just nu passar de här frågorna. Titta igenom dina svar ovan och prova sedan en ny övningsquiz.';
+$string['nextsteps:practice'] = 'Ny övningsquiz';
+$string['nextsteps:add'] = 'Lägg till i min studieplan';
+$string['nextsteps:add_aria'] = 'Lägg till i min studieplan: {$a}';
+$string['nextsteps:added'] = 'Tillagt i din studieplan.';
+$string['nextsteps:dismiss'] = 'Avvisa';
+$string['nextsteps:dismiss_aria'] = 'Avvisa förslag: {$a}';
+$string['nextsteps:dismissed'] = 'Förslaget avvisades. Din studieplan har inte ändrats.';
+$string['nextsteps:failed'] = 'Det gick inte att spara. Försök igen.';
+$string['nextsteps:unavailable'] = 'Föreslagna nästa steg är inte tillgängliga här.';
+$string['settings:quiz_next_steps_enabled'] = 'Föreslå nästa steg efter en övningsquiz';
+$string['settings:quiz_next_steps_enabled_desc'] = 'På som standard och visas bara i kurser där spårning av färdighetsnivå är på. Sammanfattningen av övningsquizen visar upp till tre nästa steg som väljs bland de frågor som den studerande svarade fel på, vart och ett en länk till en kursaktivitet som den studerande kan öppna nu, med en kort anledning. När quizen är för kort för att peka någonstans, eller ingen aktivitet som den studerande kan öppna passar, visas ett allmänt repetitionsalternativ utan att något ämne nämns. När studieplaner är på kan studerande lägga till ett steg i sin plan eller avvisa det. [[tutorshort]] visar aldrig detta under ett betygsatt quizförsök och använder inga sparade mål, ingen inlärningsprofil och inga minnesanteckningar.';

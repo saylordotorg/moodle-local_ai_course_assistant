@@ -3729,3 +3729,23 @@ $string['personalization:source_memory'] = 'hafıza notları';
 $string['personalization:manage'] = 'Kayıtlı bilgileri yönet';
 
 $string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'İletinin kayıtlı kişiselleştirme duraklatılmışken gönderilip gönderilmediği; böylece öğrenme profilini oluşturmak için asla kullanılmaz.';
+
+$string['nextsteps:heading'] = 'Önerilen sonraki adımlar';
+$string['nextsteps:review_label'] = '{$a} konusunu tekrar et';
+$string['nextsteps:reason_quiz'] = 'Bu testte "{$a->objective}" konusunda {$a->asked} sorudan {$a->missed} tanesini yanlış yaptın.';
+$string['nextsteps:reason_backed'] = 'Bu testte "{$a->objective}" konusunda {$a->asked} sorudan {$a->missed} tanesini yanlış yaptın ve bu konudaki önceki alıştırmaların henüz yetkinliğe ulaşmadı.';
+$string['nextsteps:why'] = 'Neden bu:';
+$string['nextsteps:general_label'] = 'Genel tekrar';
+$string['nextsteps:general_thin'] = 'Bu test tek bir konuyu işaret edemeyecek kadar kısa. Yukarıdaki cevaplarına bir daha göz at, sonra başka bir alıştırma testi dene.';
+$string['nextsteps:general_nolink'] = 'Şu anda açabileceğin ve bu sorulara uyan bir kurs etkinliği yok. Yukarıdaki cevaplarına bir daha göz at, sonra başka bir alıştırma testi dene.';
+$string['nextsteps:practice'] = 'Yeni alıştırma testi';
+$string['nextsteps:add'] = 'Çalışma planıma ekle';
+$string['nextsteps:add_aria'] = 'Çalışma planıma ekle: {$a}';
+$string['nextsteps:added'] = 'Çalışma planına eklendi.';
+$string['nextsteps:dismiss'] = 'Yoksay';
+$string['nextsteps:dismiss_aria'] = 'Öneriyi yoksay: {$a}';
+$string['nextsteps:dismissed'] = 'Öneri yoksayıldı. Çalışma planın değişmedi.';
+$string['nextsteps:failed'] = 'Bu kaydedilemedi. Lütfen tekrar dene.';
+$string['nextsteps:unavailable'] = 'Önerilen sonraki adımlar burada kullanılamıyor.';
+$string['settings:quiz_next_steps_enabled'] = 'Alıştırma testinden sonra sonraki adımları öner';
+$string['settings:quiz_next_steps_enabled_desc'] = 'Varsayılan olarak açıktır ve yalnızca yetkinlik takibinin açık olduğu kurslarda gösterilir. Alıştırma testi özeti, öğrencinin yanlış yaptığı sorulardan seçilen en fazla üç sonraki adımı gösterir; her biri öğrencinin şimdi açabileceği bir kurs etkinliğine bağlantıdır ve kısa bir gerekçe içerir. Test herhangi bir yeri işaret edemeyecek kadar kısaysa ya da öğrencinin açabileceği hiçbir etkinlik uymuyorsa, konu belirtmeden tek bir genel tekrar seçeneği gösterir. Çalışma planları açıkken öğrenciler bir adımı planlarına ekleyebilir veya yoksayabilir. [[tutorshort]] bunu notlandırılan bir test denemesi sırasında asla göstermez ve kayıtlı hedefleri, öğrenme profilini veya bellek notlarını kullanmaz.';

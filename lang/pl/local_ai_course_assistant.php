@@ -3728,3 +3728,23 @@ $string['personalization:source_memory'] = 'notatki pamięci';
 $string['personalization:manage'] = 'Zarządzaj zapisanymi informacjami';
 
 $string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'Czy wiadomość wysłano, gdy zapisana personalizacja była wstrzymana, dzięki czemu nigdy nie służy do budowania profilu nauki.';
+
+$string['nextsteps:heading'] = 'Proponowane kolejne kroki';
+$string['nextsteps:review_label'] = 'Powtórz: {$a}';
+$string['nextsteps:reason_quiz'] = 'W tym quizie z zakresu „{$a->objective}” błędnie odpowiedziano na {$a->missed} z {$a->asked} pytań.';
+$string['nextsteps:reason_backed'] = 'W tym quizie z zakresu „{$a->objective}” błędnie odpowiedziano na {$a->missed} z {$a->asked} pytań, a Twoje wcześniejsze ćwiczenia z tego tematu nie osiągnęły jeszcze opanowania.';
+$string['nextsteps:why'] = 'Dlaczego to:';
+$string['nextsteps:general_label'] = 'Ogólne powtórzenie';
+$string['nextsteps:general_thin'] = 'Ten quiz jest zbyt krótki, żeby wskazać jeden temat. Przejrzyj swoje odpowiedzi powyżej, a potem spróbuj kolejnego quizu ćwiczeniowego.';
+$string['nextsteps:general_nolink'] = 'Żadna aktywność kursu, którą możesz teraz otworzyć, nie pasuje do tych pytań. Przejrzyj swoje odpowiedzi powyżej, a potem spróbuj kolejnego quizu ćwiczeniowego.';
+$string['nextsteps:practice'] = 'Nowy quiz ćwiczeniowy';
+$string['nextsteps:add'] = 'Dodaj do mojego planu nauki';
+$string['nextsteps:add_aria'] = 'Dodaj do mojego planu nauki: {$a}';
+$string['nextsteps:added'] = 'Dodano do Twojego planu nauki.';
+$string['nextsteps:dismiss'] = 'Odrzuć';
+$string['nextsteps:dismiss_aria'] = 'Odrzuć sugestię: {$a}';
+$string['nextsteps:dismissed'] = 'Sugestia odrzucona. Twój plan nauki się nie zmienił.';
+$string['nextsteps:failed'] = 'Nie udało się tego zapisać. Spróbuj ponownie.';
+$string['nextsteps:unavailable'] = 'Proponowane kolejne kroki nie są tutaj dostępne.';
+$string['settings:quiz_next_steps_enabled'] = 'Proponuj kolejne kroki po quizie ćwiczeniowym';
+$string['settings:quiz_next_steps_enabled_desc'] = 'Domyślnie włączone i widoczne tylko w kursach, w których włączone jest śledzenie opanowania. Podsumowanie quizu ćwiczeniowego pokazuje do trzech kolejnych kroków wybranych spośród pytań, w których uczący się się pomylił, każdy jako link do aktywności kursu, którą uczący się może teraz otworzyć, z krótkim uzasadnieniem. Gdy quiz jest zbyt krótki, żeby na cokolwiek wskazać, albo żadna aktywność możliwa do otwarcia przez uczącego się nie pasuje, pokazuje jedną ogólną opcję powtórzenia bez wskazywania tematu. Gdy plany nauki są włączone, uczący się mogą dodać krok do swojego planu lub go odrzucić. [[tutorshort]] nigdy nie pokazuje tego podczas oceniane próby quizu i nie używa zapisanych celów, profilu uczenia się ani notatek pamięci.';

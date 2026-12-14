@@ -144,9 +144,15 @@ class analytics {
         $escalations = $DB->count_records_sql($sql, $params);
 
         // Students with study plans.
+        // 8.6.0 (#382): only plans with hours. "Add to my study plan" in a practice-quiz summary can create a plan
+        // with no hours, and a learner who only saved a step has not made a study plan.
         $studyplans = $sitewide
-            ? $DB->count_records('local_ai_course_assistant_plans')
-            : $DB->count_records('local_ai_course_assistant_plans', ['courseid' => $courseid]);
+            ? $DB->count_records_select('local_ai_course_assistant_plans', 'hours_per_week > 0')
+            : $DB->count_records_select(
+                'local_ai_course_assistant_plans',
+                'courseid = :courseid AND hours_per_week > 0',
+                ['courseid' => $courseid]
+            );
 
         return [
             'total_conversations' => $totalconvs,

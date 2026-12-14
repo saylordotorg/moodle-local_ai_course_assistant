@@ -3780,3 +3780,23 @@ $string['personalization:source_memory'] = 'catatan memori';
 $string['personalization:manage'] = 'Kelola informasi tersimpan';
 
 $string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'Apakah pesan dikirim saat personalisasi tersimpan dijeda, sehingga tidak pernah digunakan untuk membangun profil belajar.';
+
+$string['nextsteps:heading'] = 'Langkah berikutnya yang disarankan';
+$string['nextsteps:review_label'] = 'Tinjau {$a}';
+$string['nextsteps:reason_quiz'] = 'Di kuis ini kamu salah {$a->missed} dari {$a->asked} soal tentang "{$a->objective}".';
+$string['nextsteps:reason_backed'] = 'Di kuis ini kamu salah {$a->missed} dari {$a->asked} soal tentang "{$a->objective}", dan latihanmu sebelumnya tentang topik itu belum mencapai penguasaan.';
+$string['nextsteps:why'] = 'Mengapa ini:';
+$string['nextsteps:general_label'] = 'Tinjauan umum';
+$string['nextsteps:general_thin'] = 'Kuis ini terlalu pendek untuk menunjuk ke satu topik. Lihat kembali jawabanmu di atas, lalu coba kuis latihan lain.';
+$string['nextsteps:general_nolink'] = 'Tidak ada aktivitas kursus yang bisa kamu buka saat ini yang cocok dengan soal-soal ini. Lihat kembali jawabanmu di atas, lalu coba kuis latihan lain.';
+$string['nextsteps:practice'] = 'Kuis latihan baru';
+$string['nextsteps:add'] = 'Tambahkan ke rencana belajarku';
+$string['nextsteps:add_aria'] = 'Tambahkan ke rencana belajarku: {$a}';
+$string['nextsteps:added'] = 'Ditambahkan ke rencana belajarmu.';
+$string['nextsteps:dismiss'] = 'Abaikan';
+$string['nextsteps:dismiss_aria'] = 'Abaikan saran: {$a}';
+$string['nextsteps:dismissed'] = 'Saran diabaikan. Rencana belajarmu tidak berubah.';
+$string['nextsteps:failed'] = 'Tidak dapat menyimpannya. Silakan coba lagi.';
+$string['nextsteps:unavailable'] = 'Langkah berikutnya yang disarankan tidak tersedia di sini.';
+$string['settings:quiz_next_steps_enabled'] = 'Sarankan langkah berikutnya setelah kuis latihan';
+$string['settings:quiz_next_steps_enabled_desc'] = 'Aktif secara default, dan hanya ditampilkan di kursus yang pelacakan penguasaannya aktif. Ringkasan kuis latihan menampilkan hingga tiga langkah berikutnya yang dipilih dari soal-soal yang salah dijawab pelajar, masing-masing berupa tautan ke aktivitas kursus yang bisa langsung dibuka pelajar, disertai alasan singkat. Jika kuis terlalu pendek untuk menunjuk ke mana pun, atau tidak ada aktivitas yang bisa dibuka pelajar yang cocok, kuis menampilkan satu opsi tinjauan umum tanpa menyebut topik. Dengan rencana belajar aktif, pelajar bisa menambahkan satu langkah ke rencananya atau mengabaikannya. [[tutorshort]] tidak pernah menampilkan ini saat percobaan kuis bernilai, dan tidak menggunakan tujuan tersimpan, profil belajar, atau catatan memori.';

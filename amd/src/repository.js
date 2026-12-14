@@ -79,6 +79,41 @@ define(['core/ajax'], function(Ajax) {
     };
 
     /**
+     * Suggested next steps for a finished practice quiz (8.6.0, #382).
+     *
+     * @param {number} courseid
+     * @param {Array} results [{objectiveid, correct}] one per answered question
+     * @returns {Promise}
+     */
+    const getQuizNextSteps = function(courseid, results) {
+        return Ajax.call([{
+            methodname: 'local_ai_course_assistant_get_quiz_next_steps',
+            args: {courseid: courseid, results: results || []},
+        }])[0];
+    };
+
+    /**
+     * Add a suggested next step to the learner's own study plan, or dismiss it (8.6.0, #382).
+     *
+     * @param {number} courseid
+     * @param {Object} action {objectiveid, cmid, token}
+     * @param {string} response 'add' or 'dismiss'
+     * @returns {Promise}
+     */
+    const respondQuizNextStep = function(courseid, action, response) {
+        return Ajax.call([{
+            methodname: 'local_ai_course_assistant_respond_quiz_next_step',
+            args: {
+                courseid: courseid,
+                objectiveid: action.objectiveid,
+                cmid: action.cmid,
+                token: action.token,
+                response: response,
+            },
+        }])[0];
+    };
+
+    /**
      * Get client-side config.
      *
      * @param {number} courseid
@@ -588,6 +623,8 @@ define(['core/ajax'], function(Ajax) {
         getHistory: getHistory,
         clearHistory: clearHistory,
         setPersonalizationPause: setPersonalizationPause,
+        getQuizNextSteps: getQuizNextSteps,
+        respondQuizNextStep: respondQuizNextStep,
         getConfig: getConfig,
         updateStudyPlan: updateStudyPlan,
         getStudyPlan: getStudyPlan,

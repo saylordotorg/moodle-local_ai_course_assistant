@@ -139,7 +139,7 @@ final class settings_layout_map {
                     'essay_feedback_enabled'
                 ]],
                 ['existing', 'mastery_heading', [
-                    'objectives_admin_link', 'crossmastery_enabled', 'mastery_starter_enabled',
+                    'objectives_admin_link', 'crossmastery_enabled', 'mastery_starter_enabled', 'quiz_next_steps_enabled',
                     'program_path_enabled', 'learning_path_enabled', 'mastery_threshold',
                     'outcomes_benchmark_default', 'outcomes_panel_enabled', 'mastery_window',
                     'learning_path_mastery_threshold', 'mastery_decay_enabled',

@@ -3728,3 +3728,23 @@ $string['personalization:source_memory'] = 'Gedächtnisnotizen';
 $string['personalization:manage'] = 'Gespeicherte Informationen verwalten';
 
 $string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'Ob die Nachricht gesendet wurde, während die gespeicherte Personalisierung pausiert war, und deshalb nie zum Aufbau des Lernprofils verwendet wird.';
+
+$string['nextsteps:heading'] = 'Vorgeschlagene nächste Schritte';
+$string['nextsteps:review_label'] = '{$a} wiederholen';
+$string['nextsteps:reason_quiz'] = 'In diesem Quiz hast du {$a->missed} von {$a->asked} Fragen zu „{$a->objective}“ falsch beantwortet.';
+$string['nextsteps:reason_backed'] = 'In diesem Quiz hast du {$a->missed} von {$a->asked} Fragen zu „{$a->objective}“ falsch beantwortet, und deine bisherige Übung dazu hat die Beherrschung noch nicht erreicht.';
+$string['nextsteps:why'] = 'Warum das:';
+$string['nextsteps:general_label'] = 'Allgemeine Wiederholung';
+$string['nextsteps:general_thin'] = 'Dieses Quiz ist zu kurz, um auf ein einzelnes Thema zu verweisen. Sieh dir oben deine Antworten noch einmal an und probiere dann ein weiteres Übungsquiz.';
+$string['nextsteps:general_nolink'] = 'Zu diesen Fragen passt gerade keine Kursaktivität, die du öffnen kannst. Sieh dir oben deine Antworten noch einmal an und probiere dann ein weiteres Übungsquiz.';
+$string['nextsteps:practice'] = 'Neues Übungsquiz';
+$string['nextsteps:add'] = 'Zu meinem Lernplan hinzufügen';
+$string['nextsteps:add_aria'] = 'Zu meinem Lernplan hinzufügen: {$a}';
+$string['nextsteps:added'] = 'Zu deinem Lernplan hinzugefügt.';
+$string['nextsteps:dismiss'] = 'Verwerfen';
+$string['nextsteps:dismiss_aria'] = 'Vorschlag verwerfen: {$a}';
+$string['nextsteps:dismissed'] = 'Vorschlag verworfen. Dein Lernplan hat sich nicht geändert.';
+$string['nextsteps:failed'] = 'Das konnte nicht gespeichert werden. Bitte versuche es erneut.';
+$string['nextsteps:unavailable'] = 'Vorgeschlagene nächste Schritte sind hier nicht verfügbar.';
+$string['settings:quiz_next_steps_enabled'] = 'Nach einem Übungsquiz nächste Schritte vorschlagen';
+$string['settings:quiz_next_steps_enabled_desc'] = 'Standardmäßig aktiviert und nur in Kursen sichtbar, in denen die Lernstandserfassung aktiviert ist. Die Zusammenfassung des Übungsquiz zeigt bis zu drei nächste Schritte, die aus den falsch beantworteten Fragen der lernenden Person ausgewählt werden, jeweils als Link zu einer Kursaktivität, die sie jetzt öffnen kann, mit einer kurzen Begründung. Ist das Quiz zu kurz, um irgendwohin zu verweisen, oder passt keine Aktivität, die die lernende Person öffnen kann, wird eine allgemeine Wiederholungsoption ohne Themenangabe angezeigt. Bei aktivierten Lernplänen können Lernende einen Schritt zu ihrem Plan hinzufügen oder verwerfen. [[tutorshort]] zeigt das nie während eines bewerteten Quizversuchs und verwendet keine gespeicherten Ziele, kein Lernprofil und keine Gedächtnisnotizen.';

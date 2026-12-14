@@ -3726,3 +3726,23 @@ $string['personalization:source_memory'] = '메모리 노트';
 $string['personalization:manage'] = '저장된 정보 관리';
 
 $string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = '저장된 개인화가 일시중지된 동안 메시지가 전송되었는지 여부로, 이 메시지는 학습 프로필을 만드는 데 사용되지 않습니다.';
+
+$string['nextsteps:heading'] = '추천 다음 단계';
+$string['nextsteps:review_label'] = '{$a} 복습하기';
+$string['nextsteps:reason_quiz'] = '이번 퀴즈에서 "{$a->objective}"에 대한 {$a->asked}문제 중 {$a->missed}문제를 틀렸어요.';
+$string['nextsteps:reason_backed'] = '이번 퀴즈에서 "{$a->objective}"에 대한 {$a->asked}문제 중 {$a->missed}문제를 틀렸고, 이전에 연습한 내용도 아직 숙달에 이르지 못했어요.';
+$string['nextsteps:why'] = '이유:';
+$string['nextsteps:general_label'] = '전체 복습';
+$string['nextsteps:general_thin'] = '이 퀴즈는 너무 짧아서 한 가지 주제를 짚어 내기 어려워요. 위의 답안을 다시 살펴본 뒤 다른 연습 퀴즈를 풀어 보세요.';
+$string['nextsteps:general_nolink'] = '지금 열 수 있는 과정 활동 중에는 이 문제들과 맞는 것이 없어요. 위의 답안을 다시 살펴본 뒤 다른 연습 퀴즈를 풀어 보세요.';
+$string['nextsteps:practice'] = '새 연습 퀴즈';
+$string['nextsteps:add'] = '내 학습 계획에 추가';
+$string['nextsteps:add_aria'] = '내 학습 계획에 추가: {$a}';
+$string['nextsteps:added'] = '학습 계획에 추가했어요.';
+$string['nextsteps:dismiss'] = '닫기';
+$string['nextsteps:dismiss_aria'] = '제안 닫기: {$a}';
+$string['nextsteps:dismissed'] = '제안을 닫았어요. 학습 계획은 바뀌지 않았어요.';
+$string['nextsteps:failed'] = '저장하지 못했어요. 다시 시도해 주세요.';
+$string['nextsteps:unavailable'] = '추천 다음 단계는 여기서 사용할 수 없어요.';
+$string['settings:quiz_next_steps_enabled'] = '연습 퀴즈 후 다음 단계 제안';
+$string['settings:quiz_next_steps_enabled_desc'] = '기본적으로 켜져 있으며, 숙달도 추적이 켜진 과정에서만 표시됩니다. 연습 퀴즈 요약에는 학습자가 틀린 문제 중에서 고른 다음 단계가 최대 세 개 표시되며, 각각 학습자가 지금 열 수 있는 과정 활동으로 가는 링크와 짧은 이유가 함께 나옵니다. 퀴즈가 너무 짧아서 가리킬 곳이 없거나 학습자가 열 수 있는 활동 중 맞는 것이 없으면, 주제를 밝히지 않고 일반 복습 옵션 하나를 표시합니다. 학습 계획이 켜져 있으면 학습자는 단계를 자신의 계획에 추가하거나 닫을 수 있습니다. [[tutorshort]]은 점수가 반영되는 퀴즈 응시 중에는 이를 절대 표시하지 않으며, 저장된 목표, 학습 프로필, 메모리 노트도 사용하지 않습니다.';

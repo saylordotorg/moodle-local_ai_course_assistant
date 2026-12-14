@@ -3772,3 +3772,23 @@ $string['personalization:source_memory'] = 'qoraallada xusuusta';
 $string['personalization:manage'] = 'Maaree xogta la keydiyay';
 
 $string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'Haddii fariinta la diray inta shaqsiyeynta la keydiyay la hakiyay, si aan marnaba loogu isticmaalin dhismaha xogta waxbarashada.';
+
+$string['nextsteps:heading'] = 'Tallaabooyinka xiga ee la soo jeediyay';
+$string['nextsteps:review_label'] = 'Dib u eeg {$a}';
+$string['nextsteps:reason_quiz'] = 'Imtixaankan waxaad ka khaldantay {$a->missed} ka mid ah {$a->asked} su\'aalood ee ku saabsan "{$a->objective}".';
+$string['nextsteps:reason_backed'] = 'Imtixaankan waxaad ka khaldantay {$a->missed} ka mid ah {$a->asked} su\'aalood ee ku saabsan "{$a->objective}", tababarkaagii hore ee ku saabsanaana wali ma gaarin aqoonta buuxda.';
+$string['nextsteps:why'] = 'Maxaa loo soo jeediyay:';
+$string['nextsteps:general_label'] = 'Dib u eegis guud';
+$string['nextsteps:general_thin'] = 'Imtixaankan aad buu u gaaban yahay si uu u tilmaamo hal mawduuc. Dib u eeg jawaabahaaga kor ku xusan, ka dibna isku day imtixaan tababar oo kale.';
+$string['nextsteps:general_nolink'] = 'Hadda ma jiro wax-qabad koorso ah oo aad furi karto oo la mid ah su\'aalahan. Dib u eeg jawaabahaaga kor ku xusan, ka dibna isku day imtixaan tababar oo kale.';
+$string['nextsteps:practice'] = 'Imtixaan tababar oo cusub';
+$string['nextsteps:add'] = 'Ku dar qorshahayga barashada';
+$string['nextsteps:add_aria'] = 'Ku dar qorshahayga barashada: {$a}';
+$string['nextsteps:added'] = 'Waxaa lagu daray qorshahaaga barashada.';
+$string['nextsteps:dismiss'] = 'Iska daa';
+$string['nextsteps:dismiss_aria'] = 'Iska daa soo jeedinta: {$a}';
+$string['nextsteps:dismissed'] = 'Soo jeedinta waa laga tagay. Qorshahaaga barashada isma beddelin.';
+$string['nextsteps:failed'] = 'Taas lama keydin karin. Fadlan mar kale isku day.';
+$string['nextsteps:unavailable'] = 'Tallaabooyinka xiga ee la soo jeediyay halkan kuma jiraan.';
+$string['settings:quiz_next_steps_enabled'] = 'Soo jeedi tallaabooyinka xiga ka dib imtixaan tababar';
+$string['settings:quiz_next_steps_enabled_desc'] = 'Si caadi ah ayuu u shaqeeyaa, waxaana lagu muujiyaa oo keliya koorsooyinka raadraaca aqoonta uu ku shaqeeyo. Soo koobidda imtixaanka tababarku waxay muujisaa ilaa saddex tallaabo oo xiga oo laga doortay su\'aalaha ardaygu ka khaldamay, mid walbana waa xiriir u yeera wax-qabad koorso ah oo ardaygu hadda furi karo, iyo sabab gaaban. Marka imtixaanku aad u gaaban yahay si uu meel u tilmaamo, ama aanay jirin wax-qabad ardaygu furi karo oo ku habboon, waxay muujisaa hal doorasho dib-u-eegis guud iyadoo aan magacaabin mawduuc. Marka qorshayaasha barashada la furo, ardaydu waxay ku dari karaan tallaabo qorshahooda ama way iska dayn karaan. [[tutorshort]] marnaba kuma muujiyo tan isku-day imtixaan lagu darajeeyo, mana isticmaalo yoolal la keydiyay, astaan barasho ama xusuus qoraalo.';

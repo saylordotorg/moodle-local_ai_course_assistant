@@ -3728,3 +3728,23 @@ $string['personalization:source_memory'] = 'hukommelsesnoter';
 $string['personalization:manage'] = 'Administrer gemte oplysninger';
 
 $string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'Om beskeden blev sendt, mens gemt personalisering var sat på pause, så den aldrig bruges til at opbygge læringsprofilen.';
+
+$string['nextsteps:heading'] = 'Foreslåede næste skridt';
+$string['nextsteps:review_label'] = 'Gennemgå {$a}';
+$string['nextsteps:reason_quiz'] = 'I denne quiz svarede du forkert på {$a->missed} af {$a->asked} spørgsmål om "{$a->objective}".';
+$string['nextsteps:reason_backed'] = 'I denne quiz svarede du forkert på {$a->missed} af {$a->asked} spørgsmål om "{$a->objective}", og din tidligere øvelse i det har endnu ikke nået beherskelse.';
+$string['nextsteps:why'] = 'Hvorfor dette:';
+$string['nextsteps:general_label'] = 'Generel gennemgang';
+$string['nextsteps:general_thin'] = 'Denne quiz er for kort til at pege på ét emne. Se dine svar ovenfor igennem, og prøv så en ny øvequiz.';
+$string['nextsteps:general_nolink'] = 'Ingen kursusaktivitet, du kan åbne lige nu, passer til disse spørgsmål. Se dine svar ovenfor igennem, og prøv så en ny øvequiz.';
+$string['nextsteps:practice'] = 'Ny øvequiz';
+$string['nextsteps:add'] = 'Føj til min studieplan';
+$string['nextsteps:add_aria'] = 'Føj til min studieplan: {$a}';
+$string['nextsteps:added'] = 'Føjet til din studieplan.';
+$string['nextsteps:dismiss'] = 'Afvis';
+$string['nextsteps:dismiss_aria'] = 'Afvis forslag: {$a}';
+$string['nextsteps:dismissed'] = 'Forslaget er afvist. Din studieplan er uændret.';
+$string['nextsteps:failed'] = 'Det kunne ikke gemmes. Prøv igen.';
+$string['nextsteps:unavailable'] = 'Foreslåede næste skridt er ikke tilgængelige her.';
+$string['settings:quiz_next_steps_enabled'] = 'Foreslå næste skridt efter en øvequiz';
+$string['settings:quiz_next_steps_enabled_desc'] = 'Slået til som standard og vises kun i kurser, hvor sporing af beherskelse er slået til. Resumeet af øvequizzen viser op til tre næste skridt valgt ud fra de spørgsmål, den lærende svarede forkert på, hver et link til en kursusaktivitet, som den lærende kan åbne nu, med en kort begrundelse. Når quizzen er for kort til at pege nogen steder hen, eller ingen aktivitet, den lærende kan åbne, passer, vises der én generel gennemgangsmulighed uden at nævne noget emne. Når studieplaner er slået til, kan lærende føje et skridt til deres plan eller afvise det. [[tutorshort]] viser aldrig dette under et bedømt quizforsøg og bruger ingen gemte mål, læringsprofil eller hukommelsesnoter.';

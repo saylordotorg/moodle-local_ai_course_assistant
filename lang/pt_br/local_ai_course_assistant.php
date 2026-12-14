@@ -3748,3 +3748,23 @@ $string['personalization:source_memory'] = 'notas de memória';
 $string['personalization:manage'] = 'Gerenciar informações salvas';
 
 $string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'Se a mensagem foi enviada enquanto a personalização salva estava pausada, de modo que nunca seja usada para montar o perfil de aprendizagem.';
+
+$string['nextsteps:heading'] = 'Próximos passos sugeridos';
+$string['nextsteps:review_label'] = 'Revisar {$a}';
+$string['nextsteps:reason_quiz'] = 'Neste questionário você errou {$a->missed} de {$a->asked} perguntas sobre "{$a->objective}".';
+$string['nextsteps:reason_backed'] = 'Neste questionário você errou {$a->missed} de {$a->asked} perguntas sobre "{$a->objective}", e sua prática anterior nesse tema ainda não alcançou o domínio.';
+$string['nextsteps:why'] = 'Por que isso:';
+$string['nextsteps:general_label'] = 'Revisão geral';
+$string['nextsteps:general_thin'] = 'Este questionário é curto demais para apontar um único tópico. Revise suas respostas acima e depois tente outro questionário de prática.';
+$string['nextsteps:general_nolink'] = 'Nenhuma atividade do curso que você possa abrir agora corresponde a essas perguntas. Revise suas respostas acima e depois tente outro questionário de prática.';
+$string['nextsteps:practice'] = 'Novo questionário de prática';
+$string['nextsteps:add'] = 'Adicionar ao meu plano de estudos';
+$string['nextsteps:add_aria'] = 'Adicionar ao meu plano de estudos: {$a}';
+$string['nextsteps:added'] = 'Adicionado ao seu plano de estudos.';
+$string['nextsteps:dismiss'] = 'Dispensar';
+$string['nextsteps:dismiss_aria'] = 'Dispensar sugestão: {$a}';
+$string['nextsteps:dismissed'] = 'Sugestão dispensada. Seu plano de estudos não mudou.';
+$string['nextsteps:failed'] = 'Não foi possível salvar. Tente novamente.';
+$string['nextsteps:unavailable'] = 'Os próximos passos sugeridos não estão disponíveis aqui.';
+$string['settings:quiz_next_steps_enabled'] = 'Sugerir próximos passos após um questionário de prática';
+$string['settings:quiz_next_steps_enabled_desc'] = 'Ativado por padrão e exibido apenas em cursos em que o acompanhamento de domínio está ativado. O resumo do questionário de prática mostra até três próximos passos escolhidos entre as perguntas que o aluno errou, cada um um link para uma atividade do curso que o aluno pode abrir agora, com um motivo curto. Quando o questionário é curto demais para apontar algo, ou nenhuma atividade que o aluno possa abrir corresponde, ele mostra uma opção de revisão geral e não cita nenhum tópico. Com os planos de estudos ativados, os alunos podem adicionar um passo ao plano ou dispensá-lo. O [[tutorshort]] nunca mostra isso durante uma tentativa de questionário avaliado e não usa metas salvas, perfil de aprendizagem nem notas de memória.';

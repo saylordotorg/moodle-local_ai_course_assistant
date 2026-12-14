@@ -3743,3 +3743,23 @@ $string['personalization:source_memory'] = 'ndetu ncheta';
 $string['personalization:manage'] = 'Jikwaa ozi echekwara';
 
 $string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'Ma e zigara ozi ahụ mgbe a kwụsịtụrụ nhazi nkeonwe echekwara, ka a ghara iji ya wulite profaịlụ mmụta.';
+
+$string['nextsteps:heading'] = 'Nzọụkwụ ndị a tụrụ aro n\'ihu';
+$string['nextsteps:review_label'] = 'Lelee {$a} ọzọ';
+$string['nextsteps:reason_quiz'] = 'N\'ajụjụ a, ị gbara {$a->missed} n\'ime ajụjụ {$a->asked} ụgha gbasara "{$a->objective}".';
+$string['nextsteps:reason_backed'] = 'N\'ajụjụ a, ị gbara {$a->missed} n\'ime ajụjụ {$a->asked} ụgha gbasara "{$a->objective}", ma omume ị mere na mbụ na ya erubeghị ọkwa ọmụma.';
+$string['nextsteps:why'] = 'Gịnị mere nke a:';
+$string['nextsteps:general_label'] = 'Nlebaghachi anya n\'ozuzu';
+$string['nextsteps:general_thin'] = 'Ajụjụ a dị mkpụmkpụ nke ukwuu ịkọwa otu isiokwu. Lelee azịza gị n\'elu, wee nwaa ajụjụ omume ọzọ.';
+$string['nextsteps:general_nolink'] = 'Enweghị ọrụ usoro ọmụmụ ọ bụla ị nwere ike ịghe ugbu a nke kwekọrọ n\'ajụjụ ndị a. Lelee azịza gị n\'elu, wee nwaa ajụjụ omume ọzọ.';
+$string['nextsteps:practice'] = 'Ajụjụ omume ọhụrụ';
+$string['nextsteps:add'] = 'Tinye ya na atụmatụ mmụta m';
+$string['nextsteps:add_aria'] = 'Tinye ya na atụmatụ mmụta m: {$a}';
+$string['nextsteps:added'] = 'E tinyere ya na atụmatụ mmụta gị.';
+$string['nextsteps:dismiss'] = 'Wepụ';
+$string['nextsteps:dismiss_aria'] = 'Wepụ aro: {$a}';
+$string['nextsteps:dismissed'] = 'E wepụrụ aro ahụ. Atụmatụ mmụta gị agbanwebeghị.';
+$string['nextsteps:failed'] = 'Enweghị ike ịchekwa nke ahụ. Biko nwaa ọzọ.';
+$string['nextsteps:unavailable'] = 'Nzọụkwụ ndị a tụrụ aro n\'ihu adịghị ebe a.';
+$string['settings:quiz_next_steps_enabled'] = 'Tụọ aro nzọụkwụ ndị ọzọ mgbe ajụjụ omume gasịrị';
+$string['settings:quiz_next_steps_enabled_desc'] = 'Ọ na-adị n\'ọrụ site na mbụ, a na-egosikwa ya naanị n\'usoro ọmụmụ ebe nsochi ọmụma na-adị n\'ọrụ. Nchịkọta ajụjụ omume na-egosi ruo nzọụkwụ atọ n\'ihu a họọrọ site n\'ajụjụ nwa akwụkwọ gbara ụgha, nke ọ bụla bụ njikọ na ọrụ usoro ọmụmụ nwa akwụkwọ nwere ike ịghe ugbu a, yana ihe ntụpọ dị mkpụmkpụ. Mgbe ajụjụ dị mkpụmkpụ nke ukwuu ịtụ ntụziaka, ma ọ bụ ọ dịghị ọrụ nwa akwụkwọ nwere ike ịghe nke kwekọrọ, ọ na-egosi otu nhọrọ nlebaghachi anya n\'ozuzu na-ekwughị isiokwu ọ bụla. Mgbe atụmatụ mmụta dị n\'ọrụ, ụmụ akwụkwọ nwere ike itinye nzọụkwụ na atụmatụ ha ma ọ bụ wepụ ya. [[tutorshort]] adịghị egosi nke a mgbe ọ bụla n\'oge nnwale ajụjụ a na-enye akara, ọ naghịkwa eji ebumnuche echekwara, profaịlụ mmụta ma ọ bụ ndetu ncheta.';

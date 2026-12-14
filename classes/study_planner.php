@@ -99,6 +99,14 @@ class study_planner {
         $existing = self::get_plan($userid, $courseid);
 
         if ($existing) {
+            // 8.6.0 (#382): suggested next steps the learner added from a practice quiz live in plan_data['actions'].
+            // A plan saved without that key (the chat's own plan writer knows nothing of it) keeps them.
+            if (!array_key_exists('actions', $plandata)) {
+                $actions = self::get_actions($existing);
+                if ($actions) {
+                    $plandata['actions'] = $actions;
+                }
+            }
             $existing->hours_per_week = $hoursperweek;
             $existing->plan_data = json_encode($plandata);
             $existing->preferred_days = $preferreddays;
@@ -149,7 +157,9 @@ class study_planner {
 
         if ($plan) {
             $context .= "\nThis student has an existing study plan:\n";
-            $context .= "- Hours per week: {$plan->hours_per_week}\n";
+            if ((float) $plan->hours_per_week > 0) {
+                $context .= "- Hours per week: {$plan->hours_per_week}\n";
+            }
             if (!empty($plan->preferred_days)) {
                 $context .= "- Preferred days: {$plan->preferred_days}\n";
             }
@@ -161,6 +171,13 @@ class study_planner {
                 $context .= "- Current schedule:\n";
                 foreach ($plandata['schedule'] as $day => $topics) {
                     $context .= "  - {$day}: {$topics}\n";
+                }
+            }
+            $saved = self::describe_actions($userid, $courseid, $plan);
+            if ($saved) {
+                $context .= "- Next steps the student saved from a practice quiz:\n";
+                foreach ($saved as $line) {
+                    $context .= "  - {$line}\n";
                 }
             }
         }
@@ -187,6 +204,117 @@ class study_planner {
         }
 
         return $context;
+    }
+
+    /**
+     * The suggested next steps saved in a plan (8.6.0, #382), oldest first.
+     *
+     * @param \stdClass|null $plan
+     * @return array<int, array{objectiveid:int, cmid:int, added:int}>
+     */
+    public static function get_actions(?\stdClass $plan): array {
+        if (!$plan || empty($plan->plan_data)) {
+            return [];
+        }
+        $data = json_decode((string) $plan->plan_data, true);
+        if (!is_array($data) || empty($data['actions']) || !is_array($data['actions'])) {
+            return [];
+        }
+        $out = [];
+        foreach ($data['actions'] as $a) {
+            if (!is_array($a)) {
+                continue;
+            }
+            $out[] = [
+                'objectiveid' => (int) ($a['objectiveid'] ?? 0),
+                'cmid' => (int) ($a['cmid'] ?? 0),
+                'added' => (int) ($a['added'] ?? 0),
+            ];
+        }
+        return $out;
+    }
+
+    /**
+     * Add a suggested next step to a learner's own plan (8.6.0, #382). Creates the plan when there is none (no hours,
+     * days or time: the learner has not planned those), leaves every other part of an existing plan as it was, and
+     * does not add the same objective and activity twice. Keeps the newest $max.
+     *
+     * Callers check ownership and access first (quiz_next_steps::respond()); this only ever writes $userid's plan.
+     *
+     * @param int $userid
+     * @param int $courseid
+     * @param array $action ['objectiveid' => int, 'cmid' => int]
+     * @param int $max
+     * @return void
+     */
+    public static function add_action(int $userid, int $courseid, array $action, int $max = 20): void {
+        global $DB;
+        $objectiveid = (int) ($action['objectiveid'] ?? 0);
+        $cmid = (int) ($action['cmid'] ?? 0);
+        $plan = self::get_plan($userid, $courseid);
+        $data = $plan ? json_decode((string) $plan->plan_data, true) : [];
+        if (!is_array($data)) {
+            $data = [];
+        }
+        $actions = self::get_actions($plan);
+        foreach ($actions as $a) {
+            if ($a['objectiveid'] === $objectiveid && $a['cmid'] === $cmid) {
+                return;
+            }
+        }
+        $actions[] = ['objectiveid' => $objectiveid, 'cmid' => $cmid, 'added' => time()];
+        $data['actions'] = array_slice($actions, -max(1, $max));
+        $now = time();
+        if ($plan) {
+            $plan->plan_data = json_encode($data);
+            $plan->timemodified = $now;
+            $DB->update_record('local_ai_course_assistant_plans', $plan);
+            return;
+        }
+        $DB->insert_record('local_ai_course_assistant_plans', (object) [
+            'userid' => $userid,
+            'courseid' => $courseid,
+            'hours_per_week' => 0,
+            'plan_data' => json_encode($data),
+            'preferred_days' => '',
+            'preferred_time' => '',
+            'timecreated' => $now,
+            'timemodified' => $now,
+        ]);
+    }
+
+    /**
+     * One plain line per saved next step the learner can still open: the activity name and the objective title.
+     * A step whose activity is now hidden, restricted or gone is left out.
+     *
+     * @param int $userid
+     * @param int $courseid
+     * @param \stdClass|null $plan
+     * @return string[]
+     */
+    public static function describe_actions(int $userid, int $courseid, ?\stdClass $plan): array {
+        $actions = self::get_actions($plan);
+        if (!$actions) {
+            return [];
+        }
+        try {
+            $index = quiz_next_steps::module_index($courseid, $userid);
+        } catch (\Throwable $e) {
+            return [];
+        }
+        $lines = [];
+        foreach ($actions as $a) {
+            if (!isset($index[$a['cmid']])) {
+                continue;
+            }
+            $line = 'Review "' . $index[$a['cmid']]['name'] . '"';
+            $obj = $a['objectiveid'] > 0 ? objective_manager::get($a['objectiveid']) : null;
+            if ($obj && (int) $obj->courseid === $courseid) {
+                $line .= ' (objective: ' . quiz_next_steps::plain((string) $obj->title) . ')';
+            }
+            $lines[] = $line;
+        }
+        return $lines;
     }
 
     /**

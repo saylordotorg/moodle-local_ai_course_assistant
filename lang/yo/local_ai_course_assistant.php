@@ -3749,3 +3749,23 @@ $string['personalization:source_memory'] = 'àwọn àkọsílẹ̀ ìrántí';
 $string['personalization:manage'] = 'Ṣàkóso àlàyé tí a fipamọ́';
 
 $string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'Boya a fi ifiranṣẹ náà ránṣẹ́ nígbà tí a da ìmúbáramu-ara-ẹni tí a fipamọ́ dúró, kí a má lò ó láéláé láti kọ́ àkọsílẹ̀ ẹ̀kọ́.';
+
+$string['nextsteps:heading'] = 'Àwọn ìgbésẹ̀ tó kàn tí a dábàá';
+$string['nextsteps:review_label'] = 'Ṣàtúnyẹ̀wò {$a}';
+$string['nextsteps:reason_quiz'] = 'Nínú ìdánwò yìí, o ṣàṣìṣe nínú {$a->missed} lára àwọn ìbéèrè {$a->asked} nípa "{$a->objective}".';
+$string['nextsteps:reason_backed'] = 'Nínú ìdánwò yìí, o ṣàṣìṣe nínú {$a->missed} lára àwọn ìbéèrè {$a->asked} nípa "{$a->objective}", àti pé ìdánrawò rẹ tẹ́lẹ̀ lórí rẹ̀ kò tíì dé ìmọ̀ jíjinlẹ̀.';
+$string['nextsteps:why'] = 'Kí nìdí èyí:';
+$string['nextsteps:general_label'] = 'Àtúnyẹ̀wò gbogbogbò';
+$string['nextsteps:general_thin'] = 'Ìdánwò yìí kúrú jù láti tọ́ka sí kókó kan. Wo àwọn ìdáhùn rẹ lókè padà, lẹ́yìn náà gbìyànjú ìdánwò ìdánrawò mìíràn.';
+$string['nextsteps:general_nolink'] = 'Kò sí iṣẹ́ ẹ̀kọ́ kankan tí o lè ṣí báyìí tó bá àwọn ìbéèrè wọ̀nyí mu. Wo àwọn ìdáhùn rẹ lókè padà, lẹ́yìn náà gbìyànjú ìdánwò ìdánrawò mìíràn.';
+$string['nextsteps:practice'] = 'Ìdánwò ìdánrawò tuntun';
+$string['nextsteps:add'] = 'Fi kún ètò ìkẹ́kọ̀ọ́ mi';
+$string['nextsteps:add_aria'] = 'Fi kún ètò ìkẹ́kọ̀ọ́ mi: {$a}';
+$string['nextsteps:added'] = 'A ti fi kún ètò ìkẹ́kọ̀ọ́ rẹ.';
+$string['nextsteps:dismiss'] = 'Yọ kúrò';
+$string['nextsteps:dismiss_aria'] = 'Yọ àbá náà kúrò: {$a}';
+$string['nextsteps:dismissed'] = 'A ti yọ àbá náà kúrò. Ètò ìkẹ́kọ̀ọ́ rẹ kò yí padà.';
+$string['nextsteps:failed'] = 'A kò lè fi ìyẹn pamọ́. Jọ̀wọ́ gbìyànjú lẹ́ẹ̀kan sí i.';
+$string['nextsteps:unavailable'] = 'Àwọn ìgbésẹ̀ tó kàn tí a dábàá kò sí níbí.';
+$string['settings:quiz_next_steps_enabled'] = 'Dábàá àwọn ìgbésẹ̀ tó kàn lẹ́yìn ìdánwò ìdánrawò';
+$string['settings:quiz_next_steps_enabled_desc'] = 'Ó wà ní títàn ní àkọ́kọ́, a sì ń fi hàn nínú àwọn ẹ̀kọ́ tí ìtọ́pinpin ìmọ̀ jíjinlẹ̀ ti wà ní títàn nìkan. Àkópọ̀ ìdánwò ìdánrawò ń fi títí dé ìgbésẹ̀ mẹ́ta tó kàn hàn, tí a yàn láti inú àwọn ìbéèrè tí akẹ́kọ̀ọ́ ṣàṣìṣe, ọ̀kọ̀ọ̀kan jẹ́ ìjápọ̀ sí iṣẹ́ ẹ̀kọ́ tí akẹ́kọ̀ọ́ lè ṣí báyìí, pẹ̀lú ìdí kúkúrú. Nígbà tí ìdánwò bá kúrú jù láti tọ́ka sí ibikíbi, tàbí tí kò sí iṣẹ́ tí akẹ́kọ̀ọ́ lè ṣí tó bá mu, ó ń fi àṣàyàn àtúnyẹ̀wò gbogbogbò kan hàn láìsọ kókó kankan. Nígbà tí àwọn ètò ìkẹ́kọ̀ọ́ bá wà ní títàn, àwọn akẹ́kọ̀ọ́ lè fi ìgbésẹ̀ kún ètò wọn tàbí yọ ọ́ kúrò. [[tutorshort]] kì í fi èyí hàn rárá nígbà ìgbìyànjú ìdánwò tí a ń fún ní máàkì, kì í sì í lo àwọn ibi-afẹ́ tí a fipamọ́, àkọsílẹ̀ ìkẹ́kọ̀ọ́ tàbí àwọn àkọsílẹ̀ ìrántí.';

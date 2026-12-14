@@ -3768,3 +3768,23 @@ $string['personalization:source_memory'] = 'memóriajegyzetek';
 $string['personalization:manage'] = 'Mentett információk kezelése';
 
 $string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'Elküldték-e az üzenetet, amíg a mentett személyre szabás szünetelt, így azt soha nem használjuk a tanulási profil felépítéséhez.';
+
+$string['nextsteps:heading'] = 'Javasolt következő lépések';
+$string['nextsteps:review_label'] = '{$a} átismétlése';
+$string['nextsteps:reason_quiz'] = 'Ebben a kvízben a(z) "{$a->objective}" témában {$a->asked} kérdésből {$a->missed} hibás volt.';
+$string['nextsteps:reason_backed'] = 'Ebben a kvízben a(z) "{$a->objective}" témában {$a->asked} kérdésből {$a->missed} hibás volt, és a korábbi gyakorlásod ebben még nem érte el az elsajátítást.';
+$string['nextsteps:why'] = 'Miért ez:';
+$string['nextsteps:general_label'] = 'Általános átismétlés';
+$string['nextsteps:general_thin'] = 'Ez a kvíz túl rövid ahhoz, hogy egy témára mutasson. Nézd át fent a válaszaidat, aztán próbálj ki egy újabb gyakorlókvízt.';
+$string['nextsteps:general_nolink'] = 'Jelenleg nincs olyan kurzustevékenység, amelyet megnyithatnál és amely illene ezekhez a kérdésekhez. Nézd át fent a válaszaidat, aztán próbálj ki egy újabb gyakorlókvízt.';
+$string['nextsteps:practice'] = 'Új gyakorlókvíz';
+$string['nextsteps:add'] = 'Hozzáadás a tanulási tervemhez';
+$string['nextsteps:add_aria'] = 'Hozzáadás a tanulási tervemhez: {$a}';
+$string['nextsteps:added'] = 'Hozzáadva a tanulási tervedhez.';
+$string['nextsteps:dismiss'] = 'Elvetés';
+$string['nextsteps:dismiss_aria'] = 'Javaslat elvetése: {$a}';
+$string['nextsteps:dismissed'] = 'A javaslat elvetve. A tanulási terved nem változott.';
+$string['nextsteps:failed'] = 'Ezt nem sikerült elmenteni. Kérjük, próbáld újra.';
+$string['nextsteps:unavailable'] = 'A javasolt következő lépések itt nem érhetők el.';
+$string['settings:quiz_next_steps_enabled'] = 'Következő lépések javaslása gyakorlókvíz után';
+$string['settings:quiz_next_steps_enabled_desc'] = 'Alapértelmezés szerint be van kapcsolva, és csak azokban a kurzusokban látszik, ahol az elsajátítás követése be van kapcsolva. A gyakorlókvíz összegzése legfeljebb három következő lépést mutat, amelyeket a tanuló által elrontott kérdések közül választ ki, mindegyik egy olyan kurzustevékenységre mutató hivatkozás, amelyet a tanuló most meg tud nyitni, rövid indoklással. Ha a kvíz túl rövid ahhoz, hogy bármire mutasson, vagy nincs olyan tevékenység, amelyet a tanuló meg tud nyitni és illik hozzá, egy általános átismétlési lehetőséget mutat, téma megnevezése nélkül. Bekapcsolt tanulási tervek esetén a tanulók hozzáadhatnak egy lépést a tervükhöz, vagy elvethetik azt. A [[tutorshort]] ezt soha nem mutatja értékelt kvízkísérlet közben, és nem használ mentett célokat, tanulási profilt vagy memóriajegyzeteket.';

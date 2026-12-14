@@ -2518,6 +2518,16 @@ if ($hassiteconfig) {
             0
         ));
     }
+    // 8.6.0 (#382): suggested next steps in the practice-quiz summary. Default on, but it only ever shows in a course
+    // where mastery tracking is on, so a site without mastery sees nothing new.
+    $settings->add(new admin_setting_configcheckbox(
+        'local_ai_course_assistant/' . \local_ai_course_assistant\quiz_next_steps::SETTING,
+        get_string('settings:quiz_next_steps_enabled', 'local_ai_course_assistant'),
+        \local_ai_course_assistant\branding::apply(
+            get_string('settings:quiz_next_steps_enabled_desc', 'local_ai_course_assistant')
+        ),
+        1
+    ));
     $settings->add(new admin_setting_configtext(
         'local_ai_course_assistant/mastery_threshold',
         get_string('settings:mastery_threshold', 'local_ai_course_assistant'),

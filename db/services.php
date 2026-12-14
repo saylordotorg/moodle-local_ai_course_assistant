@@ -63,6 +63,20 @@ $functions = [
         'ajax' => true,
         'capabilities' => 'local/ai_course_assistant:use',
     ],
+    'local_ai_course_assistant_get_quiz_next_steps' => [
+        'classname' => \local_ai_course_assistant\external\get_quiz_next_steps::class,
+        'description' => 'Suggested next steps for the caller\'s finished practice quiz (activities the caller can open).',
+        'type' => 'read',
+        'ajax' => true,
+        'capabilities' => 'local/ai_course_assistant:use',
+    ],
+    'local_ai_course_assistant_respond_quiz_next_step' => [
+        'classname' => \local_ai_course_assistant\external\respond_quiz_next_step::class,
+        'description' => 'Add a suggested next step to the caller\'s own study plan, or dismiss it.',
+        'type' => 'write',
+        'ajax' => true,
+        'capabilities' => 'local/ai_course_assistant:use',
+    ],
     'local_ai_course_assistant_get_learning_path' => [
         'classname' => \local_ai_course_assistant\external\get_learning_path::class,
         'description' => 'Get the learner\'s program learning path for a course.',
