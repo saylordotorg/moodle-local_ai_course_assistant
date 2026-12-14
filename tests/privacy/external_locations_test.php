@@ -56,6 +56,8 @@ final class external_locations_test extends \advanced_testcase {
         'ai_provider' => [
             'message', 'coursecontext', 'firstname', 'history', 'learnerprofile', 'submission', 'videoframes',
             'otherproviders',
+            // 8.7.0 (#384): an image attached to one chat message, sent and never stored.
+            'image',
         ],
         'voice_provider' => ['audio', 'text', 'recording', 'instructions', 'ipaddress'],
         'zendesk' => ['name', 'email', 'message', 'coursecontext', 'ticket'],

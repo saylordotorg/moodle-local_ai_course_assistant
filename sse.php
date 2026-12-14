@@ -1370,8 +1370,7 @@ try {
         'courseid' => (int) $courseid,
         'cmid' => $pageid ?: null,
         'mode' => 'text',
-        'question' => $imageturn !== null
-            ? \local_ai_course_assistant\image_input::stored_text((string) $message) : (string) $message,
+        'question' => (string) $message,
         'answer' => $cleanresponse,
         'model' => $tokenusage['model'] ?? null,
         'provider' => $providername,

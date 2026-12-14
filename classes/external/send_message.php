@@ -451,9 +451,7 @@ class send_message extends external_api {
                 'courseid' => (int) $params['courseid'],
                 'cmid' => ((int) $params['pageid']) ?: null,
                 'mode' => 'text',
-                'question' => $imageturn !== null
-                    ? \local_ai_course_assistant\image_input::stored_text((string) $params['message'])
-                    : (string) $params['message'],
+                'question' => (string) $params['message'],
                 'answer' => $response,
                 'model' => $tokenusage['model'] ?? null,
                 'provider' => (string) ($effectivecfg['provider'] ?? get_config('local_ai_course_assistant', 'provider')),
