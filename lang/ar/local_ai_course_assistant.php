@@ -3726,3 +3726,23 @@ $string['personalization:source_memory'] = 'ملاحظات الذاكرة';
 $string['personalization:manage'] = 'إدارة المعلومات المحفوظة';
 
 $string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'ما إذا كانت الرسالة قد أُرسلت أثناء إيقاف التخصيص المحفوظ مؤقتًا، فلا تُستخدم أبدًا لبناء ملف التعلم.';
+
+$string['nextsteps:heading'] = 'الخطوات التالية المقترحة';
+$string['nextsteps:review_label'] = 'مراجعة {$a}';
+$string['nextsteps:reason_quiz'] = 'في هذا الاختبار أخطأت في {$a->missed} من {$a->asked} في "{$a->objective}".';
+$string['nextsteps:reason_backed'] = 'في هذا الاختبار أخطأت في {$a->missed} من {$a->asked} في "{$a->objective}"، ولم يصل تدريبك السابق عليه إلى الإتقان بعد.';
+$string['nextsteps:why'] = 'لماذا هذا:';
+$string['nextsteps:general_label'] = 'مراجعة عامة';
+$string['nextsteps:general_thin'] = 'هذا الاختبار قصير جدًا بحيث لا يشير إلى موضوع واحد. راجع إجاباتك أعلاه، ثم جرّب اختبارًا تدريبيًا آخر.';
+$string['nextsteps:general_nolink'] = 'لا يوجد نشاط في المقرر يمكنك فتحه الآن يطابق هذه الأسئلة. راجع إجاباتك أعلاه، ثم جرّب اختبارًا تدريبيًا آخر.';
+$string['nextsteps:practice'] = 'اختبار تدريبي جديد';
+$string['nextsteps:add'] = 'أضف إلى خطتي الدراسية';
+$string['nextsteps:add_aria'] = 'أضف إلى خطتي الدراسية: {$a}';
+$string['nextsteps:added'] = 'تمت الإضافة إلى خطتك الدراسية.';
+$string['nextsteps:dismiss'] = 'تجاهل';
+$string['nextsteps:dismiss_aria'] = 'تجاهل الاقتراح: {$a}';
+$string['nextsteps:dismissed'] = 'تم تجاهل الاقتراح. لم تتغير خطتك الدراسية.';
+$string['nextsteps:failed'] = 'تعذّر حفظ ذلك. يُرجى المحاولة مرة أخرى.';
+$string['nextsteps:unavailable'] = 'الخطوات التالية المقترحة غير متاحة هنا.';
+$string['settings:quiz_next_steps_enabled'] = 'اقتراح الخطوات التالية بعد اختبار تدريبي';
+$string['settings:quiz_next_steps_enabled_desc'] = 'مفعّل افتراضيًا، ويظهر فقط في المقررات التي يكون فيها تتبع الإتقان مفعّلًا. يعرض ملخص الاختبار التدريبي حتى ثلاث خطوات تالية تُختار من الأسئلة التي أخطأ فيها المتعلم، وكل خطوة رابط إلى نشاط في المقرر يمكن للمتعلم فتحه الآن مع سبب مختصر. عندما يكون الاختبار قصيرًا جدًا بحيث لا يشير إلى شيء، أو لا يوجد نشاط يمكن للمتعلم فتحه يطابق الأسئلة، يعرض خيار مراجعة عامًا واحدًا دون ذكر أي موضوع. عند تفعيل الخطط الدراسية، يمكن للمتعلمين إضافة خطوة إلى خطتهم أو تجاهلها. لا يعرض [[tutorshort]] هذا أبدًا أثناء محاولة اختبار مُقيَّم، ولا يستخدم أي أهداف محفوظة أو ملف تعلم أو ملاحظات ذاكرة.';

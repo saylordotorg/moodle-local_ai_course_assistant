@@ -3764,3 +3764,23 @@ $string['personalization:source_memory'] = '记忆笔记';
 $string['personalization:manage'] = '管理已保存的信息';
 
 $string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = '该消息是否在已保存的个性化处于暂停状态时发送，这类消息绝不会用于构建学习档案。';
+
+$string['nextsteps:heading'] = '建议的下一步';
+$string['nextsteps:review_label'] = '复习{$a}';
+$string['nextsteps:reason_quiz'] = '这次测验中，你在“{$a->objective}”相关的 {$a->asked} 道题里答错了 {$a->missed} 道。';
+$string['nextsteps:reason_backed'] = '这次测验中，你在“{$a->objective}”相关的 {$a->asked} 道题里答错了 {$a->missed} 道，而且你之前在这方面的练习还没有达到掌握。';
+$string['nextsteps:why'] = '为什么建议这个：';
+$string['nextsteps:general_label'] = '综合复习';
+$string['nextsteps:general_thin'] = '这次测验太短，无法指向某一个主题。请先回顾上面的答案，再试一次练习测验。';
+$string['nextsteps:general_nolink'] = '目前没有你能打开的课程活动与这些题目相符。请先回顾上面的答案，再试一次练习测验。';
+$string['nextsteps:practice'] = '新的练习测验';
+$string['nextsteps:add'] = '添加到我的学习计划';
+$string['nextsteps:add_aria'] = '添加到我的学习计划：{$a}';
+$string['nextsteps:added'] = '已添加到你的学习计划。';
+$string['nextsteps:dismiss'] = '忽略';
+$string['nextsteps:dismiss_aria'] = '忽略建议：{$a}';
+$string['nextsteps:dismissed'] = '已忽略该建议。你的学习计划没有变化。';
+$string['nextsteps:failed'] = '无法保存。请再试一次。';
+$string['nextsteps:unavailable'] = '这里无法使用建议的下一步。';
+$string['settings:quiz_next_steps_enabled'] = '练习测验后建议下一步';
+$string['settings:quiz_next_steps_enabled_desc'] = '默认开启，并且只在开启了掌握度跟踪的课程中显示。练习测验摘要最多显示三个下一步，从学习者答错的题目中挑选，每一步都是指向学习者现在可以打开的课程活动的链接，并附有简短理由。当测验太短无法指向任何地方，或没有学习者可以打开的活动相符时，它只显示一个综合复习选项，不指明任何主题。开启学习计划后，学习者可以把某一步添加到自己的计划中，或者忽略它。在计分测验的作答过程中，[[tutorshort]] 绝不会显示这些内容，也不使用已保存的目标、学习档案或记忆笔记。';

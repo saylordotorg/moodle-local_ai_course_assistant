@@ -3772,3 +3772,23 @@ $string['personalization:source_memory'] = 'mga tala sa memorya';
 $string['personalization:manage'] = 'Pamahalaan ang naka-save na impormasyon';
 
 $string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'Kung ipinadala ang mensahe habang naka-pause ang naka-save na personalization, kaya hindi ito kailanman gagamitin sa pagbuo ng profile sa pag-aaral.';
+
+$string['nextsteps:heading'] = 'Mga iminumungkahing susunod na hakbang';
+$string['nextsteps:review_label'] = 'Suriin ang {$a}';
+$string['nextsteps:reason_quiz'] = 'Sa quiz na ito, nagkamali ka sa {$a->missed} sa {$a->asked} na tanong tungkol sa "{$a->objective}".';
+$string['nextsteps:reason_backed'] = 'Sa quiz na ito, nagkamali ka sa {$a->missed} sa {$a->asked} na tanong tungkol sa "{$a->objective}", at hindi pa umabot sa mastery ang naunang praktis mo rito.';
+$string['nextsteps:why'] = 'Bakit ito:';
+$string['nextsteps:general_label'] = 'Pangkalahatang pagsusuri';
+$string['nextsteps:general_thin'] = 'Masyadong maikli ang quiz na ito para ituro ang isang paksa. Balikan ang mga sagot mo sa itaas, tapos subukan ang isa pang practice quiz.';
+$string['nextsteps:general_nolink'] = 'Walang aktibidad sa kurso na mabubuksan mo ngayon na tumutugma sa mga tanong na ito. Balikan ang mga sagot mo sa itaas, tapos subukan ang isa pang practice quiz.';
+$string['nextsteps:practice'] = 'Bagong practice quiz';
+$string['nextsteps:add'] = 'Idagdag sa study plan ko';
+$string['nextsteps:add_aria'] = 'Idagdag sa study plan ko: {$a}';
+$string['nextsteps:added'] = 'Naidagdag sa study plan mo.';
+$string['nextsteps:dismiss'] = 'Alisin';
+$string['nextsteps:dismiss_aria'] = 'Alisin ang mungkahi: {$a}';
+$string['nextsteps:dismissed'] = 'Naalis ang mungkahi. Hindi nagbago ang study plan mo.';
+$string['nextsteps:failed'] = 'Hindi ito nai-save. Pakisubukan ulit.';
+$string['nextsteps:unavailable'] = 'Hindi available dito ang mga iminumungkahing susunod na hakbang.';
+$string['settings:quiz_next_steps_enabled'] = 'Magmungkahi ng susunod na hakbang pagkatapos ng practice quiz';
+$string['settings:quiz_next_steps_enabled_desc'] = 'Naka-on bilang default, at lumalabas lang sa mga kursong naka-on ang pagsubaybay sa mastery. Ipinapakita ng buod ng practice quiz ang hanggang tatlong susunod na hakbang na pinili mula sa mga tanong na nagkamali ang mag-aaral, bawat isa ay link sa aktibidad ng kurso na mabubuksan ng mag-aaral ngayon, kasama ang maikling dahilan. Kapag masyadong maikli ang quiz para ituro ang anumang paksa, o walang aktibidad na mabubuksan ng mag-aaral na tumutugma, nagpapakita ito ng isang pangkalahatang opsyon sa pagsusuri at hindi nagbabanggit ng paksa. Kapag naka-on ang mga study plan, maaaring magdagdag ang mga mag-aaral ng hakbang sa kanilang plano o alisin ito. Hindi ito ipinapakita ng [[tutorshort]] kailanman sa panahon ng graded na pagtatangka sa quiz, at hindi ito gumagamit ng mga naka-save na layunin, learning profile o memory notes.';

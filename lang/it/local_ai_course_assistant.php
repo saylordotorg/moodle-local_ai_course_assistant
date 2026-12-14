@@ -3766,3 +3766,23 @@ $string['personalization:source_memory'] = 'note di memoria';
 $string['personalization:manage'] = 'Gestisci le informazioni salvate';
 
 $string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'Indica se il messaggio è stato inviato mentre la personalizzazione salvata era in pausa, così da non essere mai usato per costruire il profilo di apprendimento.';
+
+$string['nextsteps:heading'] = 'Prossimi passi suggeriti';
+$string['nextsteps:review_label'] = 'Ripassa {$a}';
+$string['nextsteps:reason_quiz'] = 'In questo quiz hai sbagliato {$a->missed} domande su {$a->asked} su "{$a->objective}".';
+$string['nextsteps:reason_backed'] = 'In questo quiz hai sbagliato {$a->missed} domande su {$a->asked} su "{$a->objective}", e la tua esercitazione precedente su questo argomento non ha ancora raggiunto la padronanza.';
+$string['nextsteps:why'] = 'Perché questo:';
+$string['nextsteps:general_label'] = 'Ripasso generale';
+$string['nextsteps:general_thin'] = 'Questo quiz è troppo breve per indicare un solo argomento. Rivedi le tue risposte qui sopra, poi prova un altro quiz di esercitazione.';
+$string['nextsteps:general_nolink'] = 'Al momento nessuna attività del corso che puoi aprire corrisponde a queste domande. Rivedi le tue risposte qui sopra, poi prova un altro quiz di esercitazione.';
+$string['nextsteps:practice'] = 'Nuovo quiz di esercitazione';
+$string['nextsteps:add'] = 'Aggiungi al mio piano di studio';
+$string['nextsteps:add_aria'] = 'Aggiungi al mio piano di studio: {$a}';
+$string['nextsteps:added'] = 'Aggiunto al tuo piano di studio.';
+$string['nextsteps:dismiss'] = 'Ignora';
+$string['nextsteps:dismiss_aria'] = 'Ignora il suggerimento: {$a}';
+$string['nextsteps:dismissed'] = 'Suggerimento ignorato. Il tuo piano di studio non è cambiato.';
+$string['nextsteps:failed'] = 'Impossibile salvare. Riprova.';
+$string['nextsteps:unavailable'] = 'I prossimi passi suggeriti non sono disponibili qui.';
+$string['settings:quiz_next_steps_enabled'] = 'Suggerisci i prossimi passi dopo un quiz di esercitazione';
+$string['settings:quiz_next_steps_enabled_desc'] = 'Attivo per impostazione predefinita e mostrato solo nei corsi in cui il monitoraggio della padronanza è attivo. Il riepilogo del quiz di esercitazione mostra fino a tre prossimi passi scelti tra le domande sbagliate dallo studente, ciascuno un collegamento a un\'attività del corso che lo studente può aprire ora, con un breve motivo. Quando il quiz è troppo breve per indicare qualcosa, o nessuna attività che lo studente può aprire corrisponde, mostra un\'unica opzione di ripasso generale senza nominare alcun argomento. Con i piani di studio attivi, gli studenti possono aggiungere un passo al loro piano o ignorarlo. [[tutorshort]] non lo mostra mai durante un tentativo di quiz valutato e non usa obiettivi salvati, profilo di apprendimento o note di memoria.';

@@ -3728,3 +3728,23 @@ $string['personalization:source_memory'] = 'notițe de memorie';
 $string['personalization:manage'] = 'Gestionează informațiile salvate';
 
 $string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'Dacă mesajul a fost trimis cât timp personalizarea salvată era în pauză, astfel încât să nu fie folosit niciodată pentru a construi profilul de învățare.';
+
+$string['nextsteps:heading'] = 'Pașii următori sugerați';
+$string['nextsteps:review_label'] = 'Recapitulează {$a}';
+$string['nextsteps:reason_quiz'] = 'La acest test ai greșit {$a->missed} din {$a->asked} întrebări despre „{$a->objective}”.';
+$string['nextsteps:reason_backed'] = 'La acest test ai greșit {$a->missed} din {$a->asked} întrebări despre „{$a->objective}”, iar exercițiile tale anterioare la acest subiect nu au atins încă stăpânirea.';
+$string['nextsteps:why'] = 'De ce asta:';
+$string['nextsteps:general_label'] = 'Recapitulare generală';
+$string['nextsteps:general_thin'] = 'Acest test este prea scurt ca să indice un singur subiect. Revezi răspunsurile de mai sus, apoi încearcă alt test de exersare.';
+$string['nextsteps:general_nolink'] = 'Nicio activitate din curs pe care o poți deschide acum nu se potrivește cu aceste întrebări. Revezi răspunsurile de mai sus, apoi încearcă alt test de exersare.';
+$string['nextsteps:practice'] = 'Test de exersare nou';
+$string['nextsteps:add'] = 'Adaugă la planul meu de studiu';
+$string['nextsteps:add_aria'] = 'Adaugă la planul meu de studiu: {$a}';
+$string['nextsteps:added'] = 'Adăugat la planul tău de studiu.';
+$string['nextsteps:dismiss'] = 'Respinge';
+$string['nextsteps:dismiss_aria'] = 'Respinge sugestia: {$a}';
+$string['nextsteps:dismissed'] = 'Sugestie respinsă. Planul tău de studiu nu s-a schimbat.';
+$string['nextsteps:failed'] = 'Nu s-a putut salva. Te rugăm să încerci din nou.';
+$string['nextsteps:unavailable'] = 'Pașii următori sugerați nu sunt disponibili aici.';
+$string['settings:quiz_next_steps_enabled'] = 'Sugerează pașii următori după un test de exersare';
+$string['settings:quiz_next_steps_enabled_desc'] = 'Activat implicit și afișat doar în cursurile în care urmărirea stăpânirii este activată. Rezumatul testului de exersare arată până la trei pași următori aleși dintre întrebările la care cursantul a greșit, fiecare fiind un link către o activitate din curs pe care cursantul o poate deschide acum, cu un motiv scurt. Când testul este prea scurt ca să indice ceva sau nicio activitate pe care cursantul o poate deschide nu se potrivește, afișează o singură opțiune de recapitulare generală, fără a numi vreun subiect. Cu planurile de studiu activate, cursanții pot adăuga un pas la planul lor sau îl pot respinge. [[tutorshort]] nu afișează niciodată acest lucru în timpul unei încercări de test notat și nu folosește obiective salvate, profil de învățare sau note de memorie.';

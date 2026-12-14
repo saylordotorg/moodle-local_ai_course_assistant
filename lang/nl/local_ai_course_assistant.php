@@ -3751,3 +3751,23 @@ $string['personalization:source_memory'] = 'geheugennotities';
 $string['personalization:manage'] = 'Opgeslagen informatie beheren';
 
 $string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'Of het bericht is verzonden terwijl opgeslagen personalisatie gepauzeerd was, zodat het nooit wordt gebruikt om het leerprofiel op te bouwen.';
+
+$string['nextsteps:heading'] = 'Voorgestelde volgende stappen';
+$string['nextsteps:review_label'] = '{$a} herhalen';
+$string['nextsteps:reason_quiz'] = 'In deze quiz had je {$a->missed} van de {$a->asked} vragen over "{$a->objective}" fout.';
+$string['nextsteps:reason_backed'] = 'In deze quiz had je {$a->missed} van de {$a->asked} vragen over "{$a->objective}" fout, en je eerdere oefening daarover heeft nog geen beheersing bereikt.';
+$string['nextsteps:why'] = 'Waarom dit:';
+$string['nextsteps:general_label'] = 'Algemene herhaling';
+$string['nextsteps:general_thin'] = 'Deze quiz is te kort om naar één onderwerp te wijzen. Kijk hierboven je antwoorden nog eens door en probeer dan een andere oefenquiz.';
+$string['nextsteps:general_nolink'] = 'Er is nu geen cursusactiviteit die je kunt openen en die bij deze vragen past. Kijk hierboven je antwoorden nog eens door en probeer dan een andere oefenquiz.';
+$string['nextsteps:practice'] = 'Nieuwe oefenquiz';
+$string['nextsteps:add'] = 'Toevoegen aan mijn studieplan';
+$string['nextsteps:add_aria'] = 'Toevoegen aan mijn studieplan: {$a}';
+$string['nextsteps:added'] = 'Toegevoegd aan je studieplan.';
+$string['nextsteps:dismiss'] = 'Negeren';
+$string['nextsteps:dismiss_aria'] = 'Suggestie negeren: {$a}';
+$string['nextsteps:dismissed'] = 'Suggestie genegeerd. Je studieplan is niet veranderd.';
+$string['nextsteps:failed'] = 'Opslaan is niet gelukt. Probeer het opnieuw.';
+$string['nextsteps:unavailable'] = 'Voorgestelde volgende stappen zijn hier niet beschikbaar.';
+$string['settings:quiz_next_steps_enabled'] = 'Volgende stappen voorstellen na een oefenquiz';
+$string['settings:quiz_next_steps_enabled_desc'] = 'Standaard ingeschakeld en alleen zichtbaar in cursussen waar het bijhouden van beheersing aan staat. De samenvatting van de oefenquiz toont maximaal drie volgende stappen, gekozen uit de vragen die de cursist fout had, elk een link naar een cursusactiviteit die de cursist nu kan openen, met een korte reden. Als de quiz te kort is om ergens naar te wijzen, of geen activiteit die de cursist kan openen past, toont hij één algemene herhaaloptie zonder een onderwerp te noemen. Met studieplannen aan kunnen cursisten een stap aan hun plan toevoegen of negeren. [[tutorshort]] toont dit nooit tijdens een beoordeelde quizpoging en gebruikt geen opgeslagen doelen, leerprofiel of geheugennotities.';

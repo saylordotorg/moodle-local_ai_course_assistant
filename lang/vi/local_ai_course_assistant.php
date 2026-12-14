@@ -3748,3 +3748,23 @@ $string['personalization:source_memory'] = 'ghi chú bộ nhớ';
 $string['personalization:manage'] = 'Quản lý thông tin đã lưu';
 
 $string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'Tin nhắn có được gửi khi cá nhân hóa đã lưu đang tạm dừng hay không, để không bao giờ dùng nó xây dựng hồ sơ học tập.';
+
+$string['nextsteps:heading'] = 'Các bước tiếp theo được gợi ý';
+$string['nextsteps:review_label'] = 'Ôn lại {$a}';
+$string['nextsteps:reason_quiz'] = 'Trong bài kiểm tra này, bạn đã sai {$a->missed} trong {$a->asked} câu về "{$a->objective}".';
+$string['nextsteps:reason_backed'] = 'Trong bài kiểm tra này, bạn đã sai {$a->missed} trong {$a->asked} câu về "{$a->objective}", và phần luyện tập trước đó của bạn về nội dung này vẫn chưa đạt mức thành thạo.';
+$string['nextsteps:why'] = 'Vì sao nên làm vậy:';
+$string['nextsteps:general_label'] = 'Ôn tập chung';
+$string['nextsteps:general_thin'] = 'Bài kiểm tra này quá ngắn để chỉ ra một chủ đề cụ thể. Hãy xem lại các câu trả lời của bạn ở trên, rồi thử một bài kiểm tra luyện tập khác.';
+$string['nextsteps:general_nolink'] = 'Hiện không có hoạt động nào của khóa học mà bạn có thể mở và phù hợp với các câu hỏi này. Hãy xem lại các câu trả lời của bạn ở trên, rồi thử một bài kiểm tra luyện tập khác.';
+$string['nextsteps:practice'] = 'Bài kiểm tra luyện tập mới';
+$string['nextsteps:add'] = 'Thêm vào kế hoạch học tập của tôi';
+$string['nextsteps:add_aria'] = 'Thêm vào kế hoạch học tập của tôi: {$a}';
+$string['nextsteps:added'] = 'Đã thêm vào kế hoạch học tập của bạn.';
+$string['nextsteps:dismiss'] = 'Bỏ qua';
+$string['nextsteps:dismiss_aria'] = 'Bỏ qua gợi ý: {$a}';
+$string['nextsteps:dismissed'] = 'Đã bỏ qua gợi ý. Kế hoạch học tập của bạn không thay đổi.';
+$string['nextsteps:failed'] = 'Không thể lưu. Vui lòng thử lại.';
+$string['nextsteps:unavailable'] = 'Các bước tiếp theo được gợi ý không có sẵn ở đây.';
+$string['settings:quiz_next_steps_enabled'] = 'Gợi ý các bước tiếp theo sau bài kiểm tra luyện tập';
+$string['settings:quiz_next_steps_enabled_desc'] = 'Được bật theo mặc định và chỉ hiển thị trong các khóa học có bật theo dõi mức thành thạo. Phần tóm tắt bài kiểm tra luyện tập hiển thị tối đa ba bước tiếp theo được chọn từ các câu mà người học làm sai, mỗi bước là một liên kết đến hoạt động của khóa học mà người học có thể mở ngay, kèm một lý do ngắn. Khi bài kiểm tra quá ngắn để chỉ ra điều gì, hoặc không có hoạt động nào mà người học mở được phù hợp, nó hiển thị một lựa chọn ôn tập chung và không nêu tên chủ đề nào. Khi kế hoạch học tập được bật, người học có thể thêm một bước vào kế hoạch của mình hoặc bỏ qua. [[tutorshort]] không bao giờ hiển thị mục này trong lần làm bài kiểm tra có tính điểm, và không dùng mục tiêu đã lưu, hồ sơ học tập hay ghi chú bộ nhớ.';

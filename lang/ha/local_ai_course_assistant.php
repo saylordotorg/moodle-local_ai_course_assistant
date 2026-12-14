@@ -3755,3 +3755,23 @@ $string['personalization:source_memory'] = 'bayanan ƙwaƙwalwa';
 $string['personalization:manage'] = 'Sarrafa bayanan da aka adana';
 
 $string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'Ko an aika saƙon yayin da aka dakatar da keɓancewar da aka adana, don haka ba a taɓa amfani da shi wajen gina bayanin koyo ba.';
+
+$string['nextsteps:heading'] = 'Matakan da aka ba da shawara na gaba';
+$string['nextsteps:review_label'] = 'Sake duba {$a}';
+$string['nextsteps:reason_quiz'] = 'A wannan jarrabawar ka yi kuskure a {$a->missed} cikin tambayoyi {$a->asked} kan "{$a->objective}".';
+$string['nextsteps:reason_backed'] = 'A wannan jarrabawar ka yi kuskure a {$a->missed} cikin tambayoyi {$a->asked} kan "{$a->objective}", kuma atisayen da ka yi a baya a kai bai kai ga cancanta ba tukuna.';
+$string['nextsteps:why'] = 'Dalilin wannan:';
+$string['nextsteps:general_label'] = 'Bita na gaba ɗaya';
+$string['nextsteps:general_thin'] = 'Wannan jarrabawar ta yi gajarta da ba za ta nuna wani babban batu ɗaya ba. Duba amsoshinka na sama, sannan ka gwada wata jarrabawar atisaye.';
+$string['nextsteps:general_nolink'] = 'Babu wani aikin kwas da za ka iya buɗewa yanzu wanda ya dace da waɗannan tambayoyin. Duba amsoshinka na sama, sannan ka gwada wata jarrabawar atisaye.';
+$string['nextsteps:practice'] = 'Sabuwar jarrabawar atisaye';
+$string['nextsteps:add'] = 'Ƙara a shirin karatuna';
+$string['nextsteps:add_aria'] = 'Ƙara a shirin karatuna: {$a}';
+$string['nextsteps:added'] = 'An ƙara a shirin karatunka.';
+$string['nextsteps:dismiss'] = 'Yi watsi';
+$string['nextsteps:dismiss_aria'] = 'Yi watsi da shawarar: {$a}';
+$string['nextsteps:dismissed'] = 'An yi watsi da shawarar. Shirin karatunka bai canza ba.';
+$string['nextsteps:failed'] = 'Ba a iya adana wannan ba. Da fatan za a sake gwadawa.';
+$string['nextsteps:unavailable'] = 'Matakan da aka ba da shawara na gaba ba su samuwa a nan.';
+$string['settings:quiz_next_steps_enabled'] = 'Ba da shawarar matakai na gaba bayan jarrabawar atisaye';
+$string['settings:quiz_next_steps_enabled_desc'] = 'A kunne yake da kansa, kuma ana nuna shi ne kawai a kwasa-kwasan da bin diddigin cancanta yake a kunne. Taƙaitaccen jarrabawar atisaye yana nuna matakai har uku na gaba da aka zaɓa daga tambayoyin da ɗalibin ya yi kuskure, kowanne hanyar haɗi ce zuwa aikin kwas da ɗalibin zai iya buɗewa yanzu, tare da ɗan gajeren dalili. Idan jarrabawar ta yi gajarta da ba za ta nuna komai ba, ko babu wani aiki da ɗalibin zai iya buɗewa wanda ya dace, yana nuna zaɓi ɗaya na bita na gaba ɗaya ba tare da ambaton wani batu ba. Idan shirye-shiryen karatu suna kunne, ɗalibai za su iya ƙara mataki a shirinsu ko su yi watsi da shi. [[tutorshort]] ba ya nuna wannan a lokacin jarrabawar da ake bayar da maki, kuma ba ya amfani da manufofin da aka adana, bayanin koyo, ko bayanan ƙwaƙwalwa.';

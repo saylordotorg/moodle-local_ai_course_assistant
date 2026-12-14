@@ -3756,3 +3756,23 @@ $string['personalization:source_memory'] = 'hakilijigin sɛbɛnw';
 $string['personalization:manage'] = 'Marayalen ɲɛnabɔ';
 
 $string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'Cogoya min na ni mɔnni mara lasegin waati dɔ ye, ci in nana ci, o la a tɛ baara kɛ abada ka kalan sɛbɛn lamara.';
+
+$string['nextsteps:heading'] = 'Ko minnu ka kan ka kɛ ka taa ɲɛ';
+$string['nextsteps:review_label'] = '{$a} lajɛ kokura';
+$string['nextsteps:reason_quiz'] = 'Nin kɔrɔbɔli in na, i ye ɲininkali {$a->missed} fili ɲininkali {$a->asked} cɛma "{$a->objective}" kan.';
+$string['nextsteps:reason_backed'] = 'Nin kɔrɔbɔli in na, i ye ɲininkali {$a->missed} fili ɲininkali {$a->asked} cɛma "{$a->objective}" kan, i ka kalan kɔrɔbɔli fɔlɔ ma se se sɔrɔli ma fɔlɔ.';
+$string['nextsteps:why'] = 'Mun na nin:';
+$string['nextsteps:general_label'] = 'Lajɛli bɛɛ ta';
+$string['nextsteps:general_thin'] = 'Nin kɔrɔbɔli in surunyara kojugu, a t\'a to ka kan kunnafoni kelen na. I ka jaabiw lajɛ ka bɔ san fɛ, o kɔ kalan kɔrɔbɔli wɛrɛ kɛ.';
+$string['nextsteps:general_nolink'] = 'Kalan kɛwale si t\'a la i bɛ se k\'a da sisan min bɛ nin ɲininkaliw ɲɔgɔn ta. I ka jaabiw lajɛ ka bɔ san fɛ, o kɔ kalan kɔrɔbɔli wɛrɛ kɛ.';
+$string['nextsteps:practice'] = 'Kalan kɔrɔbɔli kura';
+$string['nextsteps:add'] = 'A fara n ka kalan jɛkulu kan';
+$string['nextsteps:add_aria'] = 'A fara n ka kalan jɛkulu kan: {$a}';
+$string['nextsteps:added'] = 'A farala i ka kalan jɛkulu kan.';
+$string['nextsteps:dismiss'] = 'A bila';
+$string['nextsteps:dismiss_aria'] = 'Laadili bila: {$a}';
+$string['nextsteps:dismissed'] = 'Laadili bilala. I ka kalan jɛkulu ma yɛlɛma.';
+$string['nextsteps:failed'] = 'A tun tɛ se ka mara. Aw ye a kɛ kokura.';
+$string['nextsteps:unavailable'] = 'Ko minnu ka kan ka kɛ ka taa ɲɛ, olu tɛ yan.';
+$string['settings:quiz_next_steps_enabled'] = 'Ka ko nataw yira kalan kɔrɔbɔli kɔ';
+$string['settings:quiz_next_steps_enabled_desc'] = 'A bɛ taa ni a ye fɔlɔ ye, a bɛ yira kalansow dɔrɔn na kalan se sɔrɔli lajɛ bɛ min na. Kalan kɔrɔbɔli jateminɛ bɛ ko nata saba yira a fɛ, minnu sugandira ɲininkali minnu na kalanden ye fili, u kelen-kelen bɛɛ ye kalan kɛwale ye jɛɲɔgɔnya ye kalanden bɛ se k\'a da sisan, ni sababu surun ye. Ni kɔrɔbɔli surunyara kojugu ka kan ka yɔrɔ yira, wala kalan kɛwale si t\'a la kalanden bɛ se k\'a da min bɛ ɲɔgɔn ta, a bɛ lajɛli bɛɛ ta sugandili kelen yira, a tɛ kunnafoni si ko. Ni kalan jɛkuluw bɛ baara la, kalandenw bɛ se ka ko kelen fara u ka jɛkulu kan wala k\'a bila. [[tutorshort]] tɛ nin yira abada kɔrɔbɔli min bɛ ko sɔrɔ ye, a t\'a ka laɲiniw marali, kalanden ka kalan ɲɛfɔli, wala hakilina sɛbɛnniw baara la.';

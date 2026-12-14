@@ -3767,3 +3767,23 @@ $string['personalization:source_memory'] = 'הערות זיכרון';
 $string['personalization:manage'] = 'ניהול מידע שמור';
 
 $string['privacy:metadata:local_ai_course_assistant_msgs:personalization_paused'] = 'האם ההודעה נשלחה בזמן שההתאמה האישית השמורה הייתה מושהית, כך שלעולם לא תשמש לבניית פרופיל הלמידה.';
+
+$string['nextsteps:heading'] = 'צעדים הבאים מוצעים';
+$string['nextsteps:review_label'] = 'חזור על {$a}';
+$string['nextsteps:reason_quiz'] = 'בחידון הזה טעית ב-{$a->missed} מתוך {$a->asked} שאלות על "{$a->objective}".';
+$string['nextsteps:reason_backed'] = 'בחידון הזה טעית ב-{$a->missed} מתוך {$a->asked} שאלות על "{$a->objective}", והתרגול הקודם שלך בנושא עדיין לא הגיע לשליטה.';
+$string['nextsteps:why'] = 'למה זה:';
+$string['nextsteps:general_label'] = 'חזרה כללית';
+$string['nextsteps:general_thin'] = 'החידון הזה קצר מדי כדי להצביע על נושא אחד. עבור שוב על התשובות שלך למעלה ואז נסה חידון תרגול נוסף.';
+$string['nextsteps:general_nolink'] = 'אין כרגע פעילות בקורס שאפשר לפתוח שמתאימה לשאלות האלה. עבור שוב על התשובות שלך למעלה ואז נסה חידון תרגול נוסף.';
+$string['nextsteps:practice'] = 'חידון תרגול חדש';
+$string['nextsteps:add'] = 'הוסף לתוכנית הלימוד שלי';
+$string['nextsteps:add_aria'] = 'הוסף לתוכנית הלימוד שלי: {$a}';
+$string['nextsteps:added'] = 'נוסף לתוכנית הלימוד שלך.';
+$string['nextsteps:dismiss'] = 'התעלם';
+$string['nextsteps:dismiss_aria'] = 'התעלם מההצעה: {$a}';
+$string['nextsteps:dismissed'] = 'ההצעה נדחתה. תוכנית הלימוד שלך לא השתנתה.';
+$string['nextsteps:failed'] = 'לא ניתן היה לשמור. נסה שוב.';
+$string['nextsteps:unavailable'] = 'צעדים הבאים מוצעים אינם זמינים כאן.';
+$string['settings:quiz_next_steps_enabled'] = 'הצע צעדים הבאים אחרי חידון תרגול';
+$string['settings:quiz_next_steps_enabled_desc'] = 'מופעל כברירת מחדל, ומוצג רק בקורסים שבהם מעקב השליטה מופעל. סיכום חידון התרגול מציג עד שלושה צעדים הבאים שנבחרו מהשאלות שהלומד טעה בהן, כל אחד קישור לפעילות בקורס שהלומד יכול לפתוח עכשיו, עם סיבה קצרה. כשהחידון קצר מדי כדי להצביע על משהו, או כשאין פעילות שהלומד יכול לפתוח שמתאימה, מוצגת אפשרות חזרה כללית אחת ללא שם נושא. כשתוכניות לימוד מופעלות, לומדים יכולים להוסיף צעד לתוכנית שלהם או לדחות אותו. [[tutorshort]] אף פעם לא מציג זאת במהלך ניסיון חידון מוערך, ואינו משתמש ביעדים שמורים, בפרופיל למידה או בהערות זיכרון.';
