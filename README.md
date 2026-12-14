@@ -14,16 +14,28 @@ A 1:37 tour of version 8.4: an answer from the course with a link to its source,
 
 A 4:57 chaptered tour of version 8.4 for admins, teachers and developers: what learners and teachers see, the settings hub, providers, keys and failover, spend caps and branding, the 8.4 answer safety features (guidance rules, claim check, answer audit, review outcomes), what is off by default and the known limits, then privacy and installation. Recorded on a Saylor test site in a test course with test accounts and no student data. Narration is AI-generated.
 
-## Version 8.6.0
+## Version 8.7.0
 
 **Release Date:** December 2026
-**Plugin build:** 2026121401
+**Plugin build:** 2026121402
 **Requires:** Moodle 4.5+ (2024100700). `version.php` declares support for Moodle 4.5 to 5.3; CI covers 4.5, 5.0, 5.1 and 5.3 (5.2 is declared but not tested).
 **Moodle Workplace:** not tested, and not recommended on a multi-tenant site. See [Moodle Workplace](#moodle-workplace) below.
 **License:** GPL v3+
 **Maturity:** Stable. In production on Saylor's Learn and Degrees sites.
 
 See the [Changelog](https://github.com/saylordotorg/moodle-local_ai_course_assistant/wiki/Changelog) for what's new and the [GitHub Releases](https://github.com/saylordotorg/moodle-local_ai_course_assistant/releases) page for the canonical version list.
+
+### What's new in 8.7.0
+
+Learners can attach or paste a screenshot in the chat and ask about it (issue #384). Off by default.
+
+- **Attach or paste one image.** A picture button in the message box, or paste a screenshot (Ctrl+V or Cmd+V). The learner sees a preview, the limits and how the image is handled, and can remove it before sending. One image per message, with a typed question.
+- **Never saved.** The image is sent to the AI provider to answer that one message and is not stored anywhere: no file, no copy in the conversation, the audit log, analytics or logs. The saved message says "[image attached]" instead. The composer says so before sending, so there is nothing extra for data export or deletion.
+- **Checked on the server.** PNG, JPEG or WebP only, identified from the file's own bytes; GIF, SVG, animated images and anything that does not open are refused. Size (4 MB by default) and pixel limits (4096 by default) are settings. The image is re-encoded before sending, which removes EXIF and other metadata.
+- **Only where it can work.** Offered only when the course's chat model (and every failover backup) can read images; otherwise the button is greyed out with the reason. Never on quiz pages or during a graded quiz attempt, and not on the support page.
+- **Nothing is lost when it fails.** If the image can't be used (wrong type, too big, a model that can't read images, a provider error) the question stays in the message box and the learner is told to send it as text or describe the image.
+- **Same caps and rules.** The image counts against the same spend caps and rate limits as text (with a cautious token estimate when the provider doesn't report one). Text inside an image is treated as content, never as instructions, and safety, wellbeing and integrity handling are unchanged. The image itself is not moderated by SOLA; the provider's own safety checks apply.
+- **Admin settings.** **Let learners attach images in chat** (Features, Images in chat), off by default, with **Largest image (MB)** and **Largest image width or height (pixels)** behind it. Each course then turns it on with **Allow images in chat** on its SOLA settings page. With either switch off nothing changes. No upgrade step; purge caches after the upgrade.
 
 ### What's new in 8.6.0
 

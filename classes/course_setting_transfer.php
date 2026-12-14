@@ -64,6 +64,8 @@ class course_setting_transfer {
         'code_sandbox_enabled_course_',
         'flashcards_enabled_course_',
         'english_lock_course_',
+        // 8.7.0 (#384): still needs the site switch, so a restored course cannot turn images on by itself.
+        'image_input_enabled_course_',
         // Mastery and paths.
         'mastery_enabled_course_',
         'mastery_chip_enabled_course_',

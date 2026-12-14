@@ -174,6 +174,9 @@ final class settings_layout_map {
                     'milestones_feature_enabled', 'memory_feature_enabled',
                     'struggle_classifier_enabled', 'personalization_pause_enabled', 'outreach_dryrun'
                 ]],
+                ['new', 'imageinput', [
+                    'image_input_enabled', 'image_input_max_mb', 'image_input_max_px'
+                ]],
             ],
         ],
         'safety' => [

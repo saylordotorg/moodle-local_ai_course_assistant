@@ -34,7 +34,8 @@ define([], function() {
      * @param {Object} callbacks Callback functions
      * @param {Function} callbacks.onToken Called with each token string
      * @param {Function} callbacks.onDone Called when stream completes
-     * @param {Function} callbacks.onError Called on error with error message string
+     * @param {Function} callbacks.onError Called on error with the error message string and (for a server error
+     *     event) the whole event, e.g. {error, imagerefused}
      * @param {Function} [callbacks.onMeta] Called with metadata object (type, pageurl, courseurl, pagetitle)
      * @param {Function} [callbacks.onReplace] 8.4.0: called with {replace, messageid, reason} when a guidance rule
      *     changed the answer already streamed; it arrives before the done event
@@ -131,7 +132,8 @@ define([], function() {
                             const data = JSON.parse(jsonStr);
 
                             if (data.error) {
-                                callbacks.onError(data.error);
+                                // 8.7.0 (#384): the whole event goes along, so a refused image can be told apart.
+                                callbacks.onError(data.error, data);
                                 return;
                             }
 

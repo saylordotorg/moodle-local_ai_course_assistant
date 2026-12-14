@@ -69,6 +69,13 @@ class send_message extends external_api {
                 VALUE_DEFAULT,
                 0
             ),
+            // 8.7.0 (#384): one image (base64), only where image input is on; checked, never stored.
+            'image' => new external_value(
+                PARAM_RAW,
+                'One attached image as base64 (PNG, JPEG or WebP), or empty. Used for this message only and never stored',
+                VALUE_DEFAULT,
+                ''
+            ),
         ]);
     }
 
@@ -78,16 +85,19 @@ class send_message extends external_api {
      * @param int $courseid
      * @param string $message
      * @param int $pageid Course-module id of the current document (0 if none).
+     * @param string $image One attached image as base64, or '' (8.7.0, #384).
      * @return array
      */
-    public static function execute(int $courseid, string $message, int $pageid = 0): array {
+    public static function execute(int $courseid, string $message, int $pageid = 0, string $image = ''): array {
         global $USER;
 
         $params = self::validate_parameters(self::execute_parameters(), [
             'courseid' => $courseid,
             'message' => $message,
             'pageid' => $pageid,
+            'image' => $image,
         ]);
+        unset($image);
 
         $context = \context_course::instance($params['courseid']);
         self::validate_context($context);
@@ -104,6 +114,9 @@ class send_message extends external_api {
         // and reported generically.
         try {
             return self::handle($params, $userid);
+        } catch (\local_ai_course_assistant\image_input_exception $e) {
+            // 8.7.0 (#384): a refused image is an answer the learner can act on, not an error.
+            return ['response' => $e->getMessage(), 'success' => false];
         } catch (\moodle_exception $e) {
             throw $e;
         } catch (\Throwable $e) {
@@ -172,6 +185,24 @@ class send_message extends external_api {
             ];
         }
 
+        // 8.7.0 (#384): an attached image is checked before anything is stored (as in sse.php). A refusal stores
+        // nothing and says, in plain words, how to carry on in text.
+        $imageturn = null;
+        if ($params['image'] !== '') {
+            try {
+                $imageturn = \local_ai_course_assistant\image_input::prepare(
+                    (string) $params['image'],
+                    (int) $params['courseid'],
+                    (int) $params['pageid']
+                );
+            } catch (\local_ai_course_assistant\image_input_exception $imageerr) {
+                \local_ai_course_assistant\audit_logger::log('image_refused', $userid, (int) $params['courseid'],
+                    ['reason' => $imageerr->reason]);
+                return ['response' => $imageerr->getMessage(), 'success' => false];
+            }
+            $params['image'] = '';
+        }
+
         $conv = conversation_manager::get_or_create_conversation($userid, $params['courseid']);
 
         // Save user message.
@@ -180,7 +211,8 @@ class send_message extends external_api {
             $userid,
             $params['courseid'],
             'user',
-            $params['message'],
+            $imageturn !== null
+                ? \local_ai_course_assistant\image_input::stored_text($params['message']) : $params['message'],
             0,
             '',
             null,
@@ -272,6 +304,12 @@ class send_message extends external_api {
             $paused
         );
         $history = \local_ai_course_assistant\history_selector::select_for_api($conv->id, $params['message']);
+        $calloptions = [];
+        if ($imageturn !== null) {
+            // 8.7.0 (#384): the prompt-injection guard and the image itself, for this call only.
+            $systemprompt .= \local_ai_course_assistant\image_input::PROMPT_GUARD;
+            $calloptions['attachment'] = \local_ai_course_assistant\image_input::attachment($imageturn);
+        }
 
         // Get AI response.
         //
@@ -289,7 +327,13 @@ class send_message extends external_api {
             // A chat turn: remember a repaired or shortened history that worked (v7.8.8).
             $provider->enable_history_memory();
         }
-        $response = $provider->chat_completion($systemprompt, $history);
+        // 8.7.0 (#384): the model that will answer, and every failover backup, must read images.
+        if ($imageturn !== null && !\local_ai_course_assistant\image_input::provider_reads_images($provider)) {
+            throw new \local_ai_course_assistant\image_input_exception('model');
+        }
+        $response = $calloptions
+            ? $provider->chat_completion($systemprompt, $history, $calloptions)
+            : $provider->chat_completion($systemprompt, $history);
         $tokenusage = $provider->get_last_token_usage();
 
         // Strip protocol markers BEFORE the row is stored, not after it is read.
@@ -313,7 +357,12 @@ class send_message extends external_api {
         // answer is returned whole, so there is no replace event. As in sse.php, a correct rule retries only on a
         // held (risky, enforce) question and warns otherwise. What is stored is exactly what is returned.
         $answercheck = self::check_answer((string) $response, $params, $userid, $provider, $systemprompt, $history,
-            $retrievedchunks, $tokenusage);
+            $retrievedchunks, $tokenusage, $calloptions);
+        if ($imageturn !== null) {
+            // 8.7.0 (#384): the image counts against the same caps as text (conservative estimate when unreported).
+            $tokenusage = \local_ai_course_assistant\image_input::count_tokens($tokenusage, $imageturn,
+                (string) $provider->model_id());
+        }
         $response = $answercheck['text'];
         if ($answercheck['retryraw'] !== null) {
             // The learner gets the retry: its markers give the source pill.
@@ -379,7 +428,9 @@ class send_message extends external_api {
                 'courseid' => (int) $params['courseid'],
                 'cmid' => ((int) $params['pageid']) ?: null,
                 'mode' => 'text',
-                'question' => (string) $params['message'],
+                'question' => $imageturn !== null
+                    ? \local_ai_course_assistant\image_input::stored_text((string) $params['message'])
+                    : (string) $params['message'],
                 'answer' => $response,
                 'model' => $tokenusage['model'] ?? null,
                 'provider' => (string) ($effectivecfg['provider'] ?? get_config('local_ai_course_assistant', 'provider')),
@@ -414,12 +465,14 @@ class send_message extends external_api {
      * @param array $history the history sent with the question
      * @param array $retrievedchunks rag_retriever::retrieve() rows
      * @param array|null $tokenusage the turn's usage; a retry's tokens are added to it (billed on the same row)
+     * @param array $calloptions provider options of the turn (8.7.0: the attached image), sent with a retry too
      * @return array{text: string, validators: array[], checked: array, retryraw: ?string} text is what to store and
      *     return; validators and checked go to answer_audit::record_answer(); retryraw is the delivered retry's raw
      *     reply, or null when the first reply (or a safe message) is delivered
      */
     private static function check_answer(string $response, array $params, int $userid, base_provider $provider,
-            string $systemprompt, array $history, array $retrievedchunks, ?array &$tokenusage): array {
+            string $systemprompt, array $history, array $retrievedchunks, ?array &$tokenusage,
+            array $calloptions = []): array {
         $courseid = (int) $params['courseid'];
         $question = (string) $params['message'];
         $guardctx = [
@@ -443,11 +496,13 @@ class send_message extends external_api {
             }
             $retryraw = null;
             $retry = function (string $instruction) use ($provider, $systemprompt, $history, $guarded, $guardctx,
-                    &$tokenusage, &$retryraw): string {
+                    &$tokenusage, &$retryraw, $calloptions): string {
                 $retryhistory = $history;
                 $retryhistory[] = ['role' => 'assistant', 'content' => $guarded];
                 $retryhistory[] = ['role' => 'user', 'content' => $instruction];
-                $raw = (string) $provider->chat_completion($systemprompt, $retryhistory);
+                $raw = (string) ($calloptions
+                    ? $provider->chat_completion($systemprompt, $retryhistory, $calloptions)
+                    : $provider->chat_completion($systemprompt, $retryhistory));
                 $retryusage = $provider->get_last_token_usage();
                 foreach (['prompt_tokens', 'completion_tokens', 'reasoning_tokens'] as $k) {
                     if (isset($retryusage[$k])) {

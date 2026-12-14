@@ -95,6 +95,11 @@ $clientprovider  = optional_param('provider', '', PARAM_ALPHA);            // Ad
 // PARAM_ALPHANUMEXT would strip; PARAM_TEXT is lossless for those and strips
 // markup, and trim() preserves the previous PARAM_RAW_TRIMMED behaviour.
 $clientmodel     = trim(optional_param('model', '', PARAM_TEXT));
+// 8.7.0 (#384): one attached image, base64, or '' (the only value a browser sends while image input is off).
+// PARAM_RAW because image_input::prepare() decodes it strictly itself. It is checked before anything is stored, held in
+// memory for this request only and never written anywhere; the request copies are dropped at once.
+$imagedata       = optional_param('image', '', PARAM_RAW);
+unset($_POST['image'], $_REQUEST['image']);
 
 // Log-only mode: record a cost/usage entry without calling the AI provider.
 if ($logonly) {
@@ -354,6 +359,8 @@ function local_ai_course_assistant_sse_keepalive(): void {
     flush();
 }
 
+// 8.7.0 (#384): the checked image for this turn, or null (always null while image input is off).
+$imageturn = null;
 try {
     $userid = $USER->id;
 
@@ -439,6 +446,21 @@ try {
         exit;
     }
 
+    // 8.7.0 (#384): an attached image is checked here, before the question is stored or anything is spent: the site
+    // and course switches, the page (never a quiz), the bytes (type by magic bytes, size, pixels, decodes; re-encoded
+    // without metadata) and the configured model. A refused image stops the turn with a plain reason; the browser
+    // puts the question back in the box so it can be sent as text. Nothing is stored for a refused image.
+    if ($imagedata !== '') {
+        try {
+            $imageturn = \local_ai_course_assistant\image_input::prepare((string) $imagedata, (int) $courseid, (int) $pageid);
+        } catch (\local_ai_course_assistant\image_input_exception $imageerr) {
+            audit_logger::log('image_refused', $userid, $courseid, ['reason' => $imageerr->reason]);
+            local_ai_course_assistant_sse_send(['error' => $imageerr->getMessage(), 'imagerefused' => $imageerr->reason]);
+            exit;
+        }
+        $imagedata = '';
+    }
+
     // Save user message with interaction context. A resend after the language
     // question is the question the history already holds, so it is not stored twice.
     $usermsgid = $resend ? 0 : conversation_manager::add_message(
@@ -446,7 +468,8 @@ try {
         $userid,
         $courseid,
         'user',
-        $message,
+        // 8.7.0 (#384): with an image, the text plus a placeholder; the image itself is never stored.
+        $imageturn !== null ? \local_ai_course_assistant\image_input::stored_text($message) : $message,
         0,
         '',
         null,
@@ -689,6 +712,12 @@ try {
         }
     }
 
+    // 8.7.0 (#384): a turn with an image gets the prompt-injection guard (text inside images is content, never
+    // instructions). Appended after the cached prompt, so a turn without an image is byte-identical.
+    if ($imageturn !== null) {
+        $systemprompt .= \local_ai_course_assistant\image_input::PROMPT_GUARD;
+    }
+
     // v6.2.0: history_mode-aware selection. In semantic mode this keeps only
     // recent turns relevant to the current question (plus the latest pair),
     // so stale off-topic history does not inflate cost or invite drift; in
@@ -727,18 +756,23 @@ try {
         $premiumdecision = \local_ai_course_assistant\premium_router::decide($message, $courseid);
         if (!empty($premiumdecision['escalate'])) {
             try {
-                $provider = base_provider::create_for_comparison(
+                $escalated = base_provider::create_for_comparison(
                     $premiumdecision['provider'],
                     $premiumdecision['model'],
                     $courseid
                 );
-                $effectiveprovidername = $premiumdecision['provider'];
-                \local_ai_course_assistant\premium_router::log_decision(
-                    (int) $conv->id,
-                    (int) $USER->id,
-                    $courseid,
-                    $premiumdecision
-                );
+                // 8.7.0 (#384): a turn with an image stays on the workhorse when the premium model can't read it.
+                if ($imageturn === null
+                        || \local_ai_course_assistant\image_input::provider_reads_images($escalated)) {
+                    $provider = $escalated;
+                    $effectiveprovidername = $premiumdecision['provider'];
+                    \local_ai_course_assistant\premium_router::log_decision(
+                        (int) $conv->id,
+                        (int) $USER->id,
+                        $courseid,
+                        $premiumdecision
+                    );
+                }
             } catch (\Throwable $e) {
                 debugging('premium_router escalation failed, staying on workhorse: '
                     . $e->getMessage(), DEBUG_DEVELOPER);
@@ -746,10 +780,20 @@ try {
         }
     }
 
+    // 8.7.0 (#384): the model that will actually answer (a spend-cap failover, the admin picker, every failover
+    // backup) must read images; otherwise the turn is refused in plain words rather than answered without the image.
+    if ($imageturn !== null && !\local_ai_course_assistant\image_input::provider_reads_images($provider)) {
+        throw new \local_ai_course_assistant\image_input_exception('model');
+    }
+
     $fullresponse = '';
 
     // Pass max_tokens from config (0 = no limit / provider default).
     $streamoptions = [];
+    if ($imageturn !== null) {
+        // 8.7.0 (#384): the image rides on this call (and on a guidance-rule retry) only, from memory.
+        $streamoptions['attachment'] = \local_ai_course_assistant\image_input::attachment($imageturn);
+    }
     $maxtokens = (int) get_config('local_ai_course_assistant', 'max_tokens');
     if ($maxtokens > 0) {
         $streamoptions['max_tokens'] = $maxtokens;
@@ -1037,6 +1081,10 @@ try {
         ) {
             if ($provider->can_retry_with_default_model()) {
                 $provider->use_default_model();
+                // 8.7.0 (#384): never retry an image on a default model that can't read it.
+                if ($imageturn !== null && !\local_ai_course_assistant\image_input::provider_reads_images($provider)) {
+                    throw new \local_ai_course_assistant\image_input_exception('model');
+                }
                 $fullresponse = '';
                 $carry = '';
                 $provider->chat_completion_stream($systemprompt, $history, $streamfilter, $streamoptions);
@@ -1253,6 +1301,12 @@ try {
     // provider reported neither, so analytics can distinguish "no cache
     // support" from "cache missed" (0).
     $cachedtokens = $tokenusage['cached_tokens'] ?? $tokenusage['cache_read_tokens'] ?? null;
+    // 8.7.0 (#384): the image counts against the same spend caps as text; a provider count that evidently left it
+    // out gets the conservative estimate added (image_input::count_tokens()).
+    if ($imageturn !== null) {
+        $tokenusage = \local_ai_course_assistant\image_input::count_tokens($tokenusage, $imageturn,
+            (string) $provider->model_id());
+    }
     // v7.8.4: remember the source pill this answer showed, from the raw reply
     // (the stored copy has the markers stripped), so history can show it again.
     $sourcetag = \local_ai_course_assistant\protocol_markers::derive_source(
@@ -1312,7 +1366,8 @@ try {
         'courseid' => (int) $courseid,
         'cmid' => $pageid ?: null,
         'mode' => 'text',
-        'question' => (string) $message,
+        'question' => $imageturn !== null
+            ? \local_ai_course_assistant\image_input::stored_text((string) $message) : (string) $message,
         'answer' => $cleanresponse,
         'model' => $tokenusage['model'] ?? null,
         'provider' => $providername,
@@ -1502,6 +1557,10 @@ try {
     if (!empty($e->debuginfo) && !empty($CFG->debugdeveloper) && is_siteadmin($USER->id)) {
         $errmsg .= ' [' . $e->debuginfo . ']';
     }
+    // 8.7.0 (#384): a vendor error that quotes the request must not carry the image into a log or the browser.
+    if (!empty($imageturn)) {
+        $errmsg = \local_ai_course_assistant\image_input::scrub($errmsg, $imageturn);
+    }
     // v5.3.7: always write the underlying error to debugging() and the
     // audit log so an admin can diagnose mid-chat failures from the
     // server-side logs even when the learner-facing message is generic.
@@ -1560,8 +1619,12 @@ try {
         // that content-filter bodies quote back and no pattern can catch.
         $auditentry = ['kind' => get_class($e), 'msg' => $errmsg, 'pageid' => (int)($pageid ?? 0)];
         if (!empty($e->debuginfo) && is_string($e->debuginfo)) {
+            $auditdetail = (string) $e->debuginfo;
+            if (!empty($imageturn)) {
+                $auditdetail = \local_ai_course_assistant\image_input::scrub($auditdetail, $imageturn);
+            }
             $auditentry['detail'] = \core_text::substr(
-                \local_ai_course_assistant\security::redact_secrets((string) $e->debuginfo),
+                \local_ai_course_assistant\security::redact_secrets($auditdetail),
                 0,
                 500
             );
@@ -1587,11 +1650,16 @@ try {
         $learnernotice ?? '', $provider ?? null,
         $failedoutcome
     );
-    local_ai_course_assistant_sse_send(['error' => $errmsg]);
+    // 8.7.0 (#384): a refused image says why, so the browser puts the question back in the box.
+    local_ai_course_assistant_sse_send($e instanceof \local_ai_course_assistant\image_input_exception
+        ? ['error' => $errmsg, 'imagerefused' => $e->reason] : ['error' => $errmsg]);
 } catch (\Throwable $e) {
     // Send actual message in debug mode, generic otherwise.
     global $CFG, $USER;
     $errmsg = get_class($e) . ': ' . $e->getMessage();
+    if (!empty($imageturn)) {
+        $errmsg = \local_ai_course_assistant\image_input::scrub($errmsg, $imageturn);
+    }
     // A raw Throwable is not a learner-facing message. Leave the notice empty
     // so the neutral fallback is stored rather than a class name.
     $learnernotice = '';
@@ -1626,6 +1694,10 @@ try {
             ? (string) $e->debuginfo
             : '';
         $entry = ['kind' => get_class($e), 'msg' => $e->getMessage(), 'pageid' => (int)($pageid ?? 0)];
+        if (!empty($imageturn)) {
+            $entry['msg'] = \local_ai_course_assistant\image_input::scrub((string) $entry['msg'], $imageturn);
+            $detail = \local_ai_course_assistant\image_input::scrub($detail, $imageturn);
+        }
         if ($detail !== '') {
             // v7.4.2: redacted before persisting, for the reason spelled out on
             // the moodle_exception handler above. This handler has written raw

@@ -393,6 +393,8 @@ class provider implements
             'submission' => 'privacy:metadata:ai_provider:submission',
             'videoframes' => 'privacy:metadata:ai_provider:videoframes',
             'otherproviders' => 'privacy:metadata:ai_provider:otherproviders',
+            // 8.7.0 (#384): sent for one message only and never stored, so no export or erasure path is needed.
+            'image' => 'privacy:metadata:ai_provider:image',
         ], 'privacy:metadata:ai_provider');
 
         $collection->add_external_location_link('voice_provider', [

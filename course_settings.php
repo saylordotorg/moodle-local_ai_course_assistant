@@ -190,6 +190,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $englishlock = optional_param('english_lock', 0, PARAM_INT);
     set_config('english_lock_course_' . $courseid, $englishlock, 'local_ai_course_assistant');
 
+    // 8.7.0 (#384): images in chat for this course. The control renders only while the site switch is on, so the
+    // stored value is touched only then (an unrelated save while it is off keeps the course's choice).
+    if (\local_ai_course_assistant\image_input::site_enabled()) {
+        set_config(
+            \local_ai_course_assistant\image_input::COURSE_PREFIX . $courseid,
+            optional_param('image_input', 0, PARAM_BOOL) ? '1' : '0',
+            'local_ai_course_assistant'
+        );
+    }
+
     // Supplemental courses — per-course override. An empty value REMOVES the
     // override so the course falls back to the site-wide list; that is why this
     // unsets rather than storing '', which would read as "supplement with
@@ -791,6 +801,17 @@ $templatedata = [
     'englishlocktoggle' => get_string('coursesettings:english_lock_toggle', 'local_ai_course_assistant'),
     'englishlockenabled' => (bool) $englishlockenabled,
     'englishlockhelp' => \local_ai_course_assistant\branding::str('coursesettings:english_lock_help'),
+
+    // 8.7.0 (#384): images in chat, shown only while the site switch is on.
+    'showimageinput' => \local_ai_course_assistant\image_input::site_enabled(),
+    'imageinputheading' => get_string('coursesettings:image_input_heading', 'local_ai_course_assistant'),
+    'imageinputdesc' => get_string('coursesettings:image_input_desc', 'local_ai_course_assistant'),
+    'imageinputtoggle' => get_string('coursesettings:image_input_toggle', 'local_ai_course_assistant'),
+    'imageinputenabled' => get_config('local_ai_course_assistant',
+        \local_ai_course_assistant\image_input::COURSE_PREFIX . $courseid) === '1',
+    'imageinputmodel' => \local_ai_course_assistant\image_input::configured_model_reads_images((int) $courseid)
+        ? get_string('coursesettings:image_input_model_ok', 'local_ai_course_assistant')
+        : get_string('coursesettings:image_input_model_no', 'local_ai_course_assistant'),
 
     // Voice Tab. The description's {$a} is a <strong>-wrapped state word, so
     // the template emits it unescaped.

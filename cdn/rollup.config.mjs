@@ -71,7 +71,7 @@ export function buildBundle() {
     // (v5.9.0) is depended on by chat; omitting it broke the CDN drawer on prod.
     const modules = [
         'markdown', 'audio_player', 'sse_client', 'speech', 'voice_safety', 'realtime', 'gemini_live',
-        'voice', 'repository', 'quiz', 'i18n_strings', 'avatar_motion', 'ui', 'path_map', 'chat',
+        'voice', 'repository', 'quiz', 'i18n_strings', 'avatar_motion', 'ui', 'path_map', 'image_input', 'chat',
     ];
 
     const amdSources = modules.map(name => {

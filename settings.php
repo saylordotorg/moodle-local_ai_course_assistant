@@ -3574,6 +3574,31 @@ if ($hassiteconfig) {
         '1'
     ));
 
+    // 8.7.0 (#384): learners may attach one image to a chat message. Off by default, and off in every course until
+    // that course allows it too (course settings page). The two limits are shown only while the switch is on.
+    $settings->add(new admin_setting_configcheckbox(
+        'local_ai_course_assistant/' . \local_ai_course_assistant\image_input::SETTING,
+        get_string('settings:image_input_enabled', 'local_ai_course_assistant'),
+        \local_ai_course_assistant\branding::apply(get_string('settings:image_input_enabled_desc', 'local_ai_course_assistant')),
+        '0'
+    ));
+    $settings->add(new \local_ai_course_assistant\admin_setting_bounded_int(
+        'local_ai_course_assistant/image_input_max_mb',
+        get_string('settings:image_input_max_mb', 'local_ai_course_assistant'),
+        get_string('settings:image_input_max_mb_desc', 'local_ai_course_assistant'),
+        (string) \local_ai_course_assistant\image_input::DEFAULT_MAX_MB,
+        \local_ai_course_assistant\image_input::MAX_MB_RANGE[0],
+        \local_ai_course_assistant\image_input::MAX_MB_RANGE[1]
+    ));
+    $settings->add(new \local_ai_course_assistant\admin_setting_bounded_int(
+        'local_ai_course_assistant/image_input_max_px',
+        get_string('settings:image_input_max_px', 'local_ai_course_assistant'),
+        get_string('settings:image_input_max_px_desc', 'local_ai_course_assistant'),
+        (string) \local_ai_course_assistant\image_input::DEFAULT_MAX_PX,
+        \local_ai_course_assistant\image_input::MAX_PX_RANGE[0],
+        \local_ai_course_assistant\image_input::MAX_PX_RANGE[1]
+    ));
+
     // Dry-run mode. When on, milestone email task logs intent without
     // sending — safe way to verify cooldown + consent logic on a fresh
     // install before going live.
@@ -3678,6 +3703,7 @@ if ($hassiteconfig) {
             'whatsapp_from_number', 'whatsapp_blocked_countries',
         ],
         'inactivity_reminder_enabled' => ['inactivity_threshold_days'],
+        'image_input_enabled' => ['image_input_max_mb', 'image_input_max_px'],
         'survey_enabled' => ['survey_trigger_messages', 'survey_frequency'],
 
         // Safety, integrity, mastery, Soapbox.

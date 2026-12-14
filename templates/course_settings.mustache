@@ -162,6 +162,12 @@
         "englishlocktoggle": "Always respond in English",
         "englishlockenabled": false,
         "englishlockhelp": "The student's language preference will be overridden.",
+        "showimageinput": true,
+        "imageinputheading": "Images in chat",
+        "imageinputdesc": "Let learners in this course attach or paste one image with a chat message.",
+        "imageinputtoggle": "Allow images in chat",
+        "imageinputenabled": false,
+        "imageinputmodel": "This course's chat model can read images.",
         "voicetabtitle": "Voice Tab",
         "voicetabdesc": "Control the Voice Tab for this course. Currently <strong>enabled</strong>.",
         "voicetabselect": {"hasid": true, "id": "voice_tab", "name": "voice_tab",
@@ -544,6 +550,25 @@
                 </div>
             </div>
         </div>
+
+        {{#showimageinput}}
+        <div class="card mb-3">
+            <div class="card-header">
+                <h5 class="mb-0">{{imageinputheading}}</h5>
+            </div>
+            <div class="card-body">
+                <p class="text-muted">{{imageinputdesc}}</p>
+                <div>
+                    <input type="checkbox" role="switch"
+                           id="aica-image-input" name="image_input" value="1"
+                           aria-describedby="aica-image-input-model"
+                           {{#imageinputenabled}}checked{{/imageinputenabled}}>
+                    <label class="form-check-label" for="aica-image-input">{{imageinputtoggle}}</label>
+                </div>
+                <small class="form-text text-muted" id="aica-image-input-model">{{imageinputmodel}}</small>
+            </div>
+        </div>
+        {{/showimageinput}}
 
         <div class="card mb-3">
             <div class="card-header">

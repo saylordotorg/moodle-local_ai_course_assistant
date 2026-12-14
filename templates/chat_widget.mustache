@@ -89,6 +89,20 @@
         "personalizationpaused": false,
         "personalizationmanageurl": "https://example.invalid/local/ai_course_assistant/settings_user.php?courseid=2",
         "personalizationtogglefailed": "Could not change personalization. Please try again.",
+        "imageinput": true,
+        "imagemodelok": true,
+        "imagemaxbytes": 4194304,
+        "imagemaxpx": 4096,
+        "imagelimits": "PNG, JPEG or WebP, up to 4 MB and 4096 pixels wide or tall. One image per message.",
+        "imageunavailable": "",
+        "imageerrtype": "That file can't be used.",
+        "imageerrtoolarge": "That image is larger than 4 MB.",
+        "imageerrdimensions": "That image is more than 4096 pixels wide or tall.",
+        "imageerrunreadable": "That image couldn't be read.",
+        "imageerrone": "Only one image can go with a message.",
+        "imagefailed": "The image couldn't be used for this question.",
+        "imageadded": "Image attached.",
+        "imageremoved": "Image removed.",
         "startersjson": "[{\"key\":\"help-page\",\"name\":\"Help with this page\"}]",
         "hasstarterdata": true,
         "starters": [
@@ -847,6 +861,44 @@
                 <template class="local-ai-course-assistant__pers-paused-text">{{#str}}personalization:paused_status, local_ai_course_assistant{{/str}} <a href="{{personalizationmanageurl}}" target="_blank" rel="noopener">{{#str}}personalization:manage, local_ai_course_assistant{{/str}}</a></template>
             </div>
             {{/personalizationcontrol}}
+            {{#imageinput}}
+            {{! 8.7.0 (#384): one image per message (attach or paste). Rendered only when the site and the course allow
+                it and never on a quiz page. The preview shows the limits and the retention statement before sending.
+                Messages for the live region and the errors are pre-rendered here, so the module needs no string
+                fetch. The server checks everything again. }}
+            <div class="local-ai-course-assistant__img"
+                 data-maxbytes="{{imagemaxbytes}}"
+                 data-maxpx="{{imagemaxpx}}"
+                 data-modelok="{{#imagemodelok}}1{{/imagemodelok}}{{^imagemodelok}}0{{/imagemodelok}}"
+                 data-errtype="{{imageerrtype}}"
+                 data-errtoolarge="{{imageerrtoolarge}}"
+                 data-errdimensions="{{imageerrdimensions}}"
+                 data-errunreadable="{{imageerrunreadable}}"
+                 data-errone="{{imageerrone}}"
+                 data-failed="{{imagefailed}}"
+                 data-added="{{imageadded}}"
+                 data-removed="{{imageremoved}}">
+                <input type="file" class="local-ai-course-assistant__img-file" accept="image/png,image/jpeg,image/webp"
+                       tabindex="-1" aria-hidden="true" hidden>
+                <div class="local-ai-course-assistant__img-preview" hidden>
+                    <img class="local-ai-course-assistant__img-thumb" alt="{{#str}}imageinput:preview_alt, local_ai_course_assistant{{/str}}">
+                    <div class="local-ai-course-assistant__img-text">
+                        <span class="local-ai-course-assistant__img-retention">{{#str}}imageinput:retention, local_ai_course_assistant{{/str}}</span>
+                        <span class="local-ai-course-assistant__img-limits">{{imagelimits}}</span>
+                    </div>
+                    <button type="button" class="local-ai-course-assistant__img-remove"
+                            aria-label="{{#str}}imageinput:remove, local_ai_course_assistant{{/str}}"
+                            title="{{#str}}imageinput:remove, local_ai_course_assistant{{/str}}">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+                            <path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+                        </svg>
+                    </button>
+                </div>
+                <p class="local-ai-course-assistant__img-error" role="alert" hidden></p>
+                <span id="local-ai-course-assistant-img-hint" class="local-ai-course-assistant__vh">{{imagelimits}} {{#str}}imageinput:retention, local_ai_course_assistant{{/str}} {{imageunavailable}}</span>
+                <span class="local-ai-course-assistant__img-status local-ai-course-assistant__vh" role="status" aria-live="polite"></span>
+            </div>
+            {{/imageinput}}
             <div class="local-ai-course-assistant__composer-card">
                 <textarea class="local-ai-course-assistant__input"
                           placeholder="{{#str}}chat:placeholder, local_ai_course_assistant{{/str}}"
@@ -878,6 +930,18 @@
                     </div>
                     {{/showmodelpicker}}
                     <div class="local-ai-course-assistant__composer-right">
+                        {{#imageinput}}
+                        <button class="local-ai-course-assistant__btn-image"
+                                type="button"
+                                aria-label="{{#str}}imageinput:attach, local_ai_course_assistant{{/str}}"
+                                aria-describedby="local-ai-course-assistant-img-hint"
+                                {{#imagemodelok}}title="{{#str}}imageinput:attach, local_ai_course_assistant{{/str}}: {{imagelimits}}"{{/imagemodelok}}
+                                {{^imagemodelok}}title="{{imageunavailable}}" disabled{{/imagemodelok}}>
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                                <path d="M21 19V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2zM8.5 13.5l2.5 3 3.5-4.5 4.5 6H5l3.5-4.5z"/>
+                            </svg>
+                        </button>
+                        {{/imageinput}}
                         {{#voiceenabled}}
                         <button class="local-ai-course-assistant__btn-mic"
                                 title="{{#str}}chat:mic, local_ai_course_assistant{{/str}}"

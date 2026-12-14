@@ -467,6 +467,16 @@ class failover_chain implements provider_interface {
     }
 
     /**
+     * Every provider this chain may call, primary first (8.7.0, #384: an attached image is sent only when every
+     * member can read it, so a text-only backup never answers as if it had seen the image).
+     *
+     * @return provider_interface[]
+     */
+    public function members(): array {
+        return array_map(fn(array $entry) => $entry['provider'], $this->build_chain());
+    }
+
+    /**
      * Build the full chain ordered (primary first, then fallbacks).
      *
      * @return array<int, array{provider: provider_interface, label: string}>
