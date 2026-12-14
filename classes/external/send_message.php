@@ -196,8 +196,12 @@ class send_message extends external_api {
                     (int) $params['pageid']
                 );
             } catch (\local_ai_course_assistant\image_input_exception $imageerr) {
-                \local_ai_course_assistant\audit_logger::log('image_refused', $userid, (int) $params['courseid'],
-                    ['reason' => $imageerr->reason]);
+                \local_ai_course_assistant\audit_logger::log(
+                    'image_refused',
+                    $userid,
+                    (int) $params['courseid'],
+                    ['reason' => $imageerr->reason]
+                );
                 return ['response' => $imageerr->getMessage(), 'success' => false];
             }
             $params['image'] = '';
@@ -360,8 +364,11 @@ class send_message extends external_api {
             $retrievedchunks, $tokenusage, $calloptions);
         if ($imageturn !== null) {
             // 8.7.0 (#384): the image counts against the same caps as text (conservative estimate when unreported).
-            $tokenusage = \local_ai_course_assistant\image_input::count_tokens($tokenusage, $imageturn,
-                (string) $provider->model_id());
+            $tokenusage = \local_ai_course_assistant\image_input::count_tokens(
+                $tokenusage,
+                $imageturn,
+                (string) $provider->model_id()
+            );
         }
         $response = $answercheck['text'];
         if ($answercheck['retryraw'] !== null) {

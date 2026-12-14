@@ -762,8 +762,9 @@ try {
                     $courseid
                 );
                 // 8.7.0 (#384): a turn with an image stays on the workhorse when the premium model can't read it.
-                if ($imageturn === null
-                        || \local_ai_course_assistant\image_input::provider_reads_images($escalated)) {
+                $imageok = $imageturn === null
+                    || \local_ai_course_assistant\image_input::provider_reads_images($escalated);
+                if ($imageok) {
                     $provider = $escalated;
                     $effectiveprovidername = $premiumdecision['provider'];
                     \local_ai_course_assistant\premium_router::log_decision(
@@ -1304,8 +1305,11 @@ try {
     // 8.7.0 (#384): the image counts against the same spend caps as text; a provider count that evidently left it
     // out gets the conservative estimate added (image_input::count_tokens()).
     if ($imageturn !== null) {
-        $tokenusage = \local_ai_course_assistant\image_input::count_tokens($tokenusage, $imageturn,
-            (string) $provider->model_id());
+        $tokenusage = \local_ai_course_assistant\image_input::count_tokens(
+            $tokenusage,
+            $imageturn,
+            (string) $provider->model_id()
+        );
     }
     // v7.8.4: remember the source pill this answer showed, from the raw reply
     // (the stored copy has the markers stripped), so history can show it again.

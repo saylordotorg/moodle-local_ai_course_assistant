@@ -120,6 +120,16 @@ class image_input {
     }
 
     /**
+     * Is the course's own switch on (whatever the site switch says)? For the course settings page.
+     *
+     * @param int $courseid
+     * @return bool
+     */
+    public static function course_switch_on(int $courseid): bool {
+        return get_config('local_ai_course_assistant', self::COURSE_PREFIX . $courseid) === '1';
+    }
+
+    /**
      * Size cap in bytes.
      *
      * @return int
@@ -187,7 +197,7 @@ class image_input {
             '/^gpt-[5-9]/', '/^o1(-\d{4}|$)/', '/^o3(-pro|-\d{4}|$)/', '/^o4-mini/',
             // Google.
             '/^gemini-(1\.5|[2-9])/', '/^gemini-(flash|pro)(-lite)?-latest/', '/^gemma-3/',
-            // xAI.
+            // Grok (xAI).
             '/^grok-(2-vision|vision|[4-9])/',
             // Open models whose name says they see.
             '/^pixtral/', '/vision/', '/llava/', '/(^|[-_.])vl($|[-_.])/', '/^llama-4/',

@@ -469,6 +469,20 @@ final class lang_completeness_test extends \basic_testcase {
         // 8.4.2: what a learner is told when a support ticket could not be created. English first.
         'chat:escalation_failed',
         'chat:escalation_failed_noemail',
+        // 8.7.0 (#384): the admin and course-settings strings for images in chat. English first; the learner
+        // strings are translated.
+        'layout:imageinput',
+        'settings:image_input_enabled',
+        'settings:image_input_enabled_desc',
+        'settings:image_input_max_mb',
+        'settings:image_input_max_mb_desc',
+        'settings:image_input_max_px',
+        'settings:image_input_max_px_desc',
+        'coursesettings:image_input_heading',
+        'coursesettings:image_input_desc',
+        'coursesettings:image_input_toggle',
+        'coursesettings:image_input_model_ok',
+        'coursesettings:image_input_model_no',
     ];
 
     /**

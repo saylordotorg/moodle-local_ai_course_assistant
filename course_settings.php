@@ -807,8 +807,7 @@ $templatedata = [
     'imageinputheading' => get_string('coursesettings:image_input_heading', 'local_ai_course_assistant'),
     'imageinputdesc' => get_string('coursesettings:image_input_desc', 'local_ai_course_assistant'),
     'imageinputtoggle' => get_string('coursesettings:image_input_toggle', 'local_ai_course_assistant'),
-    'imageinputenabled' => get_config('local_ai_course_assistant',
-        \local_ai_course_assistant\image_input::COURSE_PREFIX . $courseid) === '1',
+    'imageinputenabled' => \local_ai_course_assistant\image_input::course_switch_on((int) $courseid),
     'imageinputmodel' => \local_ai_course_assistant\image_input::configured_model_reads_images((int) $courseid)
         ? get_string('coursesettings:image_input_model_ok', 'local_ai_course_assistant')
         : get_string('coursesettings:image_input_model_no', 'local_ai_course_assistant'),
