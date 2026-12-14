@@ -323,8 +323,12 @@ define(['core/str', 'local_ai_course_assistant/ui'], function(Str, UI) {
      * @param {Array}       questions   Array of question objects from the API
      * @param {string}      topic       Quiz topic label
      * @param {Function}    onFinish    Called with (score, total, topic) on first completion
+     * @param {Function}    onExit      Called when the learner leaves the summary
+     * @param {Function}    onAnswer    Called with {questionId, objectiveid, iscorrect} per answer
+     * @param {Object}      nextSteps   8.6.0 (#382), optional: {fetch(results), respond(action, response), onPractice()}.
+     *                                  Only the first run of a quiz passes it; a retake shows no suggestions.
      */
-    const init = function(container, questions, topic, onFinish, onExit, onAnswer) {
+    const init = function(container, questions, topic, onFinish, onExit, onAnswer, nextSteps) {
         const state = {
             questions: questions,
             currentIndex: 0,
@@ -339,7 +343,7 @@ define(['core/str', 'local_ai_course_assistant/ui'], function(Str, UI) {
         const renderCurrent = function() {
             quizEl.innerHTML = '';
             if (state.currentIndex >= state.questions.length) {
-                renderSummary(quizEl, state, topic, onFinish, onExit, container);
+                renderSummary(quizEl, state, topic, onFinish, onExit, container, nextSteps);
             } else {
                 renderQuestion(quizEl, state, renderCurrent);
             }
@@ -491,6 +495,209 @@ define(['core/str', 'local_ai_course_assistant/ui'], function(Str, UI) {
     };
 
     /**
+     * The answered questions as the server's next-steps call wants them: objective id (0 if untagged) and whether
+     * the answer was right. Nothing else about the quiz leaves the browser.
+     *
+     * @param {Object} state
+     * @returns {Array}
+     */
+    const collectResults = function(state) {
+        const out = [];
+        state.questions.forEach(function(q, i) {
+            if (typeof state.answers[i] === 'undefined') {
+                return;
+            }
+            out.push({
+                objectiveid: parseInt(q.objectiveid, 10) > 0 ? parseInt(q.objectiveid, 10) : 0,
+                correct: state.answers[i] === q.correct,
+            });
+        });
+        return out;
+    };
+
+    /**
+     * Whether a link from the server is safe to put in href: http(s), or a root-relative path (not protocol-relative).
+     *
+     * @param {string} url
+     * @returns {boolean}
+     */
+    const isSafeUrl = function(url) {
+        if (typeof url !== 'string' || url === '') {
+            return false;
+        }
+        return /^https?:\/\//i.test(url) || (url.charAt(0) === '/' && url.charAt(1) !== '/');
+    };
+
+    /**
+     * Fetch the strings and the suggestions, then render. Any failure leaves the summary exactly as before.
+     *
+     * @param {HTMLElement} slot
+     * @param {Array} results
+     * @param {Object} nextSteps
+     */
+    const loadNextSteps = function(slot, results, nextSteps) {
+        const keys = ['heading', 'why', 'add', 'add_aria', 'added', 'dismiss', 'dismiss_aria', 'dismissed',
+            'failed', 'practice'];
+        Promise.all([
+            Str.get_strings(keys.map(function(k) {
+                return {key: 'nextsteps:' + k, component: 'local_ai_course_assistant'};
+            })),
+            nextSteps.fetch(results),
+        ]).then(function(both) {
+            const strings = {};
+            keys.forEach(function(k, i) {
+                strings[k] = both[0][i];
+            });
+            renderNextSteps(slot, both[1], strings, nextSteps);
+            return;
+        }).catch(function() {
+            // Suggestions are optional; the summary stands on its own.
+        });
+    };
+
+    /**
+     * Render the suggested next steps (8.6.0, #382) into the slot.
+     *
+     * Every piece of text is set with textContent: labels, reasons and activity names are data (teachers name
+     * activities), never markup. Links are added only for http(s) or root-relative addresses. A live region
+     * announces add and dismiss, and dismissing moves focus to the next suggestion or the heading.
+     *
+     * @param {HTMLElement} slot
+     * @param {Object} data {enabled, canaddtoplan, actions:[{kind, label, reason, url, objectiveid, cmid, token}]}
+     * @param {Object} strings resolved nextsteps:* strings, keyed without the prefix
+     * @param {Object} handlers {respond(action, response) -> Promise, onPractice()}
+     * @returns {HTMLElement|null} the section, or null when there is nothing to show
+     */
+    const renderNextSteps = function(slot, data, strings, handlers) {
+        if (!slot || !data || !data.enabled || !Array.isArray(data.actions) || data.actions.length === 0) {
+            return null;
+        }
+        handlers = handlers || {};
+        const section = document.createElement('section');
+        section.className = 'aica-quiz__next-steps';
+        const headingId = 'aica-next-steps-' + Date.now() + '-' + Math.floor(Math.random() * 1e6);
+        section.setAttribute('aria-labelledby', headingId);
+
+        const heading = document.createElement('h4');
+        heading.className = 'aica-quiz__next-steps-heading';
+        heading.id = headingId;
+        heading.setAttribute('tabindex', '-1');
+        heading.textContent = strings.heading;
+        section.appendChild(heading);
+
+        const list = document.createElement('ul');
+        list.className = 'aica-quiz__next-steps-list';
+        section.appendChild(list);
+
+        const status = document.createElement('p');
+        status.className = 'aica-quiz__next-steps-status';
+        status.setAttribute('role', 'status');
+        status.setAttribute('aria-live', 'polite');
+
+        const sub = function(str, value) {
+            return String(str || '').split('{$a}').join(value);
+        };
+
+        data.actions.forEach(function(action) {
+            const item = document.createElement('li');
+            item.className = 'aica-quiz__next-step aica-quiz__next-step--' +
+                (action.kind === 'general' ? 'general' : 'activity');
+
+            const title = document.createElement('p');
+            title.className = 'aica-quiz__next-step-title';
+            if (action.kind !== 'general' && isSafeUrl(action.url)) {
+                const link = document.createElement('a');
+                link.className = 'aica-quiz__next-step-link';
+                link.href = action.url;
+                link.textContent = action.label;
+                title.appendChild(link);
+            } else {
+                title.textContent = action.label;
+            }
+            item.appendChild(title);
+
+            const reason = document.createElement('p');
+            reason.className = 'aica-quiz__next-step-reason';
+            const why = document.createElement('span');
+            why.className = 'aica-quiz__next-step-why';
+            why.textContent = strings.why + ' ';
+            reason.appendChild(why);
+            reason.appendChild(document.createTextNode(action.reason));
+            item.appendChild(reason);
+
+            const buttons = document.createElement('div');
+            buttons.className = 'aica-quiz__next-step-actions';
+            const name = action.activityname || action.label;
+
+            if (action.kind === 'general') {
+                if (typeof handlers.onPractice === 'function') {
+                    const practice = document.createElement('button');
+                    practice.type = 'button';
+                    practice.className = 'aica-quiz__next-step-practice';
+                    practice.textContent = strings.practice;
+                    practice.addEventListener('click', function() {
+                        handlers.onPractice();
+                    });
+                    buttons.appendChild(practice);
+                }
+            } else if (action.token && typeof handlers.respond === 'function') {
+                if (data.canaddtoplan) {
+                    const add = document.createElement('button');
+                    add.type = 'button';
+                    add.className = 'aica-quiz__next-step-add';
+                    add.textContent = strings.add;
+                    add.setAttribute('aria-label', sub(strings.add_aria, name));
+                    add.addEventListener('click', function() {
+                        add.disabled = true;
+                        handlers.respond(action, 'add').then(function(res) {
+                            if (res && res.added) {
+                                add.textContent = strings.added;
+                                status.textContent = strings.added;
+                            } else {
+                                add.disabled = false;
+                                status.textContent = strings.failed;
+                            }
+                            return;
+                        }).catch(function() {
+                            add.disabled = false;
+                            status.textContent = strings.failed;
+                        });
+                    });
+                    buttons.appendChild(add);
+                }
+                const dismiss = document.createElement('button');
+                dismiss.type = 'button';
+                dismiss.className = 'aica-quiz__next-step-dismiss';
+                dismiss.textContent = strings.dismiss;
+                dismiss.setAttribute('aria-label', sub(strings.dismiss_aria, name));
+                dismiss.addEventListener('click', function() {
+                    dismiss.disabled = true;
+                    handlers.respond(action, 'dismiss').then(function() {
+                        const next = item.nextElementSibling;
+                        item.remove();
+                        status.textContent = strings.dismissed;
+                        const target = next ? next.querySelector('a, button') : null;
+                        (target || heading).focus();
+                        return;
+                    }).catch(function() {
+                        dismiss.disabled = false;
+                        status.textContent = strings.failed;
+                    });
+                });
+                buttons.appendChild(dismiss);
+            }
+            if (buttons.childNodes.length) {
+                item.appendChild(buttons);
+            }
+            list.appendChild(item);
+        });
+
+        section.appendChild(status);
+        slot.appendChild(section);
+        return section;
+    };
+
+    /**
      * Render the final score card with full review and retake option.
      *
      * @param {HTMLElement} quizEl
@@ -499,7 +706,7 @@ define(['core/str', 'local_ai_course_assistant/ui'], function(Str, UI) {
      * @param {Function}    onFinish   Called with (score, total, topic) on first completion
      * @param {HTMLElement} container  Parent container (for retake)
      */
-    const renderSummary = function(quizEl, state, topic, onFinish, onExit, container) {
+    const renderSummary = function(quizEl, state, topic, onFinish, onExit, container, nextSteps) {
         const score = state.answers.filter(function(a, i) {
             return a === state.questions[i].correct;
         }).length;
@@ -534,6 +741,15 @@ define(['core/str', 'local_ai_course_assistant/ui'], function(Str, UI) {
             encourageEl.className = 'aica-quiz__encourage';
             encourageEl.textContent = encourageStr;
             quizEl.appendChild(encourageEl);
+
+            // 8.6.0 (#382): suggested next steps, from this quiz's answers only. Placed above the review so it is
+            // the first thing after the score; filled in when the server answers, and absent when it returns none.
+            if (nextSteps && typeof nextSteps.fetch === 'function') {
+                const slot = document.createElement('div');
+                slot.className = 'aica-quiz__next-steps-slot';
+                quizEl.appendChild(slot);
+                loadNextSteps(slot, collectResults(state), nextSteps);
+            }
 
             // Review section.
             const reviewEl = document.createElement('div');
@@ -785,6 +1001,7 @@ define(['core/str', 'local_ai_course_assistant/ui'], function(Str, UI) {
         showSetupPanel: showSetupPanel,
         hideSetupPanel: hideSetupPanel,
         init: init,
+        renderNextSteps: renderNextSteps,
         showTopicPanel: showTopicPanel,
         hideTopicPanel: hideTopicPanel,
     };

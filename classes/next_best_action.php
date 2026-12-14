@@ -199,11 +199,13 @@ class next_best_action {
      * better than a low-confidence wrong link, and the chat surface always
      * has the bare objective title as a fallback when no module matches.
      *
-     * @param array $modulemap Output of build_module_index().
+     * Public since 8.6.0 so the practice-quiz next steps (quiz_next_steps) use the same conservative match.
+     *
+     * @param array $modulemap Output of build_module_index() (or any list of entries with url, name, normalised).
      * @param \stdClass $obj Objective row.
      * @return array{0:?string, 1:?string}
      */
-    private static function find_best_module(array $modulemap, \stdClass $obj): array {
+    public static function find_best_module(array $modulemap, \stdClass $obj): array {
         if (empty($modulemap)) {
             return [null, null];
         }
@@ -233,6 +235,16 @@ class next_best_action {
             return [null, null];
         }
         return [$bestcm['url'] ?: null, $bestcm['name']];
+    }
+
+    /**
+     * The normalisation find_best_module() expects in each entry's `normalised` field (8.6.0).
+     *
+     * @param string $s
+     * @return string
+     */
+    public static function normalise_for_match(string $s): string {
+        return self::normalise($s);
     }
 
     /**

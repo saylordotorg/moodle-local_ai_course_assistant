@@ -547,6 +547,27 @@ $string['personalization:source_profile'] = 'learning profile';
 $string['personalization:source_memory'] = 'memory notes';
 $string['personalization:manage'] = 'Manage saved information';
 
+// 8.6.0 (#382): suggested next steps in the practice-quiz summary.
+$string['nextsteps:heading'] = 'Suggested next steps';
+$string['nextsteps:review_label'] = 'Review {$a}';
+$string['nextsteps:reason_quiz'] = 'In this quiz you missed {$a->missed} of {$a->asked} on "{$a->objective}".';
+$string['nextsteps:reason_backed'] = 'In this quiz you missed {$a->missed} of {$a->asked} on "{$a->objective}", and your earlier practice on it has not reached mastery yet.';
+$string['nextsteps:why'] = 'Why this:';
+$string['nextsteps:general_label'] = 'General review';
+$string['nextsteps:general_thin'] = 'This quiz is too short to point to one topic. Look back over your answers above, then try another practice quiz.';
+$string['nextsteps:general_nolink'] = 'No course activity you can open right now matches these questions. Look back over your answers above, then try another practice quiz.';
+$string['nextsteps:practice'] = 'New practice quiz';
+$string['nextsteps:add'] = 'Add to my study plan';
+$string['nextsteps:add_aria'] = 'Add to my study plan: {$a}';
+$string['nextsteps:added'] = 'Added to your study plan.';
+$string['nextsteps:dismiss'] = 'Dismiss';
+$string['nextsteps:dismiss_aria'] = 'Dismiss suggestion: {$a}';
+$string['nextsteps:dismissed'] = 'Suggestion dismissed. Your study plan has not changed.';
+$string['nextsteps:failed'] = 'Could not save that. Please try again.';
+$string['nextsteps:unavailable'] = 'Suggested next steps are not available here.';
+$string['settings:quiz_next_steps_enabled'] = 'Suggest next steps after a practice quiz';
+$string['settings:quiz_next_steps_enabled_desc'] = 'On by default, and shown only in courses where mastery tracking is on. The practice-quiz summary shows up to three next steps picked from the questions the learner missed, each a link to a course activity that learner can open now, with a short reason. When the quiz is too short to point anywhere, or no activity the learner can open matches, it shows one general review option and names no topic. With study plans on, learners can add a step to their plan or dismiss it. [[tutorshort]] never shows this during a graded quiz attempt, and it uses no saved goals, learning profile or memory notes.';
+
 // Goals UI strings.
 $string['goals:save'] = 'Save my goals';
 $string['goals:dismiss'] = 'Not now';

@@ -3110,6 +3110,96 @@ a.aica-history-panel__source:hover {
     line-height: 1.5;
 }
 
+/* 8.6.0 (#382): suggested next steps in the practice-quiz summary. */
+.aica-quiz__next-steps {
+    margin: 0 0 16px;
+    padding: 12px 14px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.aica-quiz__next-steps-heading {
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin: 0 0 8px;
+    color: #111827;
+}
+
+.aica-quiz__next-steps-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.aica-quiz__next-step {
+    padding: 8px 0;
+    border-top: 1px solid #f3f4f6;
+}
+
+.aica-quiz__next-step:first-child {
+    border-top: 0;
+}
+
+.aica-quiz__next-step-title {
+    margin: 0 0 4px;
+    font-weight: 600;
+    font-size: 0.875rem;
+}
+
+.aica-quiz__next-step-link {
+    text-decoration: underline;
+}
+
+.aica-quiz__next-step-reason {
+    margin: 0 0 6px;
+    font-size: 0.8125rem;
+    color: #374151;
+    line-height: 1.45;
+}
+
+.aica-quiz__next-step-why {
+    font-weight: 600;
+}
+
+.aica-quiz__next-step-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.aica-quiz__next-step-actions button {
+    font-size: 0.8125rem;
+    padding: 4px 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    background: #f9fafb;
+    color: #111827;
+    cursor: pointer;
+}
+
+.aica-quiz__next-step-actions button:focus-visible,
+.aica-quiz__next-step-link:focus-visible,
+.aica-quiz__next-steps-heading:focus-visible {
+    outline: 2px solid var(--aica-brand-color, #2563eb);
+    outline-offset: 2px;
+}
+
+.aica-quiz__next-step-actions button:disabled {
+    cursor: default;
+    opacity: 0.7;
+}
+
+.aica-quiz__next-steps-status {
+    margin: 0;
+    font-size: 0.8125rem;
+    color: #374151;
+}
+
+.aica-quiz__next-steps-status:not(:empty) {
+    margin-top: 6px;
+}
+
 .aica-quiz__encourage--great {
     background: #f0fdf4;
     color: #15803d;
