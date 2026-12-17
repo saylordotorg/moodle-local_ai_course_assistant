@@ -18,4 +18,4 @@ Moodle 5.3 is now declared as supported and runs in CI (MariaDB and Postgres), a
 Testing
 Full PHPUnit suite on MySQL (Moodle 4.5, PHP 8.3): 3242 tests, 0 failures. CI on the release commit passed on Moodle 4.5, 5.0, 5.1 and 5.3 with MariaDB and Postgres, PHP 8.1 to 8.3. New tests pin the branding fix (tests/branding_hardcoded_test.php and tests/js/branding-literal-check.js). Release notes: https://github.com/saylordotorg/moodle-local_ai_course_assistant/releases/tag/v8.0.0
 
-Video tour for partners (about 2.5 minutes, covers branding as a setting and the settings hub): https://youtu.be/tNkYit2VA_s
+Video tour for partners (about 2.5 minutes, covers branding as a setting and the settings hub): https://youtu.be/hLZ4V2ZVxLY

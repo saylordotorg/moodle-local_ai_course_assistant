@@ -46,6 +46,17 @@ final class settings_layout_test extends \advanced_testcase {
         'adv_integrations', 'adv_legacy'];
 
     /**
+     * Defaults changed ON PURPOSE since the snapshot was taken: name => the new default (as JSON reads it).
+     *
+     * A changed default is a reviewed edit, never a silent one. Only a NEW install gets it: a site that already
+     * stores the setting keeps its value. The snapshot keeps the old value on purpose (the fixture is one-way).
+     * socratic_mode_enabled: 8.5.0, Socratic mode ships on (Tom Caswell, 2026-12-03).
+     */
+    private const DEFAULT_CHANGED_ON_PURPOSE = [
+        'socratic_mode_enabled' => 1,
+    ];
+
+    /**
      * Settings that were in tests/fixtures/settings_defaults_snapshot.json and were deleted on purpose.
      *
      * The regroup (7.10.0) renamed, removed and re-defaulted nothing. A release
@@ -251,6 +262,13 @@ final class settings_layout_test extends \advanced_testcase {
             }
             $this->assertArrayHasKey($name, $live, "{$name} was in the snapshot and is no longer registered "
                 . '(list it in REMOVED_ON_PURPOSE if that is intended)');
+            if (array_key_exists($name, self::DEFAULT_CHANGED_ON_PURPOSE)) {
+                // A reviewed change: the snapshot keeps the old value, so the list can't go stale.
+                $this->assertNotSame($default, self::DEFAULT_CHANGED_ON_PURPOSE[$name],
+                    "{$name} is listed as changed but its new default equals the snapshot's");
+                $this->assertSame(self::DEFAULT_CHANGED_ON_PURPOSE[$name], $live[$name], "default of {$name}");
+                continue;
+            }
             $this->assertSame($default, $live[$name], "default of {$name}");
         }
     }

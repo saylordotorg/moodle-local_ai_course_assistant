@@ -50,6 +50,15 @@ if ($apply !== '' && confirm_sesskey()) {
             \core\output\notification::NOTIFY_ERROR
         );
     }
+    $missing = \local_ai_course_assistant\deployment_profile::missing_keys($apply);
+    if ($missing) {
+        redirect(
+            $pageurl,
+            get_string('profile:needs_keys', 'local_ai_course_assistant', implode(', ', $missing)),
+            null,
+            \core\output\notification::NOTIFY_ERROR
+        );
+    }
     \local_ai_course_assistant\deployment_profile::apply($apply);
     redirect(
         $pageurl,
@@ -86,6 +95,14 @@ foreach (\local_ai_course_assistant\deployment_profile::profiles() as $profile) 
     }
     echo html_writer::table($table);
 
+    $missing = \local_ai_course_assistant\deployment_profile::missing_keys($profile);
+    if ($missing) {
+        echo html_writer::tag(
+            'p',
+            get_string('profile:needs_keys', 'local_ai_course_assistant', s(implode(', ', $missing))),
+            ['class' => 'alert alert-warning']
+        );
+    }
     echo $OUTPUT->single_button(
         new moodle_url($pageurl, ['apply' => $profile, 'sesskey' => sesskey()]),
         get_string('profile:apply_' . $profile, 'local_ai_course_assistant'),

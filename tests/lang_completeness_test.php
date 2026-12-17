@@ -193,6 +193,10 @@ final class lang_completeness_test extends \basic_testcase {
      * that went unnoticed.
      */
     private const KNOWN_UNTRANSLATED = [
+        // The recommended start preset (8.5.0): admin page copy, English first.
+        'profile:recommended_start',
+        'profile:apply_recommended_start',
+        'profile:needs_keys',
         // The Moodle AI (core_ai) provider's notices: the AI usage policy, AI turned off for a
         // course, core_ai's per-user hourly limit, and the policy page. English first.
         'coreai:context_off',
