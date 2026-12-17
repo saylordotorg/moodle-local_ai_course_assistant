@@ -4,7 +4,7 @@ A comprehensive AI-powered chat widget for Moodle 4.5+ that provides context-awa
 
 ## Demo video
 
-[![SOLA, the AI Course Assistant for Moodle: Demo (Version 8.4)](https://img.youtube.com/vi/_yyYCyEdXVE/maxresdefault.jpg)](https://youtu.be/_yyYCyEdXVE)
+[![SOLA, the AI Course Assistant for Moodle: Demo (Version 8.4)](https://img.youtube.com/vi/CSlE5103Hl0/maxresdefault.jpg)](https://youtu.be/CSlE5103Hl0)
 
 A 1:37 tour of version 8.4: an answer from the course with a link to its source, a practice quiz with instant feedback, an answer in Spanish, the admin settings hub, the Providers and keys table, and the new answer safety settings, answer audit and teacher review queue. Answer safety, live voice and the in-chat model picker are off by default. Recorded on a Saylor test site in a test course with test accounts and no student data. Narration is AI-generated.
 
