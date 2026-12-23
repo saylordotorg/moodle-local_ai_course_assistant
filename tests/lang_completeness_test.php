@@ -72,7 +72,7 @@ final class lang_completeness_test extends \basic_testcase {
             new \RecursiveDirectoryIterator($dir, \RecursiveDirectoryIterator::SKIP_DOTS)
         );
         foreach ($iter as $f) {
-            $path = $f->getPathname();
+            $path = str_replace(DIRECTORY_SEPARATOR, '/', $f->getPathname());
             // Skip the test dir itself, vendor, build artefacts, drafts.
             if (preg_match('#/(\.git|node_modules|vendor|amd/build|tests/|\.drafts/|\.wiki/)#', $path)) {
                 continue;
