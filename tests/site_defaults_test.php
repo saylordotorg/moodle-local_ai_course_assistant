@@ -34,6 +34,33 @@ final class site_defaults_test extends \advanced_testcase {
     /** @var string */
     private const C = 'local_ai_course_assistant';
 
+    /** The knowledge rollout is scoped to exact production roots and never resets the desk. */
+    public function test_knowledge_upgrade_is_site_specific_and_preserves_choices(): void {
+        global $CFG;
+        $this->resetAfterTest();
+        set_config('zendesk_enabled', 1, self::C);
+        set_config('sis_escalation_enabled', 0, self::C);
+        $name = 'sis_knowledge_enabled';
+        unset_config($name, self::C);
+        foreach (['https://dev.sylr.org', 'https://learn.saylor.org.example.invalid', 'http://degrees.saylor.org',
+                'https://learn.saylor.org/subsite'] as $root) {
+            $CFG->wwwroot = $root;
+            site_defaults::enable_sis_knowledge();
+            $this->assertFalse(get_config(self::C, $name));
+        }
+        foreach (['https://learn.saylor.org', 'https://degrees.saylor.org/'] as $root) {
+            $CFG->wwwroot = $root;
+            unset_config($name, self::C);
+            site_defaults::enable_sis_knowledge();
+            $this->assertSame('1', (string)get_config(self::C, $name));
+            set_config($name, 0, self::C);
+            site_defaults::enable_sis_knowledge();
+            $this->assertSame('0', (string)get_config(self::C, $name));
+            $this->assertSame('1', (string)get_config(self::C, 'zendesk_enabled'));
+            $this->assertSame('0', (string)get_config(self::C, 'sis_escalation_enabled'));
+        }
+    }
+
     /**
      * Store every setting the way an 8.4.0 site carried it: the old Saylor default.
      */
@@ -205,10 +232,27 @@ final class site_defaults_test extends \advanced_testcase {
         // site_defaults holds the old values on purpose; remote_config_manager keeps the historic URL its upgrade
         // step recognises; db/upgrade.php only reports what the 8.4.1 step did.
         $allowed = ['classes/site_defaults.php', 'classes/remote_config_manager.php', 'db/upgrade.php'];
+        // Fixed provider identifiers, lookup vocabulary and endpoints for the optional SIS integration.
+        // Keep the scan on all files, including both clients. These are never site branding defaults.
+        $integration = [
+            'classes/sis_support.php' => [
+                'https://api.my.saylor.org/support/sola/escalate', 'https://degrees.saylor.org', 'https://learn.saylor.org',
+            ],
+            'classes/sis_knowledge.php' => [
+                'https://api.my.saylor.org/help/articles', 'https://my.saylor.org/help?article=', 'mySaylor help',
+                'mysaylor', 'saylor', '/\b(?:mysaylor|transcripts?|certificates?|enroll?ment|graduation|student portal|',
+            ],
+            'classes/privacy/provider.php' => [
+                'mysaylor', 'privacy:metadata:mysaylor', 'privacy:metadata:mysaylor:account',
+                'privacy:metadata:mysaylor:message', 'privacy:metadata:mysaylor:request',
+            ],
+            'sis_support.php' => ['https://my.saylor.org/support'],
+            'sse.php' => ['\n\n## Published mySaylor help\n'],
+        ];
         $hits = [];
         $it = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($root, \FilesystemIterator::SKIP_DOTS));
         foreach ($it as $file) {
-            $rel = substr($file->getPathname(), strlen($root) + 1);
+            $rel = str_replace(DIRECTORY_SEPARATOR, '/', substr($file->getPathname(), strlen($root) + 1));
             if (preg_match('#^(tests|lang|docs|\.drafts|\.claude|\.wiki|cdn|services|scripts|vendor|amd/build|node_modules|\.git)/#', $rel)
                     || in_array($rel, $allowed, true)) {
                 continue;
@@ -218,6 +262,7 @@ final class site_defaults_test extends \advanced_testcase {
                 foreach (token_get_all(file_get_contents($file->getPathname())) as $tok) {
                     if (is_array($tok) && in_array($tok[0], [T_CONSTANT_ENCAPSED_STRING, T_ENCAPSED_AND_WHITESPACE], true)
                             && stripos($tok[1], 'saylor') !== false
+                            && !in_array(trim($tok[1], "'\""), $integration[$rel] ?? [], true)
                             && $tok[1] !== "'settings:avatar_saylor'") {
                         $hits[] = $rel . ':' . $tok[2] . ' ' . $tok[1];
                     }

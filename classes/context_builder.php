@@ -775,7 +775,7 @@ class context_builder {
         // escalate. A privacy notice promising human handover was left with no
         // path to reach one, and nothing logged a failure because nothing
         // failed.
-        $canescalate = \local_ai_course_assistant\zendesk_client::is_enabled();
+        $canescalate = \local_ai_course_assistant\zendesk_client::is_enabled() || sis_support::enabled();
         if (!empty($faq)) {
             $sections[] = new section(
                 'faq',

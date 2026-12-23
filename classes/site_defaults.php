@@ -36,6 +36,23 @@ namespace local_ai_course_assistant;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class site_defaults {
+    /**
+     * Enable the public help reader once on the two approved sites.
+     *
+     * No site-wide default, route, key, desk or consent setting is changed.
+     * Preserve any explicit choice made before installation or upgrade.
+     *
+     * @return void
+     */
+    public static function enable_sis_knowledge(): void {
+        global $CFG;
+        $root = rtrim((string)$CFG->wwwroot, '/');
+        if (in_array($root, ['https://degrees.saylor.org', 'https://learn.saylor.org'], true)
+                && get_config('local_ai_course_assistant', 'sis_knowledge_enabled') === false) {
+            set_config('sis_knowledge_enabled', 1, 'local_ai_course_assistant');
+        }
+    }
+
 
     /** @var string Plugin component. */
     private const COMPONENT = 'local_ai_course_assistant';

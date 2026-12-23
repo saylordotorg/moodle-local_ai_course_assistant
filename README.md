@@ -14,16 +14,22 @@ A 1:37 tour of version 8.4: an answer from the course with a link to its source,
 
 A 4:57 chaptered tour of version 8.4 for admins, teachers and developers: what learners and teachers see, the settings hub, providers, keys and failover, spend caps and branding, the 8.4 answer safety features (guidance rules, claim check, answer audit, review outcomes), what is off by default and the known limits, then privacy and installation. Recorded on a Saylor test site in a test course with test accounts and no student data. Narration is AI-generated.
 
-## Version 8.7.0
+## Version 8.8.0
 
 **Release Date:** December 2026
-**Plugin build:** 2026121402
+**Plugin build:** 2026122300
 **Requires:** Moodle 4.5+ (2024100700). `version.php` declares support for Moodle 4.5 to 5.3; CI covers 4.5, 5.0, 5.1 and 5.3 (5.2 is declared but not tested).
 **Moodle Workplace:** not tested, and not recommended on a multi-tenant site. See [Moodle Workplace](#moodle-workplace) below.
 **License:** GPL v3+
-**Maturity:** Stable. In production on Saylor's Learn and Degrees sites.
+**Maturity:** Stable. Hosted Moodle sites follow their own release schedule.
 
 See the [Changelog](https://github.com/saylordotorg/moodle-local_ai_course_assistant/wiki/Changelog) for what's new and the [GitHub Releases](https://github.com/saylordotorg/moodle-local_ai_course_assistant/releases) page for the canonical version list.
+
+### What's new in 8.8.0
+
+- SOLA can cite approved public mySaylor help articles. Catalog matching happens locally. A private, expired or withdrawn article cannot be retrieved through this reader.
+- The update enables Knowledge on Learn and Degrees when no choice has been recorded. Other sites can opt in. The Zendesk switch and its credentials stay unchanged.
+- A separate, disabled-by-default Course Support option can offer a learner a review form before sharing a single question.
 
 ### What's new in 8.7.0
 
@@ -204,6 +210,7 @@ Originally built by Tom Caswell and David Ta at Saylor University, open-sourced 
 - **Providers and Keys:** One table, on the **Models and keys** page, holds every AI provider's key, models, temperature and base URL. Add or change a key without touching the default provider, tell keys apart by their last four characters, and let Embedding, Rerank and Voice use a row's key instead of a pasted copy. The default provider's setting only chooses which row chat uses
 - **Provider Configuration:** Choose the default AI provider
 - **Zendesk Integration:** Auto-escalate unresolved issues to support tickets
+- **Optional mySaylor Support** can cite published public help articles alongside Zendesk. A separate learner-confirmed Course Support handoff is available for a future cutover on Learn or Degrees. The Learn and Degrees rollout enables Knowledge only. See the [setup and test guide](SIS_SUPPORT.md).
 - **Audit Logging:** Full SOC2-compliant audit trail
 - **Rate Limiting:** Protect against abuse and API cost overruns
 
@@ -238,7 +245,7 @@ All admin pages live under one hub: **Site administration → Plugins → Local 
 | **Advanced > Retrieval** | Switch retrieval on, external resources, embeddings and search tuning |
 | **Advanced > Reranking and documents** | Reranking, switching embedding models, which document types are indexed |
 | **Advanced > Prompt, voice and display** | Model call details, prompt budget and debugging, history, voice and speech providers, widget appearance |
-| **Advanced > Integrations and governance** | Support and Zendesk, analytics export, CDN, remote configuration, signed policy bundles, vendor data and price drift, benchmarks, optimizer weights |
+| **Advanced > Integrations and governance** | Support, Zendesk and mySaylor, analytics export, CDN, remote configuration, signed policy bundles, vendor data and price drift, benchmarks, optimizer weights |
 | **Advanced > Avatars and legacy** | Talking-avatar vendors and other parked settings |
 
 Every page opens with a row of links to the other pages. A bookmark to an older page name (for example `admin/settings.php?section=local_ai_course_assistant_ai`) redirects to the page that replaced it, and the old Safety and moderation page is now Safety and privacy. Course-level settings (base URL, system prompt, temperature and monthly spend cap) are on each course's AI settings page, under a **More options** section that stays closed until one of them has a value.

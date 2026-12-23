@@ -69,6 +69,7 @@ class secrets {
             'soapbox_storage_key',
             'soapbox_storage_secret',
             'zendesk_token',
+            'sis_escalation_key',
             'redash_api_key',
             'redash_user_api_key',
             'spend_export_key',

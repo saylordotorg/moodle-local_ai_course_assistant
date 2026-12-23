@@ -34,5 +34,6 @@ defined('MOODLE_INTERNAL') || die();
  */
 function xmldb_local_ai_course_assistant_install() {
     \local_ai_course_assistant\site_defaults::migrate();
+    \local_ai_course_assistant\site_defaults::enable_sis_knowledge();
     return true;
 }

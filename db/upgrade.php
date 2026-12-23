@@ -2496,5 +2496,11 @@ function xmldb_local_ai_course_assistant_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026121400, 'local', 'ai_course_assistant');
     }
 
+    if ($oldversion < 2026122300) {
+        // 8.8.0. Enable only anonymous Knowledge lookup on Learn and Degrees.
+        \local_ai_course_assistant\site_defaults::enable_sis_knowledge();
+        upgrade_plugin_savepoint(true, 2026122300, 'local', 'ai_course_assistant');
+    }
+
     return true;
 }

@@ -72,7 +72,7 @@ final class lang_completeness_test extends \basic_testcase {
             new \RecursiveDirectoryIterator($dir, \RecursiveDirectoryIterator::SKIP_DOTS)
         );
         foreach ($iter as $f) {
-            $path = $f->getPathname();
+            $path = str_replace(DIRECTORY_SEPARATOR, '/', $f->getPathname());
             // Skip the test dir itself, vendor, build artefacts, drafts.
             if (preg_match('#/(\.git|node_modules|vendor|amd/build|tests/|\.drafts/|\.wiki/)#', $path)) {
                 continue;
@@ -483,6 +483,30 @@ final class lang_completeness_test extends \basic_testcase {
         'coursesettings:image_input_toggle',
         'coursesettings:image_input_model_ok',
         'coursesettings:image_input_model_no',
+        // 8.8.0: mySaylor settings and privacy declarations ship in English first.
+        'settings:sis_knowledge_enabled',
+        'settings:sis_knowledge_enabled_desc',
+        'settings:sis_escalation_enabled',
+        'settings:sis_escalation_enabled_desc',
+        'settings:sis_escalation_key',
+        'settings:sis_escalation_key_desc',
+        'privacy:metadata:mysaylor',
+        'privacy:metadata:mysaylor:account',
+        'privacy:metadata:mysaylor:message',
+        'privacy:metadata:mysaylor:request',
+        // The optional Course Support review, consent and receipt messages follow the
+        // escalation notices above. Remove these entries as translations are reviewed.
+        'sis:offer',
+        'sis:heading',
+        'sis:unavailable',
+        'sis:details',
+        'sis:warning',
+        'sis:confirm',
+        'sis:send',
+        'sis:sent',
+        'sis:check',
+        'sis:uncertain',
+        'sis:limited',
     ];
 
     /**
