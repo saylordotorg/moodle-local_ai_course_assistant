@@ -231,7 +231,7 @@ final class settings_layout_test extends \advanced_testcase {
         $snapshot = json_decode(file_get_contents(__DIR__ . '/fixtures/settings_defaults_snapshot.json'), true);
         $this->assertIsArray($snapshot);
         // The fixture itself must not be trimmed to make a missing setting go unnoticed.
-        $this->assertCount(289, $snapshot);
+        $this->assertCount(292, $snapshot);
 
         $live = [];
         foreach (settings_tree::settings($this->category()) as $setting) {
