@@ -405,6 +405,11 @@ class provider implements
             'ipaddress' => 'privacy:metadata:voice_provider:ipaddress',
         ], 'privacy:metadata:voice_provider');
 
+        $collection->add_external_location_link('mysaylor', [
+            'account' => 'privacy:metadata:mysaylor:account',
+            'message' => 'privacy:metadata:mysaylor:message',
+            'request' => 'privacy:metadata:mysaylor:request',
+        ], 'privacy:metadata:mysaylor');
         $collection->add_external_location_link('zendesk', [
             'name' => 'privacy:metadata:zendesk:name',
             'email' => 'privacy:metadata:zendesk:email',

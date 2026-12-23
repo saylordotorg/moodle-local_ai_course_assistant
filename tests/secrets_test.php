@@ -250,7 +250,7 @@ final class secrets_test extends \advanced_testcase {
         $files = [];
         foreach ($iter as $file) {
             $path = $file->getPathname();
-            $rel = substr($path, strlen($root) + 1);
+            $rel = str_replace(DIRECTORY_SEPARATOR, '/', substr($path, strlen($root) + 1));
             if (substr($path, -4) !== '.php' || preg_match('~^(tests|vendor|node_modules|cdn|services)/~', $rel)) {
                 continue;
             }

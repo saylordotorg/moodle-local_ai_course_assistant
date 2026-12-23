@@ -3081,6 +3081,25 @@ if ($hassiteconfig) {
         get_string('settings:zendesk_token_desc', 'local_ai_course_assistant')
     ));
 
+    // Knowledge and escalation are independent. Zendesk always wins when configured.
+    $settings->add(new admin_setting_configcheckbox(
+        'local_ai_course_assistant/sis_knowledge_enabled',
+        get_string('settings:sis_knowledge_enabled', 'local_ai_course_assistant'),
+        get_string('settings:sis_knowledge_enabled_desc', 'local_ai_course_assistant'),
+        0
+    ));
+    $settings->add(new admin_setting_configcheckbox(
+        'local_ai_course_assistant/sis_escalation_enabled',
+        get_string('settings:sis_escalation_enabled', 'local_ai_course_assistant'),
+        get_string('settings:sis_escalation_enabled_desc', 'local_ai_course_assistant'),
+        0
+    ));
+    $settings->add(new \local_ai_course_assistant\admin_setting_secret_field(
+        'local_ai_course_assistant/sis_escalation_key',
+        get_string('settings:sis_escalation_key', 'local_ai_course_assistant'),
+        get_string('settings:sis_escalation_key_desc', 'local_ai_course_assistant')
+    ));
+
     // Learning Radar Scheduled Reports — moved to a dedicated UI in v4.2.
     // The legacy single-schedule settings (metaai_cron_*) are now migrated
     // into the multi-schedule table on upgrade. This block keeps only the
@@ -3683,6 +3702,7 @@ if ($hassiteconfig) {
 
         // Integrations.
         'policy_bundle_enabled' => ['policy_bundle_url', 'policy_bundle_pubkey'],
+        'sis_escalation_enabled' => ['sis_escalation_key'],
         'zendesk_enabled' => [
             'zendesk_require_consent', 'zendesk_subdomain', 'zendesk_email', 'zendesk_token',
         ],

@@ -333,7 +333,8 @@ final class settings_layout_map {
                 ['existing', 'faq_heading', [
                     'support_enabled', 'support_courseid', 'zendesk_enabled',
                     'escalation_intent_patterns', 'zendesk_require_consent', 'zendesk_subdomain',
-                    'zendesk_email', 'zendesk_token'
+                    'zendesk_email', 'zendesk_token',
+                    'sis_knowledge_enabled', 'sis_escalation_enabled', 'sis_escalation_key'
                 ]],
                 ['existing', 'redash_heading', [
                     'redash_api_key', 'redash_allowed_origin', 'redash_export_window_days',

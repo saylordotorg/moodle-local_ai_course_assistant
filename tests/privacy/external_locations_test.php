@@ -60,6 +60,7 @@ final class external_locations_test extends \advanced_testcase {
             'image',
         ],
         'voice_provider' => ['audio', 'text', 'recording', 'instructions', 'ipaddress'],
+        'mysaylor' => ['account', 'message', 'request'],
         'zendesk' => ['name', 'email', 'message', 'coursecontext', 'ticket'],
         'radar_webhook' => ['report', 'email'],
         'code_sandbox_runtime' => ['ipaddress', 'useragent'],
@@ -110,6 +111,8 @@ final class external_locations_test extends \advanced_testcase {
         'classes/soapbox_storage_probe.php' => 'not personal: writes and reads back a test object holding no learner data',
         'classes/talking_avatar/base_provider.php' => 'declared:talking_avatar',
         'classes/voice/gemini_live_token.php' => 'declared:voice_provider',
+        'classes/sis_knowledge.php' => 'not personal: anonymous public article metadata and detail by slug and locale',
+        'classes/sis_support.php' => 'declared:mysaylor',
         'classes/zendesk_client.php' => 'declared:zendesk',
         'admin/cli/generate_conversational_fixtures.php' => 'not personal: a model writes questions about course content',
         'admin/cli/run_rag_fixture_benchmark.php' => 'not personal: scores retrieval on fixture questions and course content',
@@ -286,6 +289,7 @@ final class external_locations_test extends \advanced_testcase {
         foreach (glob($root . '/*.php') as $file) {
             $files[] = basename($file);
         }
+        $files = str_replace(DIRECTORY_SEPARATOR, '/', $files);
         sort($files);
         return $files;
     }

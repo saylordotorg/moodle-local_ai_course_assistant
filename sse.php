@@ -34,6 +34,8 @@ use local_ai_course_assistant\conversation_manager;
 use local_ai_course_assistant\context_builder;
 use local_ai_course_assistant\provider\base_provider;
 use local_ai_course_assistant\zendesk_client;
+use local_ai_course_assistant\sis_knowledge;
+use local_ai_course_assistant\sis_support;
 use local_ai_course_assistant\rate_limiter;
 use local_ai_course_assistant\audit_logger;
 use local_ai_course_assistant\content_indexer;
@@ -737,6 +739,29 @@ try {
     );
     $personalizationused = context_builder::$lastpersonalizationused;
 
+    // Retrieve locally matched public guidance only on relevant chat turns. Keep
+    // article text out of cached prompts and assessments.
+    $sistextturn = $quizmode === '' && ($modname ?? '') !== 'quiz' && $interactiontype === 'chat'
+        && $imageturn === null && !$resend;
+    $sismode = $sistextturn && sis_support::enabled();
+    if ($sistextturn) {
+        if (get_config('local_ai_course_assistant', 'sis_knowledge_enabled')
+                && (\local_ai_course_assistant\support_mode::is_support_turn((int)$courseid)
+                    || zendesk_client::learner_requested_help($message)
+                    || preg_match('/\b(?:mysaylor|transcripts?|certificates?|enroll?ment|graduation|student portal|'
+                        . 'transfer credit|name change|degree audit|academic records?|sign[ -]?in)\b/iu', $message))) {
+            $sishelp = sis_knowledge::for_prompt($message, $lang);
+            if ($sishelp !== '') {
+                $systemprompt .= "\n\n## Published mySaylor help\n" . $sishelp;
+            }
+        }
+        if ($sismode) {
+            $systemprompt .= "\n\nCourse Support requires the learner to confirm a review form before sending. "
+                . "Never claim a ticket was created or invent a submission link. Only use [NEEDS_ESCALATION] "
+                . "for an unresolved course problem when the learner requests help. Never put a marker in a quote.";
+        }
+    }
+
     // Accessibility: reading-level adjustment (v3.9.21). Appended after the
     // course-specific prompt so it's the most recent instruction in scope.
     if ($readinglevel === 'simple') {
@@ -1228,7 +1253,7 @@ try {
     $escalationtail = preg_replace('/\[SOURCE:[^\]]*\]/i', '', $escalationtail) ?? $escalationtail;
 
     if (preg_match('/(?:^|\n)\s*\[NEEDS_ESCALATION\]\s*$/', rtrim($escalationtail))
-            && \local_ai_course_assistant\zendesk_client::is_enabled()
+            && ($sismode || \local_ai_course_assistant\zendesk_client::is_enabled())
             && \local_ai_course_assistant\zendesk_client::learner_requested_help((string) ($message ?? ''))) {
         $needsescalation = true;
     }
@@ -1499,8 +1524,16 @@ try {
         }
     }
 
-    // Handle Zendesk escalation.
-    if ($needsescalation && zendesk_client::is_enabled() && !zendesk_client::should_send_now($userid)) {
+    // Only one destination per turn. A review link does not open a ticket.
+    if ($needsescalation && $sismode) {
+        $offer = sis_support::offer((int)$usermsgid, (int)$userid, (int)$courseid, $message);
+        $notice = $offer === ''
+            ? get_string('sis:unavailable', 'local_ai_course_assistant')
+            : get_string('sis:offer', 'local_ai_course_assistant',
+                (new moodle_url('/local/ai_course_assistant/sis_support.php', ['offer' => $offer]))->out(false));
+        // Never persist a signed review link in model history or a later Zendesk summary.
+        local_ai_course_assistant_sse_send(['token' => "\n\n" . $notice]);
+    } else if ($needsescalation && zendesk_client::is_enabled() && !zendesk_client::should_send_now($userid)) {
         // v5.10.x (security finding #40): escalation would ship the learner's
         // name, email, and transcript to the support desk. Without disclosed
         // consent, do not send; tell the learner instead.
