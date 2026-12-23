@@ -64,7 +64,14 @@ final class sis_knowledge_test extends \advanced_testcase {
             public function __construct() {
             }
 
-            /** Never open a socket, even on an unexpected request. */
+            /**
+             * Return the queued response without opening a socket.
+             *
+             * @param string $url Requested URL.
+             * @param array $params Query parameters.
+             * @param array $options HTTP options including the response callback.
+             * @return string|bool Raw response or callback success.
+             */
             public function get($url, $params = [], $options = []) {
                 $this->requests[] = [$url, $params, $options];
                 $next = array_shift($this->responses);
@@ -86,7 +93,11 @@ final class sis_knowledge_test extends \advanced_testcase {
                 return true;
             }
 
-            /** Return the status that went with the queued body. */
+            /**
+             * Return the status that went with the queued body.
+             *
+             * @return array HTTP response metadata.
+             */
             public function get_info() {
                 return ['http_code' => $this->status];
             }
@@ -95,7 +106,11 @@ final class sis_knowledge_test extends \advanced_testcase {
             /** @var \curl Injected fixture. */
             public static \curl $fixture;
 
-            /** Keep the public entry point and replace only the transport. */
+            /**
+             * Replace only the transport.
+             *
+             * @return \curl Offline HTTP fixture.
+             */
             protected static function client(): \curl {
                 return self::$fixture;
             }
@@ -190,6 +205,44 @@ final class sis_knowledge_test extends \advanced_testcase {
         $this->assertCount(4, $this->http->requests);
         $this->assertSame($this->http->requests[2][1], $this->http->requests[3][1]);
         $this->assertFalse($this->catalog_cache()->get('en'));
+    }
+
+    /** An ordinary chat can ask about account help without requesting escalation. */
+    public function test_help_topics(): void {
+        foreach (['How do I enable MFA?', 'Set up two-step sign-in', 'Delete my account', 'Account deletion'] as $text) {
+            $this->assertTrue(sis_knowledge::mentions_help_topic($text));
+        }
+        $this->assertFalse(sis_knowledge::mentions_help_topic('Explain compound interest.'));
+    }
+
+    /** A related public article must not stand in for a different student record or action. */
+    public function test_ambiguous_or_unrelated_topics_do_not_fetch_details(): void {
+        $download = ['slug' => 'get-course-certificate', 'title' => 'Download a course certificate'] + self::ROW;
+        $ace = ['slug' => 'ace-transcripts', 'title' => 'Send an ACE transcript to your college'] + self::ROW;
+        $this->page([
+            $ace, $download,
+            ['slug' => 'certificate-name-correction', 'title' => 'Correct the name on a certificate'] + self::ROW,
+            ['slug' => 'certificate-new-grade', 'title' => 'Request a certificate with a higher grade'] + self::ROW,
+            ['slug' => 'verify-course-certificate', 'title' => 'Verify a course certificate'] + self::ROW,
+            ['slug' => 'enrollment-expiry', 'title' => 'Keep your enrollment active'] + self::ROW,
+            ['slug' => 'ace-credit-course-list', 'title' => 'Find courses available for ACE credit'] + self::ROW,
+            ['slug' => 'access-guide-a', 'title' => 'Access guide A'] + self::ROW,
+            ['slug' => 'access-guide-b', 'title' => 'Access guide B'] + self::ROW,
+        ]);
+        foreach ([
+            'How do I request an official transcript?', 'How do I change my name on mySaylor?',
+            'Where can I check my grades in mySaylor?', 'How do I verify my enrollment?',
+            'I need help with a transfer credit review', 'Where is the access guide?',
+        ] as $question) {
+            $this->assertSame('', $this->reader::for_prompt($question), $question);
+        }
+        $this->assertCount(1, $this->http->requests);
+        $this->detail('Open the download page.', $download);
+        $this->assertStringContainsString('Open the download page.',
+            $this->reader::for_prompt('I need help downloading my certificate.'));
+        $this->detail('Use the ACE process.', $ace);
+        $this->assertStringContainsString('Use the ACE process.', $this->reader::for_prompt('Send my ACE transcript.'));
+        $this->assertCount(3, $this->http->requests);
     }
 
     /** Regional language tags use the available translation before trying the English catalog. */

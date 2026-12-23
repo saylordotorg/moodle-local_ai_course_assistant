@@ -50,6 +50,18 @@ class sis_knowledge {
     private const EXCERPT = 1300;
 
     /**
+     * Common help topics in ordinary chat, independently of any request for a human.
+     *
+     * @param string $message The current text turn.
+     * @return bool Whether to try local article matching.
+     */
+    public static function mentions_help_topic(string $message): bool {
+        return (bool)preg_match('/\b(?:mysaylor|transcripts?|certificates?|enroll?ment|graduation|student portal|'
+            . 'transfer credit|name change|degree audit|academic records?|(?:sign|log)[ -]?in|mfa|2fa|'
+            . 'two[ -]step|multi[ -]factor|account deletion|delete (?:my |an )?account)\b/iu', $message);
+    }
+
+    /**
      * Find one relevant approved article. An empty result leaves the existing FAQ path intact.
      *
      * @param string $message Current question, matched locally only.
@@ -240,6 +252,11 @@ class sis_knowledge {
         $text = mb_strtolower($text);
         $text = preg_replace('/\b(?:sign|log)[ -]?in\b/u', 'login', $text);
         $text = preg_replace('/\b(?:two[ -]step|multi[ -]factor|2fa)\b/u', 'mfa', $text);
+        $text = preg_replace('/\b(?:set[ -]?up|enable)\b/u', 'setup', $text);
+        $text = preg_replace('/\b(?:delete|deleting)\b/u', 'deletion', $text);
+        $text = preg_replace('/\bdownloading\b/u', 'download', $text);
+        $text = preg_replace('/\bverification\b/u', 'verify', $text);
+        $text = preg_replace('/\benrolment\b/u', 'enrollment', $text);
         $text = preg_replace('/\b(account|certificate|transcript|grade|exam|password|passkey|notification)s\b/u', '$1', $text);
         preg_match_all('/[\p{L}\p{M}\p{N}]{3,}/u', $text, $matches);
         $ignore = ['about', 'all', 'and', 'are', 'can', 'course', 'courses', 'degree', 'for', 'from', 'get',
@@ -251,7 +268,8 @@ class sis_knowledge {
     }
 
     /**
-     * Match whole terms locally. The title carries more weight than the URL name.
+     * Keep the requested topic and action together. Avoid guessing from one generic
+     * word or using a specialist article for a different type of record.
      *
      * @param array $words Distinct question terms.
      * @param array $rows Cached public metadata.
@@ -260,12 +278,29 @@ class sis_knowledge {
     private static function best_match(array $words, array $rows): ?array {
         $best = null;
         $score = 0;
+        $required = array_intersect($words, [
+            'transcript', 'certificate', 'ace', 'grade', 'enrollment', 'graduation', 'transfer', 'credit',
+            'audit', 'name', 'mfa', 'password', 'verify', 'download', 'deletion',
+        ]);
         foreach ($rows as $row) {
-            $hits = 3 * count(array_intersect($words, self::words($row['title'])))
-                + count(array_intersect($words, self::words($row['slug'])));
+            $title = self::words($row['title']);
+            $slug = self::words($row['slug']);
+            $terms = array_unique(array_merge($title, $slug));
+            if (array_diff($required, $terms)
+                    || array_diff(array_intersect($terms, ['ace', 'certificate', 'mfa', 'alert']), $words)) {
+                continue;
+            }
+            $shared = array_intersect($words, $terms);
+            if (!array_diff($shared, ['check', 'find', 'request', 'send', 'start', 'setup', 'new', 'change'])) {
+                continue;
+            }
+            $hits = 3 * count(array_intersect($words, $title)) + count(array_intersect($words, $slug));
             if ($hits > $score) {
                 $score = $hits;
                 $best = $row;
+            } else if ($hits === $score) {
+                // Catalog order is not evidence that one of two equal matches is the right answer.
+                $best = null;
             }
         }
         return $best;

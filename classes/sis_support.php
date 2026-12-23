@@ -26,11 +26,17 @@ defined('MOODLE_INTERNAL') || die();
  * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class sis_support {
-    /** The SIS origin is fixed. A custom endpoint must never receive student data. */
+    /** @var string Fixed endpoint for learner-approved requests. */
     private const URL = 'https://api.my.saylor.org/support/sola/escalate';
+
+    /** @var string Moodle component that owns the integration settings. */
     private const PLUGIN = 'local_ai_course_assistant';
 
-    /** Empty on staging, proxies under another host and unrelated installations. */
+    /**
+     * Identify the Moodle site from its configured HTTPS root.
+     *
+     * @return string The site name, or an empty string for staging and other unrecognized hosts.
+     */
     public static function site(): string {
         global $CFG;
         return match (rtrim($CFG->wwwroot, '/')) {
@@ -40,7 +46,11 @@ class sis_support {
         };
     }
 
-    /** Never switch to SIS because a Zendesk token was absent, revoked or misconfigured. */
+    /**
+     * Check the site's opt-in and signing key while giving the Zendesk switch priority.
+     *
+     * @return bool Whether SOLA may offer a mySaylor review on this site.
+     */
     public static function enabled(): bool {
         return (bool)get_config(self::PLUGIN, 'sis_escalation_enabled')
             && !(bool)get_config(self::PLUGIN, 'zendesk_enabled')
@@ -49,7 +59,12 @@ class sis_support {
             && strlen(trim(secrets::get('sis_escalation_key'))) >= 32;
     }
 
-    /** Reject requests that need another process, even when a model suggests escalation. */
+    /**
+     * Screen the learner's own question for help intent, length and restricted topics.
+     *
+     * @param string $message Text from one learner turn.
+     * @return bool Whether the question passes the local Course Support checks.
+     */
     public static function eligible(string $message): bool {
         $length = mb_strlen(trim($message));
         return $length >= 15 && $length <= 4000
@@ -61,7 +76,15 @@ class sis_support {
             && zendesk_client::learner_requested_help($message);
     }
 
-    /** Bind this review to one immutable learner turn. No chat text goes in the URL. */
+    /**
+     * Bind a review link to one learner turn without including the question in the URL.
+     *
+     * @param int $id Stored message ID.
+     * @param int $userid Moodle user ID of the author.
+     * @param int $courseid Course where the question was asked.
+     * @param string $message Original learner text.
+     * @return string Signed review reference, or an empty string when no offer is available.
+     */
     public static function offer(int $id, int $userid, int $courseid, string $message): string {
         if ($id < 1 || $userid < 1 || $courseid < 1 || !self::enabled() || is_siteadmin($userid) || !self::eligible($message)) {
             return '';
@@ -70,7 +93,13 @@ class sis_support {
         return $id . '.' . hash_hmac('sha256', $text, secrets::get('sis_escalation_key'));
     }
 
-    /** Reload the learner's own text. A different login, edited turn or old link cannot send it. */
+    /**
+     * Reload the learner's message and verify its signature and age.
+     *
+     * @param string $offer Signed reference from the review link.
+     * @param int $userid Moodle user ID of the signed-in learner.
+     * @return \stdClass|null Original message record if the link is valid, otherwise null.
+     */
     public static function review(string $offer, int $userid): ?\stdClass {
         global $DB;
         if (!self::enabled() || !preg_match('/^([1-9]\d{0,17})\.[a-f0-9]{64}$/D', $offer, $match)) {
@@ -86,13 +115,33 @@ class sis_support {
         return $turn;
     }
 
-    /** Bind consent to all values shown, including the email and course at review time. */
+    /**
+     * Bind confirmation to the message and account details displayed at review time.
+     *
+     * @param \stdClass $turn Reviewed learner message.
+     * @param \stdClass $user Moodle account of the learner.
+     * @param string $course Course label shown on the form, or an empty string.
+     * @return string Signature for the confirmation form.
+     */
     public static function review_stamp(\stdClass $turn, \stdClass $user, string $course): string {
         return hash_hmac('sha256', implode("\n", ['confirmed-v1', self::site(), $user->id, $user->email, $turn->id,
             $turn->courseid, $course, $turn->message]), secrets::get('sis_escalation_key'));
     }
 
-    /** Produce the exact bytes sent to the SIS. The turn reference survives a timeout or a repeated confirmation. */
+    /**
+     * Sign the exact request body and preserve the turn reference across retries.
+     *
+     * @param string $site Recognized Moodle site name.
+     * @param string $key Signing key for this site.
+     * @param int $time Request time in Unix seconds.
+     * @param int $userid Moodle user ID of the learner.
+     * @param int $messageid Stored learner message ID.
+     * @param string $email Learner email address shown during review.
+     * @param string $question Learner-approved text.
+     * @param string $course Reviewed course label, or an empty string.
+     * @return array JSON request body followed by the list of HTTP headers.
+     * @throws \JsonException If the request cannot be encoded.
+     */
     public static function envelope(string $site, string $key, int $time, int $userid, int $messageid, string $email,
             string $question, string $course): array {
         $body = json_encode([
@@ -113,7 +162,13 @@ class sis_support {
         ]];
     }
 
-    /** A rejected, malformed or uncertain result never triggers fallback or a second desk. */
+    /**
+     * Extract a ticket ID only from a confirmed SIS response.
+     *
+     * @param int $status HTTP status code.
+     * @param mixed $response Raw transport result.
+     * @return int|null Confirmed ticket ID, or null when the outcome is uncertain.
+     */
     public static function receipt(int $status, $response): ?int {
         if ($status !== 200 || !is_string($response) || strlen($response) > 1024) {
             return null;
@@ -123,7 +178,15 @@ class sis_support {
         return is_int($id) && $id > 0 ? $id : null;
     }
 
-    /** Send only after the review page has checked login, course use, sesskey and affirmative consent. */
+    /**
+     * Send the reviewed question after the page checks login, course access, sesskey and consent.
+     *
+     * @param \stdClass $turn Verified learner message.
+     * @param \stdClass $user Signed-in Moodle account.
+     * @param string $course Current course label, or an empty string.
+     * @param string $stamp Signature submitted with the confirmation form.
+     * @return int|null Confirmed ticket ID, or null if submission could not be confirmed.
+     */
     public static function submit(\stdClass $turn, \stdClass $user, string $course, string $stamp): ?int {
         global $CFG;
         if (!self::enabled() || is_siteadmin($user->id) || !self::eligible($turn->message) ||

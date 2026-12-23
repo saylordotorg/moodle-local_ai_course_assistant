@@ -1,6 +1,6 @@
 # mySaylor Support for Learn and Degrees
 
-This optional feature starts disabled. Each Moodle site has independent controls under **Advanced → Integrations and governance → FAQ & Support**. The integration package includes the SIS operator guide from `docs/support-sola.md` in the paired SIS checkout.
+Version 8.8.0 enables public Knowledge lookup once on the exact HTTPS Learn and Degrees site roots when there is no saved choice. All other sites start with the reader off. Existing choices are preserved. SIS ticket handoff remains off by default. Each Moodle site has independent controls under **Advanced → Integrations and governance → FAQ & Support**. See the [SIS operator guide](https://github.com/saylordotorg/sis/blob/main/docs/support-sola.md) in the paired SIS checkout.
 
 ## Use published mySaylor help articles
 

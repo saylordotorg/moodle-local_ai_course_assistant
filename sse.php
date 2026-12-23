@@ -748,8 +748,7 @@ try {
         if (get_config('local_ai_course_assistant', 'sis_knowledge_enabled')
                 && (\local_ai_course_assistant\support_mode::is_support_turn((int)$courseid)
                     || zendesk_client::learner_requested_help($message)
-                    || preg_match('/\b(?:mysaylor|transcripts?|certificates?|enroll?ment|graduation|student portal|'
-                        . 'transfer credit|name change|degree audit|academic records?|sign[ -]?in)\b/iu', $message))) {
+                    || sis_knowledge::mentions_help_topic($message))) {
             $sishelp = sis_knowledge::for_prompt($message, $lang);
             if ($sishelp !== '') {
                 $systemprompt .= "\n\n## Published mySaylor help\n" . $sishelp;

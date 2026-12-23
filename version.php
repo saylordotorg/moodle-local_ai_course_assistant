@@ -25,8 +25,8 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_ai_course_assistant';
-$plugin->version   = 2026121402;
+$plugin->version   = 2026122300;
 $plugin->requires = 2024100700; // Moodle 4.5+.
 $plugin->supported = [405, 503]; // Moodle 4.5 to 5.3. CI covers 4.5, 5.0, 5.1 and 5.3 (5.2 is declared but not tested).
 $plugin->maturity = MATURITY_STABLE;
-$plugin->release = '8.7.0';
+$plugin->release = '8.8.0';

@@ -27,10 +27,17 @@ defined('MOODLE_INTERNAL') || die();
  * @covers \local_ai_course_assistant\sis_support
  */
 final class sis_support_test extends \advanced_testcase {
+    /** @var string Moodle component whose settings the tests configure. */
     private const COMPONENT = 'local_ai_course_assistant';
+
+    /** @var string Synthetic course question that passes the help intent checks. */
     private const QUESTION = 'I need to contact support about a broken link in unit 2.';
 
-    /** Enable a synthetic provider. None of these tests calls a server. */
+    /**
+     * Configure a synthetic provider for offline tests.
+     *
+     * @return void
+     */
     private function configure(): void {
         global $CFG;
         $CFG->wwwroot = 'https://degrees.saylor.org';
@@ -40,6 +47,11 @@ final class sis_support_test extends \advanced_testcase {
         set_config('zendesk_enabled', 0, self::COMPONENT);
     }
 
+    /**
+     * Verify site restrictions, administrator exclusion, signing key requirements and Zendesk priority.
+     *
+     * @return void
+     */
     public function test_requires_explicit_opt_in_and_yields_to_zendesk(): void {
         global $CFG;
         $this->resetAfterTest();
@@ -61,6 +73,11 @@ final class sis_support_test extends \advanced_testcase {
         $this->assertFalse(sis_support::enabled());
     }
 
+    /**
+     * Check that only eligible course questions can lead to a review.
+     *
+     * @return void
+     */
     public function test_offers_require_a_real_help_request_and_exclude_other_workflows(): void {
         $this->resetAfterTest();
         $this->assertTrue(sis_support::eligible(self::QUESTION));
@@ -71,6 +88,11 @@ final class sis_support_test extends \advanced_testcase {
         }
     }
 
+    /**
+     * Verify that a review link expires and cannot transfer to another user, site, course or message.
+     *
+     * @return void
+     */
     public function test_link_is_bound_to_author_turn_course_site_and_expiry(): void {
         global $CFG, $DB;
         $this->resetAfterTest();
@@ -92,6 +114,11 @@ final class sis_support_test extends \advanced_testcase {
         $this->assertNull(sis_support::review($offer, $user->id));
     }
 
+    /**
+     * Reject confirmation when the course or learner email has changed since review.
+     *
+     * @return void
+     */
     public function test_invalid_confirmation_cannot_submit(): void {
         $this->resetAfterTest();
         $this->configure();
@@ -103,6 +130,11 @@ final class sis_support_test extends \advanced_testcase {
         $this->assertNull(sis_support::submit($turn, $user, 'BUS101', $stamp));
     }
 
+    /**
+     * Verify the approved fields, payload hash, site-specific request ID and refreshed signature.
+     *
+     * @return void
+     */
     public function test_minimal_payload_has_a_stable_turn_reference_and_fresh_headers(): void {
         $this->resetAfterTest();
         $params = ['learn', str_repeat('t', 44), 1700000000, 81, 91, 'learner@example.invalid', self::QUESTION, 'BUS101'];
@@ -120,6 +152,11 @@ final class sis_support_test extends \advanced_testcase {
         $this->assertNotSame($payload['request_id'], json_decode(sis_support::envelope(...$params)[0], true)['request_id']);
     }
 
+    /**
+     * Distinguish a confirmed positive ticket ID from malformed or failed deliveries.
+     *
+     * @return void
+     */
     public function test_only_a_confirmed_sis_receipt_can_claim_success(): void {
         $this->assertSame(123, sis_support::receipt(200, '{"ticket_id":123}'));
         $this->assertNull(sis_support::receipt(503, '{"ticket_id":123}'));
