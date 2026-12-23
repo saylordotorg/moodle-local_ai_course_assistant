@@ -263,12 +263,12 @@ $string['chat:studyplan_intro'] = 'I can help you create a study plan for this c
 
 // FAQ & Support settings.
 $string['settings:faq_heading'] = 'FAQ & Support';
-$string['settings:faq_heading_desc'] = 'Configure the support FAQ, Zendesk and optional mySaylor connections.';
-$string['settings:sis_knowledge_enabled'] = 'Use published mySaylor help articles';
-$string['settings:sis_knowledge_enabled_desc'] = 'Match support questions locally against the public mySaylor help catalog. Only public article requests go to mySaylor. The question stays out of the catalog lookup. Can be used alongside Zendesk.';
-$string['settings:sis_escalation_enabled'] = 'Offer mySaylor Course Support requests';
+$string['settings:faq_heading_desc'] = 'Configure the support FAQ, Zendesk and optional SIS connections.';
+$string['settings:sis_knowledge_enabled'] = 'Use published {$a} help articles';
+$string['settings:sis_knowledge_enabled_desc'] = 'Match support questions locally against the public help catalog at api.my.saylor.org. Only public article requests go to that service. The question stays out of the catalog lookup. Can be used alongside Zendesk.';
+$string['settings:sis_escalation_enabled'] = 'Offer {$a} Course Support requests';
 $string['settings:sis_escalation_enabled_desc'] = 'Only for Learn or Degrees with a verified SIS identity connection and a separate site key. Zendesk takes priority while its switch is on. A learner must review and confirm each course question. No automatic retries through another desk.';
-$string['settings:sis_escalation_key'] = 'mySaylor site signing key';
+$string['settings:sis_escalation_key'] = '{$a} site signing key';
 $string['settings:sis_escalation_key_desc'] = 'Use a unique random key of at least 32 characters for this Moodle site. Match the secret configured by the SIS operator. Never use a Zendesk token.';
 $string['privacy:metadata:mysaylor'] = 'On confirmation, mySaylor receives an ordinary course question to open a Course Support request. The university keeps it under its records policy independently of Moodle chat history.';
 $string['privacy:metadata:mysaylor:account'] = 'The Moodle site, account ID and email for verifying an existing student record.';

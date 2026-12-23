@@ -2985,7 +2985,12 @@ if ($hassiteconfig) {
     $settings = new admin_settingpage('local_ai_course_assistant_integrations', 'integrations');
 
     // ── Section: Integrations & Delivery ────────────────────────────────────
-    // FAQ & Zendesk.
+    // FAQ, Zendesk and the optional SIS provider. A rebranded site must not
+    // present the fixed external service as if it were its own student portal.
+    $sisprovider = \local_ai_course_assistant\site_defaults::is_saylor_host()
+        && \local_ai_course_assistant\branding::institution_short_name()
+            === \local_ai_course_assistant\site_defaults::SAYLOR_VALUES['institution_short_name']
+        ? 'my' . \local_ai_course_assistant\site_defaults::SAYLOR_VALUES['institution_short_name'] : 'SIS';
     $settings->add(new admin_setting_heading(
         'local_ai_course_assistant/faq_heading',
         get_string('settings:faq_heading', 'local_ai_course_assistant'),
@@ -3084,19 +3089,19 @@ if ($hassiteconfig) {
     // Knowledge and escalation are independent. Zendesk always wins when configured.
     $settings->add(new admin_setting_configcheckbox(
         'local_ai_course_assistant/sis_knowledge_enabled',
-        get_string('settings:sis_knowledge_enabled', 'local_ai_course_assistant'),
+        get_string('settings:sis_knowledge_enabled', 'local_ai_course_assistant', $sisprovider),
         get_string('settings:sis_knowledge_enabled_desc', 'local_ai_course_assistant'),
         0
     ));
     $settings->add(new admin_setting_configcheckbox(
         'local_ai_course_assistant/sis_escalation_enabled',
-        get_string('settings:sis_escalation_enabled', 'local_ai_course_assistant'),
+        get_string('settings:sis_escalation_enabled', 'local_ai_course_assistant', $sisprovider),
         get_string('settings:sis_escalation_enabled_desc', 'local_ai_course_assistant'),
         0
     ));
     $settings->add(new \local_ai_course_assistant\admin_setting_secret_field(
         'local_ai_course_assistant/sis_escalation_key',
-        get_string('settings:sis_escalation_key', 'local_ai_course_assistant'),
+        get_string('settings:sis_escalation_key', 'local_ai_course_assistant', $sisprovider),
         get_string('settings:sis_escalation_key_desc', 'local_ai_course_assistant')
     ));
 
