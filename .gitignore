@@ -55,3 +55,6 @@ service-account*.json
 .wiki/
 
 scripts/e2e_failover/mock.log
+
+# Local working notes and release-note drafts (kept out of the repo)
+.drafts/
